@@ -1,0 +1,29 @@
+x-production: &production
+  image: kenno-v2-production:latest
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings.prod
+    API_PUBLIC_URL: ${API_PUBLIC_URL:?Set the public backend URL}
+
+services:
+  api:
+    <<: *production
+    ports: !override ["127.0.0.1:18092:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-H", "X-Forwarded-Proto: https", "http://localhost:8000/api/v1/health/"]
+  postgres:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  worker-default:
+    <<: *production
+  worker-mail:
+    <<: *production
+  worker-sync:
+    <<: *production
+  worker-ai:
+    <<: *production
+  beat:
+    <<: *production
+  flower:
+    <<: *production
+    ports: !reset []

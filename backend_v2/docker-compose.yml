@@ -1,0 +1,138 @@
+# Kenno — pile complète. Chaque service est isolé : s'il tombe, Docker le relance sans toucher aux autres.
+#
+#   docker compose up -d --build        démarre tout
+#   docker compose ps                    état et santé de chaque service
+#   docker compose logs -f worker-sync   journaux d'un service
+#   docker compose run --rm api python manage.py import_rome   (imports des référentiels)
+#
+# Ports exposés sur la machine : API 8001, Flower 5555, PostgreSQL 5433, Redis 6380
+# (décalés pour ne pas gêner un PostgreSQL / Django déjà lancés en local).
+
+x-app: &app
+  image: kenno-backend:latest
+  pull_policy: never        # image construite localement par le service api
+  env_file: .env
+  environment: &app-env
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    REDIS_URL: redis://redis:6379/0
+    DJANGO_SETTINGS_MODULE: ${DJANGO_SETTINGS_MODULE:-config.settings.dev}
+    API_PUBLIC_URL: http://localhost:8001
+  volumes:
+    - private_media:/app/private_media
+  restart: unless-stopped
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+
+x-worker: &worker
+  <<: *app
+  depends_on:
+    api: {condition: service_healthy}
+    redis: {condition: service_healthy}
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-kenno_v2}
+      POSTGRES_USER: ${POSTGRES_USER:-kenno}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports: ["5433:5432"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    volumes:
+      - redis_data:/data
+    ports: ["6380:6379"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # API HTTP + WebSocket (ASGI). Applique les migrations au démarrage.
+  api:
+    <<: *app
+    build: .
+    pull_policy: build
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --workers ${UVICORN_WORKERS:-1} --proxy-headers"
+    ports: ["8001:8000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health/"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # Worker Celery principal : écoute toutes les files par défaut (léger en RAM sur WSL2/dev).
+  # En prod / machine > 4 Go RAM, lancez `docker compose --profile full up -d` pour isoler chaque file.
+  worker-default:
+    <<: *worker
+    command: celery -A config worker -Q default,mail,sync,ai -n default@%h -c 2 --max-tasks-per-child 500 -l info
+    healthcheck: &worker-health
+      test: ["CMD-SHELL", "grep -qa celery /proc/1/cmdline"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    environment:
+      <<: *app-env
+      WORKER_NAME: default
+
+  # Workers dédiés par file (optionnels : `docker compose --profile full up -d`).
+  worker-mail:
+    <<: *worker
+    profiles: ["full"]
+    command: celery -A config worker -Q mail -n mail@%h -c 1 --max-tasks-per-child 500 -l info
+    healthcheck: *worker-health
+    environment:
+      <<: *app-env
+      WORKER_NAME: mail
+
+  worker-sync:
+    <<: *worker
+    profiles: ["full"]
+    command: celery -A config worker -Q sync -n sync@%h -c 1 --max-tasks-per-child 50 -l info
+    healthcheck: *worker-health
+    environment:
+      <<: *app-env
+      WORKER_NAME: sync
+
+  worker-ai:
+    <<: *worker
+    profiles: ["full"]
+    command: celery -A config worker -Q ai -n ai@%h -c 1 --max-tasks-per-child 100 -l info
+    healthcheck: *worker-health
+    environment:
+      <<: *app-env
+      WORKER_NAME: ai
+
+  # Tâches planifiées (une seule instance).
+  beat:
+    <<: *worker
+    command: celery -A config beat -l info --schedule /tmp/celerybeat-schedule
+
+  # Supervision des workers et des tâches : http://localhost:5555 (`docker compose --profile full up -d`)
+  flower:
+    <<: *worker
+    profiles: ["full"]
+    command: sh -c "celery -A config flower --port=5555 --basic-auth=$${FLOWER_BASIC_AUTH} --persistent=False"
+    ports: ["5555:5555"]
+
+volumes:
+  postgres_data:
+  redis_data:
+  private_media:

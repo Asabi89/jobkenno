@@ -1,0 +1,9 @@
+services:
+  api:
+    env_file:
+      - path: /opt/kenno-v2/secrets/kenno-deepseek.runtime
+        required: true
+  worker-default:
+    env_file:
+      - path: /opt/kenno-v2/secrets/kenno-deepseek.runtime
+        required: true

@@ -1,0 +1,5 @@
+services:
+  api:
+    environment:
+      DJANGO_ALLOWED_HOSTS: ekenno.com,back.ekenno.com,hire.ekenno.com,da.ekenno.com,localhost,127.0.0.1
+      CSRF_TRUSTED_ORIGINS: https://ekenno.com,https://back.ekenno.com,https://hire.ekenno.com,https://da.ekenno.com
