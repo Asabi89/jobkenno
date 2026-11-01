@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+# Identifiants fournisseurs (France Travail, etc.) — secrets locaux, jamais commités.
+enviro/
+private_media/
+staticfiles/
+.pytest_cache/
+celerybeat-schedule*

@@ -1,0 +1,25 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+exclude = [
+    ".venv",
+    "__pycache__",
+    "*/migrations/*",
+    "staticfiles",
+    "private_media",
+    "enviro",
+]
+
+[tool.ruff.lint]
+# E/F: pycodestyle errors + Pyflakes; B: flake8-bugbear; S: flake8-bandit security; DJ: Django rules
+select = ["E", "F", "B", "S", "DJ"]
+ignore = [
+    "E501",  # line length handled incrementally
+    "S101",  # assert allowed (common in tests and invariants)
+    "S104",  # binding to 0.0.0.0 in container configs
+    "S311",  # standard pseudo-random generators (non-crypto)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S105", "S106", "S107", "B017"]
+"config/settings/*.py" = ["F403", "F405", "S105", "S106"]
