@@ -1,0 +1,62 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Nouveau ticket support : {{ topic|default:"Demande utilisateur" }}{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-mail" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Alerte Équipe Support Kenno,<br/>
+Une nouvelle demande vient d'être déposée par <strong>{% firstof sender_name sender_email "un utilisateur" %}</strong>.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 1.5px solid #E5E7EB; box-shadow: 0 4px 12px rgba(8, 18, 26, 0.05); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 22px 24px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #DC2626; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Nouveau ticket à traiter
+      </div>
+      <div style="font-size: 16px; font-weight: 800; color: #08121A; margin-bottom: 12px;">
+        {{ topic|default:"Assistance générale" }}
+      </div>
+
+      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px; color: #374151;">
+        <tr>
+          <td style="padding: 5px 0; color: #6B7280; width: 100px;">Émetteur :</td>
+          <td style="padding: 5px 0; font-weight: 700; color: #08121A;">{{ sender_name }} ({{ sender_email }})</td>
+        </tr>
+        <tr>
+          <td style="padding: 5px 0; color: #6B7280;">Profil :</td>
+          <td style="padding: 5px 0; font-weight: 700; color: #08121A;">{{ user_role|default:"Utilisateur Kenno" }}</td>
+        </tr>
+        {% if ticket_id %}
+        <tr>
+          <td style="padding: 5px 0; color: #6B7280;">N° Ticket :</td>
+          <td style="padding: 5px 0; font-weight: 800; color: #08121A;">#{{ ticket_id }}</td>
+        </tr>
+        {% endif %}
+      </table>
+
+      <div style="margin-top: 14px; padding: 12px 14px; background-color: #F9FAFB; border-left: 3px solid #FEBC06; border-radius: 6px; font-size: 13px; color: #1F2937; line-height: 1.6;">
+        {{ message_body|linebreaksbr }}
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if admin_ticket_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{{ admin_ticket_url }}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Répondre au ticket (Console Admin) →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}

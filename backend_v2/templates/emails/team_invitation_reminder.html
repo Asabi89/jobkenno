@@ -1,0 +1,52 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Rappel : Rejoignez l'équipe {{ organization_name }} sur Kenno{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-users" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{{ user_name }}</strong>,<br/>
+Votre invitation pour rejoindre l'équipe de <strong>{{ organization_name }}</strong> sur Kenno expire bientôt.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 1.5px solid #E5E7EB; box-shadow: 0 4px 12px rgba(8, 18, 26, 0.05); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 20px 22px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #6B7280; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Rappel d'accès entreprise
+      </div>
+      <div style="font-size: 16px; font-weight: 800; color: #08121A; margin-bottom: 6px;">
+        {{ organization_name }}
+      </div>
+      <div style="font-size: 13px; color: #4B5563; margin-bottom: 12px;">
+        Invité par : <strong>{{ inviter_name }}</strong> · Rôle attribué : <strong>{{ role_display|default:"Collaborateur" }}</strong>
+      </div>
+
+      <div style="padding: 10px 12px; background-color: #FEF9E7; border: 1px solid #FDE68A; border-radius: 8px; font-size: 12px; color: #854D0E; margin-bottom: 12px;">
+        ⏳ Ce lien d'invitation sécurisé restera valide pendant encore <strong>{{ expiry_days|default:"48" }} heures</strong>.
+      </div>
+
+      <div style="font-size: 12px; color: #6B7280; line-height: 1.5;">
+        En rejoignant l'équipe, vous pourrez collaborer sur les offres d'emploi, évaluer les profils des candidats et planifier vos entretiens d'embauche en un seul endroit.
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if invite_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{{ invite_url }}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Accepter l'invitation et finaliser mon compte →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}

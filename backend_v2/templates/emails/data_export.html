@@ -1,0 +1,53 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Votre export de données personnelles (RGPD){% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-download" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{{ user_name }}</strong>,<br/>
+Conformément à votre demande d'exercice des droits RGPD, votre archive personnelle a été générée.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F8F9FA; border-radius: 14px; border: 1px solid #E5E7EB; padding: 18px; margin: 12px 0 20px 0;">
+  <tr>
+    <td style="font-size: 13.5px; line-height: 1.5; color: #374151;">
+      <div style="font-weight: 700; color: #1F2937; margin-bottom: 8px;">Contenu de l'archive ZIP :</div>
+      <ul style="margin: 0; padding-left: 20px; color: #4B5563;">
+        <li>Données d'identité et coordonnées</li>
+        <li>Parcours de formation et expériences professionnelles</li>
+        <li>Compétences et niveaux renseignés</li>
+        <li>Historique complet des candidatures et statuts</li>
+        <li>Curriculum Vitae et lettres de motivation enregistrés</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFF8E6; border-radius: 14px; border: 1px solid #F6E3A8; padding: 14px 18px; margin-bottom: 22px;">
+  <tr>
+    <td style="font-size: 12.5px; line-height: 1.45; color: #92400E;">
+      <strong>Sécurité :</strong> Ce lien temporaire est chiffré et sécurisé. Il expirera automatiquement dans <strong>48 heures</strong>.
+    </td>
+  </tr>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto 10px auto;">
+  <tr>
+    <td align="center">
+      <a href="{{ download_url|default:'#' }}" class="btn-primary" style="display: inline-block; background-color: #FEBC06; color: #08121A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; text-decoration: none; padding: 14px 34px; border-radius: 30px; box-shadow: 0 3px 8px rgba(254, 188, 6, 0.35);">
+        Télécharger mon archive ZIP
+      </a>
+    </td>
+  </tr>
+</table>
+{% endblock %}
+
+{% block closing_note %}
+Si vous n'êtes pas à l'origine de cette demande d'export, veuillez modifier votre mot de passe sans attendre.
+{% endblock %}

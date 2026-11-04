@@ -1,0 +1,75 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Bienvenue sur Kenno !{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-party-popper" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Ravi de vous compter parmi nous, <strong>{{ user_name }}</strong> !<br/>
+Votre compte Kenno est maintenant activé. Voici 3 étapes simples pour maximiser vos opportunités.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F8F9FA; border-radius: 16px; border: 1px solid #E5E7EB; padding: 20px; margin: 12px 0 20px 0;">
+  <tr>
+    <td style="padding-bottom: 14px;">
+      <table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="32" valign="top">
+            <div style="width: 24px; height: 24px; border-radius: 12px; background-color: #FEBC06; color: #08121A; font-weight: 900; font-size: 13px; text-align: center; line-height: 24px;">1</div>
+          </td>
+          <td valign="top" style="font-size: 13.5px; line-height: 1.45; color: #1F2937;">
+            <strong style="color: #08121A;">Importez votre CV :</strong> Notre analyseur extrait vos expériences et compétences automatiquement.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding-bottom: 14px;">
+      <table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="32" valign="top">
+            <div style="width: 24px; height: 24px; border-radius: 12px; background-color: #FEBC06; color: #08121A; font-weight: 900; font-size: 13px; text-align: center; line-height: 24px;">2</div>
+          </td>
+          <td valign="top" style="font-size: 13.5px; line-height: 1.45; color: #1F2937;">
+            <strong style="color: #08121A;">Ajustez vos compétences :</strong> Plus votre profil est précis, plus le score de match avec les offres est élevé.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <table border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td width="32" valign="top">
+            <div style="width: 24px; height: 24px; border-radius: 12px; background-color: #FEBC06; color: #08121A; font-weight: 900; font-size: 13px; text-align: center; line-height: 24px;">3</div>
+          </td>
+          <td valign="top" style="font-size: 13.5px; line-height: 1.45; color: #1F2937;">
+            <strong style="color: #08121A;">Activez vos alertes :</strong> Recevez les offres prioritaires avant tout le monde.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 20px auto 10px auto;">
+  <tr>
+    <td align="center">
+      <a href="{{ cta_url|default:'https://kenno.fr' }}" class="btn-primary" style="display: inline-block; background-color: #FEBC06; color: #08121A; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; text-decoration: none; padding: 14px 34px; border-radius: 30px; box-shadow: 0 3px 8px rgba(254, 188, 6, 0.35);">
+        Compléter mon profil
+      </a>
+    </td>
+  </tr>
+</table>
+{% endblock %}
+
+{% block closing_note %}
+Besoin d'aide pour débuter ? Notre équipe support est toujours à votre disposition.
+{% endblock %}

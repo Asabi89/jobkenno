@@ -1,0 +1,41 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Confirmation de la suppression de votre compte{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-trash-2" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{{ user_name }}</strong>,<br/>
+Nous vous confirmons que votre compte Kenno ainsi que l'ensemble de vos données associées ont été définitivement supprimés.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F8F9FA; border-radius: 14px; border: 1px solid #E5E7EB; padding: 18px; margin: 12px 0 20px 0;">
+  <tr>
+    <td style="font-size: 13.5px; line-height: 1.5; color: #374151;">
+      <div style="font-weight: 700; color: #1F2937; margin-bottom: 6px;">Actions exécutées conformément au RGPD :</div>
+      <p style="margin: 0 0 8px 0; color: #4B5563;">
+        • Effacement de vos identifiants, coordonnées et mots de passe.<br/>
+        • Suppression de vos CV, lettres de motivation et historique de navigation.<br/>
+        • Anonymisation des métriques statistiques globales requises par la législation.
+      </p>
+      <div style="font-size: 12.5px; color: #6B7280; font-style: italic;">
+        Vous ne recevrez plus aucune communication ni alerte d'emploi de notre part.
+      </div>
+    </td>
+  </tr>
+</table>
+
+<p style="font-size: 14px; line-height: 1.55; color: #4B5563; text-align: center; margin: 20px 0 10px 0;">
+  Nous tenions à vous remercier pour le temps passé sur Kenno.<br/>
+  Si vos projets vous y amènent, nos portes vous seront toujours grandes ouvertes.
+</p>
+{% endblock %}
+
+{% block closing_note %}
+Si vous pensez qu'il s'agit d'une erreur, vous pouvez à tout moment créer un nouveau compte sur <a href="{{ site_url|default:'https://kenno.fr' }}" style="color: #08121A; font-weight: 700;">kenno.fr</a>.
+{% endblock %}

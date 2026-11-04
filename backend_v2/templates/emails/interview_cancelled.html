@@ -1,0 +1,54 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Annulation d'entretien : {{ job_title }}{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-ban" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{% firstof recipient_name user_name "Bonjour" %}</strong>,<br/>
+Nous vous informons de l'annulation de l'entretien prévu pour le poste <strong>{{ job_title }}</strong>.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 1.5px solid #E5E7EB; box-shadow: 0 4px 12px rgba(8, 18, 26, 0.05); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 20px 22px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #DC2626; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Entretien annulé
+      </div>
+      <div style="font-size: 16px; font-weight: 800; color: #08121A; margin-bottom: 8px;">
+        {{ job_title }} — {{ company_name }}
+      </div>
+      <div style="font-size: 13px; color: #6B7280; margin-bottom: 12px;">
+        Rendez-vous initial : {{ interview_date }} à {{ interview_time }}
+      </div>
+
+      {% if reason %}
+      <div style="padding: 12px 14px; background-color: #F9FAFB; border-left: 3px solid #FEBC06; border-radius: 6px; font-size: 13px; color: #4B5563; line-height: 1.5; margin-bottom: 12px;">
+        Motif : « {{ reason }} »
+      </div>
+      {% endif %}
+
+      <div style="font-size: 12px; color: #6B7280; line-height: 1.5;">
+        Votre agenda et votre espace Kenno ont été mis à jour. Si vous souhaitez reprogrammer cet échange, vous pouvez contacter votre interlocuteur via la messagerie.
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if messages_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{{ messages_url }}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Accéder à la messagerie Kenno →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}

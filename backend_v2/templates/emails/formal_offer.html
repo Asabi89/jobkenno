@@ -1,0 +1,80 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Offre d'embauche officielle : {{ job_title }} chez {{ company_name }}{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-badge-check" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Félicitations <strong>{{ user_name }}</strong> ! 🎉<br/>
+<strong>{{ company_name }}</strong> a le plaisir de vous transmettre une <strong>offre d'embauche officielle</strong> pour le poste de <strong>{{ job_title }}</strong>.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 2px solid #FEBC06; box-shadow: 0 6px 16px rgba(254, 188, 6, 0.2); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 22px 24px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 800; color: #6B7280; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Synthèse de la proposition
+      </div>
+      <div style="font-size: 18px; font-weight: 800; color: #08121A; margin-bottom: 12px;">
+        {{ job_title }}
+      </div>
+
+      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px; color: #374151;">
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280; width: 120px;">Entreprise :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ company_name }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280;">Type de contrat :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ contract_type }}</td>
+        </tr>
+        {% if salary %}
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280;">Rémunération :</td>
+          <td style="padding: 6px 0; font-weight: 800; color: #08121A;">{{ salary }}</td>
+        </tr>
+        {% endif %}
+        {% if start_date %}
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280;">Date de début :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ start_date }}</td>
+        </tr>
+        {% endif %}
+        {% if deadline_date %}
+        <tr>
+          <td style="padding: 6px 0; color: #DC2626; font-weight: 700;">Réponse avant le :</td>
+          <td style="padding: 6px 0; font-weight: 800; color: #DC2626;">{{ deadline_date }}</td>
+        </tr>
+        {% endif %}
+      </table>
+
+      {% if message %}
+      <div style="margin-top: 14px; padding: 12px 14px; background-color: #F9FAFB; border-left: 3px solid #FEBC06; border-radius: 6px; font-size: 13px; color: #4B5563; line-height: 1.5; font-style: italic;">
+        « {{ message }} »
+      </div>
+      {% endif %}
+
+      <div style="margin-top: 14px; font-size: 12px; color: #6B7280; line-height: 1.4;">
+        Vous pouvez consulter l'offre détaillée ainsi que les documents annexes et formaliser votre acceptation sécurisée directement sur Kenno.
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if offer_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{{ offer_url }}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Examiner et répondre à l'offre →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}

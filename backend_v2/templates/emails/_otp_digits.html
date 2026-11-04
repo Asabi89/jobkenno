@@ -1,0 +1,15 @@
+{% if otp_digits %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" align="center" style="width: 100%; max-width: 370px; table-layout: fixed; margin: 5px auto 8px;">
+  <tr>
+    {% for digit in otp_digits %}
+    <td width="16.66%" style="padding: 0 3px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td class="otp-digit" align="center" valign="middle" height="58" bgcolor="#FFF8E1" style="height: 58px; border-radius: 10px; background-color: #FFF8E1; color: #08121A; font-size: 29px; font-weight: 800; line-height: 1;">{{ digit }}</td>
+        </tr>
+      </table>
+    </td>
+    {% endfor %}
+  </tr>
+</table>
+{% endif %}

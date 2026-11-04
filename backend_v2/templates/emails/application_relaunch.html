@@ -1,0 +1,54 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Relance de candidature : {{ candidate_name }}{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-send" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{{ recruiter_name|default:"l'équipe Recrutement" }}</strong>,<br/>
+<strong>{{ candidate_name }}</strong> a renouvelé son intérêt pour votre offre <strong>{{ job_title }}</strong>.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 1.5px solid #E5E7EB; box-shadow: 0 4px 12px rgba(8, 18, 26, 0.05); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 20px 22px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #6B7280; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Candidature en attente de retour
+      </div>
+      <div style="font-size: 16px; font-weight: 800; color: #08121A; margin-bottom: 4px;">
+        {{ candidate_name }}
+      </div>
+      <div style="font-size: 13px; color: #4B5563; margin-bottom: 14px;">
+        Poste visé : <strong>{{ job_title }}</strong>
+      </div>
+
+      {% if message %}
+      <div style="padding: 12px 14px; background-color: #F9FAFB; border-left: 3px solid #FEBC06; border-radius: 6px; font-size: 13px; color: #374151; line-height: 1.5; font-style: italic; margin-bottom: 12px;">
+        « {{ message }} »
+      </div>
+      {% endif %}
+
+      <div style="font-size: 12px; color: #6B7280; line-height: 1.5;">
+        Le candidat reste très motivé pour échanger avec vous. Vous pouvez consulter son profil mis à jour et lui répondre directement depuis votre espace ATS.
+      </div>
+    </td>
+  </tr>
+</table>
+
+{% if ats_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{{ ats_url }}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Accéder au dossier candidat →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}

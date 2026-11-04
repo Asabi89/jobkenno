@@ -1,0 +1,48 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Code de vérification · Espace Entreprise{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 10px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #2563EB; text-align: center;">
+    <img src="cid:icon-shield-check" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;">
+  </div>
+</div>
+<div style="margin-bottom: 6px;">
+  <span style="display: inline-block; padding: 5px 14px; border-radius: 999px; background-color: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">
+    Espace Entreprise · Recruteur
+  </span>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour{% if user_name %} {{ user_name }}{% endif %},<br/>
+Voici votre code de sécurité pour accéder ou activer votre <strong>espace Entreprise Kenno</strong>.<br/>
+Ce code est valide pendant {{ expiry_minutes|default:"15" }} minutes.
+{% endblock %}
+
+{% block main_content %}
+{% include "emails/_otp_digits.html" %}
+{% endblock %}
+
+{% block info_banner %}
+<tr>
+  <td align="center" class="mobile-padding" style="padding: 10px 36px 20px 36px;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #EFF6FF; border-radius: 14px; border: 1px solid #BFDBFE; padding: 14px 18px;">
+      <tr>
+        <td width="30" valign="middle" align="center" style="padding-right: 12px;">
+          <span style="line-height: 1;"><img class="email-icon-on-surface" src="cid:icon-clock" width="18" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0;"></span>
+        </td>
+        <td valign="middle" align="left" style="font-size: 12.5px; line-height: 1.45;">
+          <div style="font-weight: 700; color: #1E3A8A;">
+            Connexion sécurisée Espace Entreprise (expire dans {{ expiry_minutes|default:"15" }} min).
+          </div>
+          <div style="color: #1E40AF; font-size: 11.5px;">
+            Ne partagez jamais ce code. Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endblock %}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <!-- Gmail mobile applique son propre thème. Garder la variante claire de la maquette. -->
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>{{ subject|default:"Notification Kenno" }}</title>
+  <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+  <style type="text/css">
+    /* Reset & Base */
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+    body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      background-color: #F4F5F7;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #111827;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .email-logo-dark { display: none; }
+
+    /* Responsive */
+    @media screen and (max-width: 600px) {
+      .email-container { width: 100% !important; max-width: 100% !important; border-radius: 0 !important; }
+      .mobile-padding { padding-left: 14px !important; padding-right: 14px !important; }
+      .mobile-header-padding { padding: 16px 14px 12px !important; }
+      .hero-title { font-size: 22px !important; }
+      .mobile-full { width: 100% !important; }
+      .email-outer { padding: 0 !important; }
+      .email-tagline { font-size: 11px !important; }
+      .email-logo { width: 120px !important; height: 30px !important; }
+      .otp-digit { height: 46px !important; font-size: 25px !important; }
+      .email-footer { padding: 22px 12px !important; }
+      .security-col { display: block !important; width: 100% !important; border: 0 !important; padding: 7px 0 !important; text-align: left !important; }
+      .security-col > div { display: inline-block !important; vertical-align: middle !important; margin: 0 8px 0 0 !important; }
+      .security-col > div + div { width: 79% !important; max-width: none !important; }
+      .footer-links { text-align: center !important; }
+      .footer-links a { display: inline-block !important; margin: 4px 8px !important; }
+    }
+
+  </style>
+  <style type="text/css">
+    @media (prefers-color-scheme: dark) {
+      body, .email-bg { background-color: #10151c !important; color: #eef2f8 !important; }
+      .email-container, .email-header, .email-assurance, .email-content { background-color: #181f29 !important; }
+      .email-hero { background-color: #24271f !important; }
+      .email-copy [style*="background-color: #FFFFFF"],
+      .email-copy [style*="background-color: #F8F9FA"],
+      .email-copy [style*="background-color: #F9FAFB"],
+      .email-copy [style*="background-color: #F3F4F6"] { background-color: #293240 !important; }
+      .email-copy [style*="background-color: #FFFDF5"],
+      .email-copy [style*="background-color: #FFF8E6"],
+      .email-copy [style*="background-color: #FEF9E7"] { background-color: #332b1c !important; }
+      .email-copy [style*="background-color: #FDEEF0"],
+      .email-copy [style*="background-color: #FEE2E2"] { background-color: #45282d !important; }
+      .email-tagline, .email-assurance [style*="color: #4B5563"],
+      .email-copy [style*="color: #4B5563"],
+      .email-copy [style*="color: #6B7280"] { color: #c5cfde !important; }
+      .email-copy [style*="color: #111827"],
+      .email-copy [style*="color: #1F2937"],
+      .email-copy [style*="color: #374151"],
+      .email-copy [style*="color: #08121A"] { color: #f6f8fd !important; }
+      .email-copy [style*="color: #92400E"],
+      .email-copy [style*="color: #854D0E"] { color: #f7d783 !important; }
+      .email-copy [style*="color: #991B1B"],
+      .email-copy [style*="color: #7F1D1D"] { color: #ffb9be !important; }
+      .email-copy td[style*="background-color: #FEBC06"] a,
+      .email-copy .otp-digit,
+      .email-copy [style*="background-color: #FEF3C7"],
+      .email-copy [style*="background-color: #E0E7FF"] { color: #151a21 !important; }
+      .email-logo-light { display: none !important; }
+      .email-logo-dark { display: block !important; }
+      .email-icon-on-surface { background-color: #e2e8f0 !important; border-radius: 4px; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F4F5F7;">
+  <!-- Aperçu invisible (Preheader) -->
+  <div style="display: none; font-size: 1px; color: #fefefe; line-height: 1px; font-family: Open Sans, Helvetica, Arial, sans-serif; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">
+    {{ preheader|default:"Votre espace emploi Kenno" }}
+  </div>
+
+  <table class="email-bg" bgcolor="#F4F5F7" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F4F5F7;">
+    <tr>
+      <td align="center" valign="top" class="email-outer" style="padding: 24px 12px;">
+        <!--[if mso]><table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0"><tr><td><![endif]-->
+        <!-- Container Principal -->
+        <table class="email-container" bgcolor="#FFFFFF" border="0" cellpadding="0" cellspacing="0" width="100%" style="width: 100%; max-width: 600px; background-color: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);">
+          
+          <!-- HEADER -->
+          <tr>
+            <td class="email-header mobile-header-padding" bgcolor="#FFFFFF" style="padding: 28px 36px 18px 36px; background-color: #FFFFFF;">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td align="left" valign="middle">
+                    <a href="{{ site_url|default:'https://kenno.fr' }}" target="_blank" style="text-decoration: none; display: inline-block;">
+                      <img class="email-logo email-logo-light" src="cid:kenno-logo" width="160" height="40" alt="Kenno" style="display: block; width: 160px; height: 40px; border: 0;">
+                      <!--[if !mso]><!--><img class="email-logo email-logo-dark" src="cid:kenno-logo-on-dark" width="160" height="40" alt="Kenno" style="display: none; width: 160px; height: 40px; border: 0;"><!--<![endif]-->
+                    </a>
+                  </td>
+                  <td align="right" valign="middle" class="email-tagline" style="font-size: 12px; font-weight: 600; color: #6B7280; letter-spacing: 0.2px;">
+                    Votre espace emploi
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- HERO SECTION AVEC COURBURE / AURA CHALEUREUSE -->
+          <tr>
+            <td align="center" class="email-content email-copy" bgcolor="#FFFFFF" style="padding: 0; background-color: #FFFFFF;">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <td align="center" class="email-hero mobile-padding" bgcolor="#FFF9E6" style="padding: 20px 36px 18px; background-color: #FFF9E6; border-radius: 16px 16px 0 0;">
+                    
+                    <!-- BADGE ICON (surchargeable par chaque e-mail ; emoji = compatible tous clients mail). -->
+                    {% block hero_icon %}
+                    <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-shield" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+                    {% endblock %}
+
+                    <!-- TITRE PRINCIPAL -->
+                    <h1 class="hero-title" style="margin: 16px 0 10px 0; font-size: 29px; font-weight: 800; color: #111827; letter-spacing: -0.6px; line-height: 1.25;">
+                      {% block title %}Votre code de vérification{% endblock %}
+                    </h1>
+
+                    <!-- SALUTATION ET MESSAGE -->
+                    <p style="margin: 0 0 6px 0; font-size: 15px; font-weight: 700; color: #111827;">
+                      Bonjour <span style="color: #08121A;">{{ user_name|default:"Candidat" }}</span>,
+                    </p>
+                    <p style="margin: 0 auto; max-width: 460px; font-size: 14px; line-height: 1.55; color: #4B5563;">
+                      {% block intro_text %}
+                      Voici votre code de vérification pour accéder à votre compte Kenno.<br/>
+                      Ce code est valide pendant {{ expiry_minutes|default:"10" }} minutes.
+                      {% endblock %}
+                    </p>
+
+                  </td>
+                </tr>
+
+                <!-- CONTENU PRINCIPAL DYNAMIQUE (OTP, BOUTON CTA, CARTE OU DIGEST) -->
+                <tr>
+                  <td align="center" class="mobile-padding" style="padding: 18px 36px 12px 36px;">
+                    {% block main_content %}
+                    <!-- Par défaut : 6 CASES DU CODE OTP (Reproduction fidèle de la maquette) -->
+                    {% include "emails/_otp_digits.html" %}
+
+                    {% if cta_url %}
+                    <!-- Bouton CTA Jaune Kenno -->
+                    <table border="0" cellpadding="0" cellspacing="0" style="margin: 18px auto 10px auto;">
+                      <tr>
+                        <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+                          <a href="{{ cta_url }}" target="_blank" style="display: inline-block; padding: 14px 32px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14.5px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+                            {{ cta_label|default:"Continuer sur Kenno" }} →
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                    {% endif %}
+                    {% endblock %}
+                  </td>
+                </tr>
+
+                <!-- BANDEAU INFO / EXPIRATION / REMINDER -->
+                {% block info_banner %}
+                {% endblock %}
+
+              </table>
+            </td>
+          </tr>
+
+          <!-- BLOC REASSURANCE (3 COLONNES) - Affiché pour les codes de sécurité / OTP -->
+          {% block assurance_section %}
+          {% if show_otp_security or otp_digits %}
+          <tr>
+            <td class="email-assurance mobile-padding" bgcolor="#FFFFFF" style="padding: 18px 30px; background-color: #FFFFFF; border-top: 1px solid #F3F4F6;">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                  <!-- Col 1 -->
+                  <td class="security-col" align="center" valign="top" width="33.33%" style="padding: 4px 14px; border-right: 1px solid #E5E7EB;">
+                    <div style="margin-bottom: 6px;"><img src="cid:icon-shield" width="24" height="24" alt="" style="display: inline-block; border: 0;"></div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #4B5563; line-height: 1.35; max-width: 130px; margin: 0 auto;">
+                      {{ assurance_1|default:"Ne partagez jamais ce code avec personne." }}
+                    </div>
+                  </td>
+                  <!-- Col 2 -->
+                  <td class="security-col" align="center" valign="top" width="33.33%" style="padding: 4px 14px; border-right: 1px solid #E5E7EB;">
+                    <div style="margin-bottom: 6px;"><img src="cid:icon-lock" width="24" height="24" alt="" style="display: inline-block; border: 0;"></div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #4B5563; line-height: 1.35; max-width: 140px; margin: 0 auto;">
+                      {{ assurance_2|default:"Kenno ne vous demandera jamais ce code par téléphone." }}
+                    </div>
+                  </td>
+                  <!-- Col 3 -->
+                  <td class="security-col" align="center" valign="top" width="33.33%" style="padding: 4px 14px;">
+                    <div style="margin-bottom: 6px;"><img src="cid:icon-globe" width="24" height="24" alt="" style="display: inline-block; border: 0;"></div>
+                    <div style="font-size: 11.5px; font-weight: 500; color: #4B5563; line-height: 1.35; max-width: 130px; margin: 0 auto;">
+                      {{ assurance_3|default:"Utilisez ce code uniquement sur notre site ou application." }}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+          {% endblock %}
+
+          <!-- FOOTER SOMBRE SIGNATURE (Black Footer) -->
+          <tr>
+            <td class="email-footer" bgcolor="#08121A" style="padding: 26px 30px; background-color: #08121A; color: #9CA3AF; text-align: center;">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                
+                <!-- Logo & Slogan Footer -->
+                <tr>
+                  <td align="center" style="padding-bottom: 12px;">
+                    <a href="{{ site_url|default:'https://kenno.fr' }}" target="_blank" style="text-decoration: none; display: inline-block;">
+                      <img src="cid:kenno-logo-on-dark" width="136" height="34" alt="Kenno" style="display: block; margin: 0 auto; width: 136px; height: 34px; border: 0;">
+                    </a>
+                  </td>
+                </tr>
+
+                <!-- Slogan -->
+                <tr>
+                  <td align="center" style="font-size: 12px; color: #9CA3AF; padding-bottom: 20px;">
+                    Des opportunités pour un meilleur demain.
+                  </td>
+                </tr>
+
+                <!-- Réseaux Sociaux (LinkedIn, X, Instagram, YouTube) -->
+                <tr>
+                  <td align="center" style="padding-bottom: 22px;">
+                    <table border="0" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <!-- LinkedIn -->
+                        <td style="padding: 0 8px;">
+                          <a href="https://linkedin.com/company/kenno" target="_blank" style="display: inline-block; width: 32px; height: 32px; border-radius: 50%; background-color: #1A2430; text-align: center; line-height: 32px;"><img src="cid:icon-linkedin" width="18" height="18" alt="LinkedIn" style="display: inline-block; margin-top: 7px; border: 0;"></a>
+                        </td>
+                        <!-- X (Twitter) -->
+                        <td style="padding: 0 8px;">
+                          <a href="https://x.com/kenno" target="_blank" style="display: inline-block; width: 32px; height: 32px; border-radius: 50%; background-color: #1A2430; text-align: center; line-height: 32px;"><img src="cid:icon-x" width="16" height="16" alt="X" style="display: inline-block; margin-top: 8px; border: 0;"></a>
+                        </td>
+                        <!-- Instagram -->
+                        <td style="padding: 0 8px;">
+                          <a href="https://instagram.com/kenno" target="_blank" style="display: inline-block; width: 32px; height: 32px; border-radius: 50%; background-color: #1A2430; text-align: center; line-height: 32px;"><img src="cid:icon-instagram" width="18" height="18" alt="Instagram" style="display: inline-block; margin-top: 7px; border: 0;"></a>
+                        </td>
+                        <!-- YouTube -->
+                        <td style="padding: 0 8px;">
+                          <a href="https://youtube.com/@kenno" target="_blank" style="display: inline-block; width: 32px; height: 32px; border-radius: 50%; background-color: #1A2430; text-align: center; line-height: 32px;"><img src="cid:icon-youtube" width="18" height="18" alt="YouTube" style="display: inline-block; margin-top: 7px; border: 0;"></a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Liens légaux -->
+                <tr>
+                  <td align="center" class="footer-links" style="font-size: 11.5px; color: #6B7280; border-top: 1px solid #1F2937; padding-top: 18px;">
+                    <a href="{{ frontend_url|default:'https://kenno.fr' }}/aide" target="_blank" style="color: #9CA3AF; text-decoration: none; margin: 0 10px;">Centre d’aide</a>
+                    <span style="color: #374151;">•</span>
+                    <a href="{{ frontend_url|default:'https://kenno.fr' }}/legal/confidentialite" target="_blank" style="color: #9CA3AF; text-decoration: none; margin: 0 10px;">Confidentialité</a>
+                    <span style="color: #374151;">•</span>
+                    <a href="{{ unsubscribe_url|default:'#' }}" target="_blank" style="color: #9CA3AF; text-decoration: none; margin: 0 10px;">Se désinscrire</a>
+                  </td>
+                </tr>
+
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

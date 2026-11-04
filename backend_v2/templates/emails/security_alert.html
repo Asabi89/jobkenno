@@ -1,0 +1,60 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Alerte de sécurité — Mot de passe modifié{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-shield" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{{ user_name }}</strong>,<br/>
+Le mot de passe associé à votre compte Kenno vient d'être modifié avec succès.
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F8F9FA; border-radius: 14px; border: 1px solid #E5E7EB; padding: 18px; margin: 12px 0 20px 0;">
+  <tr>
+    <td style="font-size: 13.5px; line-height: 1.5; color: #374151;">
+      <table border="0" cellpadding="4" cellspacing="0" width="100%">
+        <tr>
+          <td width="35%" style="font-weight: 700; color: #1F2937;">Date & heure :</td>
+          <td style="color: #4B5563;">{{ change_time|default:"Aujourd'hui" }}</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700; color: #1F2937;">Adresse IP :</td>
+          <td style="color: #4B5563;">{{ ip_address|default:"Non communiquée" }}</td>
+        </tr>
+        <tr>
+          <td style="font-weight: 700; color: #1F2937;">Appareil :</td>
+          <td style="color: #4B5563;">{{ user_agent|default:"Navigateur web" }}</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FDEEF0; border-radius: 14px; border: 1px solid #F7CDD3; padding: 16px; margin-bottom: 22px;">
+  <tr>
+    <td valign="top" style="font-size: 13px; line-height: 1.45; color: #991B1B;">
+      <strong style="color: #7F1D1D;">Vous n'êtes pas à l'origine de cette action ?</strong><br/>
+      Si vous n'avez pas demandé ce changement, sécurisez immédiatement votre compte en cliquant ci-dessous pour réinitialiser vos accès.
+    </td>
+  </tr>
+</table>
+
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto 10px auto;">
+  <tr>
+    <td align="center">
+      <a href="{{ security_url|default:'https://kenno.fr' }}" class="btn-primary" style="display: inline-block; background-color: #08121A; color: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 14.5px; font-weight: 800; text-decoration: none; padding: 13px 30px; border-radius: 30px;">
+        Sécuriser mon compte
+      </a>
+    </td>
+  </tr>
+</table>
+{% endblock %}
+
+{% block closing_note %}
+Pour toute question relative à la sécurité de votre compte, contactez immédiatement <a href="mailto:{{ support_email|default:'support@kenno.fr' }}" style="color: #08121A; font-weight: 700;">{{ support_email|default:'support@kenno.fr' }}</a>.
+{% endblock %}

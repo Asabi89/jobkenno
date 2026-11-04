@@ -1,0 +1,105 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Votre demande a bien été reçue{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-message-square" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Nous avons bien reçu votre demande concernant <strong>{{ topic|default:"votre espace Kenno" }}</strong>.
+{% endblock %}
+
+{% block main_content %}
+<!-- Carte récapitulative du message -->
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 1.5px solid #E5E7EB; box-shadow: 0 4px 12px rgba(8, 18, 26, 0.05); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 20px 22px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #6B7280; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Récapitulatif de votre message
+      </div>
+      <div style="font-size: 14px; font-weight: 800; color: #08121A; margin-bottom: 10px;">
+        Sujet : {{ topic|default:"Assistance générale" }}
+      </div>
+      {% if message_excerpt %}
+      <div style="padding: 12px 14px; background-color: #F9FAFB; border-left: 3px solid #FEBC06; border-radius: 6px; font-size: 13px; color: #4B5563; line-height: 1.5; font-style: italic;">
+        « {{ message_excerpt }} »
+      </div>
+      {% endif %}
+    </td>
+  </tr>
+</table>
+
+{% if help_center_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{{ help_center_url }}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Consulter notre Centre d'aide →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}
+
+{% block info_banner %}
+<tr>
+  <td align="center" class="mobile-padding" style="padding: 10px 36px 20px 36px;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #F8F9FA; border-radius: 14px; border: 1px solid #E5E7EB; padding: 14px 18px;">
+      <tr>
+        <td width="36" valign="middle" align="center" style="padding-right: 12px;">
+          <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #FFFFFF; border: 1px solid #D1D5DB; text-align: center; line-height: 32px;">
+            <span style="line-height: 1;"><img src="cid:icon-clock" width="18" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0;"></span>
+          </div>
+        </td>
+        <td valign="middle" align="left" style="font-size: 12.5px; line-height: 1.45;">
+          <div style="font-weight: 700; color: #1F2937;">
+            Délai moyen de réponse : moins de 24h ouvrées
+          </div>
+          <div style="color: #6B7280; font-size: 11.5px;">
+            Nos équipes traitent chaque demande avec attention du lundi au vendredi.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endblock %}
+
+{% block assurance_section %}
+<tr>
+  <td class="mobile-padding" style="padding: 24px 36px; background-color: #FFFFFF; border-top: 1px solid #F3F4F6;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tr>
+        <td class="security-col" align="center" valign="top" width="33.33%" style="padding: 4px 14px; border-right: 1px solid #E5E7EB;">
+          <div style="margin-bottom: 8px;">
+            <span style="line-height: 1;"><img src="cid:icon-user" width="18" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0;"></span>
+          </div>
+          <div style="font-size: 11.5px; font-weight: 500; color: #4B5563; line-height: 1.35; max-width: 130px; margin: 0 auto;">
+            Un conseiller humain étudie personnellement votre demande.
+          </div>
+        </td>
+        <td class="security-col" align="center" valign="top" width="33.33%" style="padding: 4px 14px; border-right: 1px solid #E5E7EB;">
+          <div style="margin-bottom: 8px;">
+            <span style="line-height: 1;"><img src="cid:icon-mail" width="18" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0;"></span>
+          </div>
+          <div style="font-size: 11.5px; font-weight: 500; color: #4B5563; line-height: 1.35; max-width: 140px; margin: 0 auto;">
+            Vous recevrez la réponse directement sur votre boîte e-mail.
+          </div>
+        </td>
+        <td class="security-col" align="center" valign="top" width="33.33%" style="padding: 4px 14px;">
+          <div style="margin-bottom: 8px;">
+            <span style="line-height: 1;"><img src="cid:icon-circle-help" width="18" height="18" alt="" style="display: inline-block; vertical-align: middle; border: 0;"></span>
+          </div>
+          <div style="font-size: 11.5px; font-weight: 500; color: #4B5563; line-height: 1.35; max-width: 130px; margin: 0 auto;">
+            Consultez notre FAQ pour trouver des réponses immédiates.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endblock %}

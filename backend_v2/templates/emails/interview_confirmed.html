@@ -1,0 +1,69 @@
+{% extends "emails/base_email.html" %}
+
+{% block title %}Entretien confirmé : {{ job_title }} chez {{ company_name }}{% endblock %}
+
+{% block hero_icon %}
+<div style="display: inline-block; margin-bottom: 6px;">
+  <div style="display: inline-block; width: 80px; height: 80px; border-radius: 24px; background-color: #FEBC06; text-align: center;"><img src="cid:icon-calendar-check" width="46" height="46" alt="" style="display: inline-block; margin-top: 17px; border: 0;"></div>
+</div>
+{% endblock %}
+
+{% block intro_text %}
+Bonjour <strong>{{ user_name }}</strong>,<br/>
+Votre entretien pour le poste <strong>{{ job_title }}</strong> est officiellement confirmé !
+{% endblock %}
+
+{% block main_content %}
+<table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #FFFFFF; border-radius: 16px; border: 1.5px solid #E5E7EB; box-shadow: 0 4px 12px rgba(8, 18, 26, 0.05); margin: 10px auto 16px auto; max-width: 460px;">
+  <tr>
+    <td style="padding: 20px 22px;">
+      <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #6B7280; letter-spacing: 0.5px; margin-bottom: 6px;">
+        Détails du rendez-vous confirmé
+      </div>
+      <div style="font-size: 17px; font-weight: 800; color: #08121A; margin-bottom: 12px;">
+        {{ interview_date }} à {{ interview_time }}
+      </div>
+
+      <table border="0" cellpadding="0" cellspacing="0" width="100%" style="font-size: 13px; color: #374151;">
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280; width: 110px;">Entreprise :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ company_name }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280;">Poste :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ job_title }}</td>
+        </tr>
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280;">Format :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ interview_format|default:"Visioconférence" }}</td>
+        </tr>
+        {% if interviewer_name %}
+        <tr>
+          <td style="padding: 6px 0; color: #6B7280;">Interlocuteur :</td>
+          <td style="padding: 6px 0; font-weight: 700; color: #08121A;">{{ interviewer_name }}{% if interviewer_role %} ({{ interviewer_role }}){% endif %}</td>
+        </tr>
+        {% endif %}
+      </table>
+
+      {% if meeting_url %}
+      <div style="margin-top: 14px; padding: 12px 14px; background-color: #FEF9E7; border: 1px solid #FDE68A; border-radius: 8px; font-size: 12px; color: #854D0E;">
+        Lien de connexion visio :<br/>
+        <a href="{{ meeting_url }}" target="_blank" style="color: #08121A; font-weight: 700; text-decoration: underline; word-break: break-all;">{{ meeting_url }}</a>
+      </div>
+      {% endif %}
+    </td>
+  </tr>
+</table>
+
+{% if calendar_ics_url or meeting_url %}
+<table border="0" cellpadding="0" cellspacing="0" style="margin: 16px auto 10px auto;">
+  <tr>
+    <td align="center" style="border-radius: 12px; background-color: #FEBC06;">
+      <a href="{% firstof calendar_ics_url meeting_url '#' %}" target="_blank" style="display: inline-block; padding: 14px 34px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 800; color: #08121A; text-decoration: none; border-radius: 12px; letter-spacing: -0.2px;">
+        Ajouter à mon calendrier (.ics) →
+      </a>
+    </td>
+  </tr>
+</table>
+{% endif %}
+{% endblock %}
