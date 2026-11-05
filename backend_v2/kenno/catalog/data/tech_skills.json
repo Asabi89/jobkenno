@@ -1,0 +1,422 @@
+[
+ {
+  "name": "React",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/react.svg"
+ },
+ {
+  "name": "React Native",
+  "category": "Mobile",
+  "popular": true,
+  "logo_path": "tech_logos/react-native.svg"
+ },
+ {
+  "name": "TypeScript",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/typescript.svg"
+ },
+ {
+  "name": "JavaScript",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/javascript.svg"
+ },
+ {
+  "name": "Next.js",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/nextjs.svg"
+ },
+ {
+  "name": "Vue.js",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/vuejs.svg"
+ },
+ {
+  "name": "Angular",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/angular.svg"
+ },
+ {
+  "name": "Svelte",
+  "category": "Frontend",
+  "popular": false,
+  "logo_path": "tech_logos/svelte.svg"
+ },
+ {
+  "name": "HTML5",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/html5.svg"
+ },
+ {
+  "name": "CSS3",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/css3.svg"
+ },
+ {
+  "name": "Tailwind CSS",
+  "category": "Frontend",
+  "popular": true,
+  "logo_path": "tech_logos/tailwindcss.svg"
+ },
+ {
+  "name": "Redux",
+  "category": "Frontend",
+  "popular": false,
+  "logo_path": "tech_logos/redux.svg"
+ },
+ {
+  "name": "Vite",
+  "category": "Outil",
+  "popular": false,
+  "logo_path": "tech_logos/vite.svg"
+ },
+ {
+  "name": "Bootstrap",
+  "category": "Frontend",
+  "popular": false,
+  "logo_path": "tech_logos/bootstrap.svg"
+ },
+ {
+  "name": "Sass",
+  "category": "Frontend",
+  "popular": false,
+  "logo_path": "tech_logos/sass.svg"
+ },
+ {
+  "name": "Python",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/python.svg"
+ },
+ {
+  "name": "Django",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/django.svg"
+ },
+ {
+  "name": "FastAPI",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/fastapi.svg"
+ },
+ {
+  "name": "Node.js",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/nodejs.svg"
+ },
+ {
+  "name": "Express",
+  "category": "Backend",
+  "popular": false,
+  "logo_path": "tech_logos/express.svg"
+ },
+ {
+  "name": "Java",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/java.svg"
+ },
+ {
+  "name": "Spring Boot",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/spring.svg"
+ },
+ {
+  "name": "C#",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/csharp.svg"
+ },
+ {
+  "name": ".NET",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/dotnet.svg"
+ },
+ {
+  "name": "C++",
+  "category": "Langage",
+  "popular": false,
+  "logo_path": "tech_logos/cplusplus.svg"
+ },
+ {
+  "name": "C",
+  "category": "Langage",
+  "popular": false,
+  "logo_path": "tech_logos/c.svg"
+ },
+ {
+  "name": "Go",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/go.svg"
+ },
+ {
+  "name": "Rust",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/rust.svg"
+ },
+ {
+  "name": "PHP",
+  "category": "Langage",
+  "popular": true,
+  "logo_path": "tech_logos/php.svg"
+ },
+ {
+  "name": "Laravel",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/laravel.svg"
+ },
+ {
+  "name": "Symfony",
+  "category": "Backend",
+  "popular": true,
+  "logo_path": "tech_logos/symfony.svg"
+ },
+ {
+  "name": "Ruby",
+  "category": "Langage",
+  "popular": false,
+  "logo_path": "tech_logos/ruby.svg"
+ },
+ {
+  "name": "Ruby on Rails",
+  "category": "Backend",
+  "popular": false,
+  "logo_path": "tech_logos/rails.svg"
+ },
+ {
+  "name": "Flutter",
+  "category": "Mobile",
+  "popular": true,
+  "logo_path": "tech_logos/flutter.svg"
+ },
+ {
+  "name": "Swift",
+  "category": "Mobile",
+  "popular": true,
+  "logo_path": "tech_logos/swift.svg"
+ },
+ {
+  "name": "Kotlin",
+  "category": "Mobile",
+  "popular": true,
+  "logo_path": "tech_logos/kotlin.svg"
+ },
+ {
+  "name": "Android",
+  "category": "Mobile",
+  "popular": true,
+  "logo_path": "tech_logos/android.svg"
+ },
+ {
+  "name": "iOS",
+  "category": "Mobile",
+  "popular": true,
+  "logo_path": "tech_logos/apple.svg"
+ },
+ {
+  "name": "SQL",
+  "category": "Base de données",
+  "popular": true,
+  "logo_path": "tech_logos/sql.svg"
+ },
+ {
+  "name": "PostgreSQL",
+  "category": "Base de données",
+  "popular": true,
+  "logo_path": "tech_logos/postgresql.svg"
+ },
+ {
+  "name": "MySQL",
+  "category": "Base de données",
+  "popular": true,
+  "logo_path": "tech_logos/mysql.svg"
+ },
+ {
+  "name": "MongoDB",
+  "category": "Base de données",
+  "popular": true,
+  "logo_path": "tech_logos/mongodb.svg"
+ },
+ {
+  "name": "Redis",
+  "category": "Base de données",
+  "popular": true,
+  "logo_path": "tech_logos/redis.svg"
+ },
+ {
+  "name": "SQLite",
+  "category": "Base de données",
+  "popular": false,
+  "logo_path": "tech_logos/sqlite.svg"
+ },
+ {
+  "name": "Firebase",
+  "category": "Cloud",
+  "popular": true,
+  "logo_path": "tech_logos/firebase.svg"
+ },
+ {
+  "name": "Supabase",
+  "category": "Cloud",
+  "popular": true,
+  "logo_path": "tech_logos/supabase.svg"
+ },
+ {
+  "name": "Elasticsearch",
+  "category": "Base de données",
+  "popular": false,
+  "logo_path": "tech_logos/elasticsearch.svg"
+ },
+ {
+  "name": "Docker",
+  "category": "DevOps",
+  "popular": true,
+  "logo_path": "tech_logos/docker.svg"
+ },
+ {
+  "name": "Kubernetes",
+  "category": "DevOps",
+  "popular": true,
+  "logo_path": "tech_logos/kubernetes.svg"
+ },
+ {
+  "name": "AWS",
+  "category": "Cloud",
+  "popular": true,
+  "logo_path": "tech_logos/aws.svg"
+ },
+ {
+  "name": "Google Cloud",
+  "category": "Cloud",
+  "popular": true,
+  "logo_path": "tech_logos/gcp.svg"
+ },
+ {
+  "name": "Microsoft Azure",
+  "category": "Cloud",
+  "popular": true,
+  "logo_path": "tech_logos/azure.svg"
+ },
+ {
+  "name": "Git",
+  "category": "DevOps",
+  "popular": true,
+  "logo_path": "tech_logos/git.svg"
+ },
+ {
+  "name": "GitHub",
+  "category": "DevOps",
+  "popular": true,
+  "logo_path": "tech_logos/github.svg"
+ },
+ {
+  "name": "GitLab",
+  "category": "DevOps",
+  "popular": false,
+  "logo_path": "tech_logos/gitlab.svg"
+ },
+ {
+  "name": "Linux",
+  "category": "Système",
+  "popular": true,
+  "logo_path": "tech_logos/linux.svg"
+ },
+ {
+  "name": "Terraform",
+  "category": "DevOps",
+  "popular": false,
+  "logo_path": "tech_logos/terraform.svg"
+ },
+ {
+  "name": "Nginx",
+  "category": "DevOps",
+  "popular": false,
+  "logo_path": "tech_logos/nginx.svg"
+ },
+ {
+  "name": "GraphQL",
+  "category": "API",
+  "popular": true,
+  "logo_path": "tech_logos/graphql.svg"
+ },
+ {
+  "name": "Bash",
+  "category": "Système",
+  "popular": false,
+  "logo_path": "tech_logos/bash.svg"
+ },
+ {
+  "name": "Figma",
+  "category": "Design",
+  "popular": true,
+  "logo_path": "tech_logos/figma.svg"
+ },
+ {
+  "name": "Postman",
+  "category": "Outil",
+  "popular": true,
+  "logo_path": "tech_logos/postman.svg"
+ },
+ {
+  "name": "Jira",
+  "category": "Gestion",
+  "popular": true,
+  "logo_path": "tech_logos/jira.svg"
+ },
+ {
+  "name": "VS Code",
+  "category": "Outil",
+  "popular": true,
+  "logo_path": "tech_logos/vscode.svg"
+ },
+ {
+  "name": "Notion",
+  "category": "Outil",
+  "popular": true,
+  "logo_path": "tech_logos/notion.svg"
+ },
+ {
+  "name": "Trello",
+  "category": "Gestion",
+  "popular": false,
+  "logo_path": "tech_logos/trello.svg"
+ },
+ {
+  "name": "Jest",
+  "category": "Test",
+  "popular": false,
+  "logo_path": "tech_logos/jest.svg"
+ },
+ {
+  "name": "PyTorch",
+  "category": "IA & Data",
+  "popular": true,
+  "logo_path": "tech_logos/pytorch.svg"
+ },
+ {
+  "name": "TensorFlow",
+  "category": "IA & Data",
+  "popular": true,
+  "logo_path": "tech_logos/tensorflow.svg"
+ },
+ {
+  "name": "Pandas",
+  "category": "IA & Data",
+  "popular": false,
+  "logo_path": "tech_logos/pandas.svg"
+ }
+]
