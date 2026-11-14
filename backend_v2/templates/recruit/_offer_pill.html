@@ -1,0 +1,9 @@
+{# Pastille de statut d'une proposition. Param : status #}
+{% if status == 'draft' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600">Brouillon</span>
+{% elif status == 'pending_approval' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-amber-50 text-amber-700">En validation</span>
+{% elif status == 'sent' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-blue-50 text-blue-700">Envoyée</span>
+{% elif status == 'accepted' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-emerald-50 text-emerald-700">Acceptée</span>
+{% elif status == 'declined' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-rose-50 text-rose-700">Refusée</span>
+{% elif status == 'withdrawn' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-500">Retirée</span>
+{% elif status == 'expired' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-500">Expirée</span>
+{% else %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600">{{ status }}</span>{% endif %}

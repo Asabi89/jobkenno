@@ -1,0 +1,333 @@
+{% extends "recruit/_app.html" %}
+{% block title %}{% if job %}Modifier l'offre{% else %}Créer une offre{% endif %} — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='jobs' %}
+{{ init|json_script:"job-init" }}
+{{ contract_types|json_script:"d-contracts" }}
+{{ work_modes|json_script:"d-modes" }}
+
+<form method="post" x-data="jobForm()"
+      action="{% if job %}{% url 'recruit-job-edit' job.pk %}{% else %}{% url 'recruit-job-new' %}{% endif %}">
+  {% csrf_token %}
+
+  {# Champs cachés synchronisés avec Alpine #}
+  <input type="hidden" name="missions_json" :value="JSON.stringify(missions)">
+  <input type="hidden" name="requirements_json" :value="JSON.stringify(requirements)">
+  <input type="hidden" name="skills_json" :value="JSON.stringify(skills)">
+  <input type="hidden" name="questions_json" :value="JSON.stringify(questions)">
+
+  {# En-tête #}
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">{% if job %}Modifier l'offre{% else %}Créer une offre{% endif %}</h1>
+      <p class="mt-1 text-[15px] text-slate-500">Publiez une offre structurée avec matching automatique des candidats.</p>
+    </div>
+    <a href="{% url 'recruit-jobs' %}" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-200 text-[13.5px] font-semibold text-slate-700 hover:bg-slate-50">Annuler</a>
+  </div>
+
+  {% if company.status != 'verified' %}
+  <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[13px] text-amber-900 flex items-start gap-2.5">
+    <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+    <div>
+      <p class="font-bold">Dossier entreprise en cours de validation</p>
+      <p class="text-[12.5px] text-amber-800 mt-0.5">Vous pouvez préparer et enregistrer vos offres en <strong>brouillon</strong>, mais la publication en ligne sera débloquée uniquement après acceptation de votre dossier par l'équipe Kenno.</p>
+    </div>
+  </div>
+  {% endif %}
+
+  {# Stepper — n'affiche ✓ que lorsque l'étape est réellement complète #}
+  <div class="mt-4 flex items-center gap-2 overflow-x-auto rounded-2xl border border-slate-100 bg-white p-2">
+    <template x-for="s in steps" :key="s.n">
+      <button type="button" @click="goToStep(s.n)"
+              class="flex-1 min-w-[120px] flex items-center justify-center gap-2 rounded-xl py-2.5 transition-colors"
+              :class="step === s.n ? 'bg-brand-500 text-slate-900' : stepValid(s.n) ? 'bg-emerald-50 text-emerald-800' : 'text-slate-400 hover:bg-slate-50'">
+        <span class="h-5 w-5 rounded-full flex items-center justify-center text-[11px] font-bold"
+              :class="step === s.n ? 'bg-white text-brand-700' : stepValid(s.n) ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-500'">
+          <span x-show="!stepValid(s.n) || step === s.n" x-text="s.n"></span>
+          <span x-show="stepValid(s.n) && step !== s.n" x-cloak>&check;</span>
+        </span>
+        <span class="text-[13px] font-semibold hidden sm:inline" x-text="s.label"></span>
+      </button>
+    </template>
+  </div>
+
+  <div class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+    <div x-show="stepError" x-cloak role="alert" class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] font-semibold text-rose-700" x-text="stepError"></div>
+
+    {# Étape 1 — Général #}
+    <div x-show="step === 1" class="space-y-4">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">1. Informations générales</h2>
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Intitulé du poste *</label>
+        <input x-model="title" name="title" placeholder="Ex. Développeur Full Stack React / Node.js"
+               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] text-slate-800 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none">
+      </div>
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Accroche (résumé court)</label>
+        <input x-model="summary" name="summary" maxlength="300" placeholder="Une phrase qui donne envie de postuler"
+               class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] text-slate-800 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none">
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Type de contrat</label>
+          <select x-model="contract_type" name="contract_type" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[13.5px] text-slate-800 bg-white outline-none focus:border-brand-400">
+            <option value="">—</option>
+            {% for value, label in contract_types %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Mode de travail</label>
+          <select x-model="work_mode" name="work_mode" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[13.5px] text-slate-800 bg-white outline-none focus:border-brand-400">
+            <option value="">—</option>
+            {% for value, label in work_modes %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Lieu</label>
+          <input x-model="location" name="location" placeholder="Ex. Paris, France"
+                 class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] text-slate-800 outline-none focus:border-brand-400">
+        </div>
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Expérience</label>
+          <select x-model="experience_level" name="experience_level" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[13.5px] text-slate-800 bg-white outline-none focus:border-brand-400">
+            <option value="">—</option>
+            {% for value, label in experience_levels %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    {# Étape 2 — Description + IA #}
+    <div x-show="step === 2" x-cloak class="space-y-3">
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <h2 class="text-[17px] font-display font-bold text-slate-900">2. Description & missions</h2>
+      </div>
+      <div class="flex items-center justify-between gap-3 rounded-xl bg-brand-50 border border-brand-100 p-3 flex-wrap">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg class="w-5 h-5 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l1.9 5.8L20 9l-4.9 3.3L17 18l-5-3.5L7 18l1.9-5.7L4 9l6.1-1.2L12 2z"/></svg>
+          <span class="text-[13px] font-semibold text-brand-800">Assistant de rédaction IA Kenno</span>
+        </div>
+        <button type="button" @click="generate()" :disabled="generating"
+                class="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400 disabled:opacity-60">
+          <span x-show="!generating">Générer l'offre</span>
+          <span x-show="generating" x-cloak class="flex items-center gap-2"><svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity=".25"/><path d="M21 12a9 9 0 00-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Génération…</span>
+        </button>
+      </div>
+      <p x-show="aiError" x-cloak class="text-[12.5px] text-rose-600" x-text="aiError"></p>
+      <p x-show="aiMethod === 'rules'" x-cloak class="text-[12.5px] text-amber-600">Assistant IA indisponible : brouillon généré par règles, à compléter.</p>
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Description du poste</label>
+        <textarea x-model="description" name="description" rows="9"
+                  class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-slate-800 outline-none focus:border-brand-400"></textarea>
+      </div>
+      {# Missions #}
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Missions</label>
+        <div class="space-y-1.5">
+          <template x-for="(m, i) in missions" :key="i">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+              <input x-model="missions[i]" class="flex-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] text-slate-800 outline-none focus:border-brand-400">
+              <button type="button" @click="missions.splice(i,1)" class="text-slate-400 hover:text-rose-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            </div>
+          </template>
+        </div>
+        <button type="button" @click="missions.push('')" class="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-700 hover:text-brand-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>Ajouter une mission</button>
+      </div>
+    </div>
+
+    {# Étape 3 — Compétences & profil #}
+    <div x-show="step === 3" x-cloak class="space-y-4">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">3. Compétences & profil recherché</h2>
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Compétences clés (utilisées pour le matching automatique)</label>
+        <div class="flex flex-wrap gap-2">
+          <template x-for="(s, i) in skills" :key="i">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-[12.5px] font-medium text-brand-800">
+              <span x-text="s"></span>
+              <button type="button" @click="skills.splice(i,1)"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            </span>
+          </template>
+        </div>
+        <div class="mt-2 flex gap-2">
+          <input x-model="newSkill" @keydown.enter.prevent="addSkill()" placeholder="Ajouter une compétence (ex. React, Docker)…"
+                 class="flex-1 rounded-xl border border-slate-200 px-3.5 py-2 text-[13px] text-slate-800 outline-none focus:border-brand-400">
+          <button type="button" @click="addSkill()" class="h-10 px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">Ajouter</button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Profil recherché</label>
+        <div class="space-y-1.5">
+          <template x-for="(r, i) in requirements" :key="i">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>
+              <input x-model="requirements[i]" class="flex-1 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] text-slate-800 outline-none focus:border-brand-400">
+              <button type="button" @click="requirements.splice(i,1)" class="text-slate-400 hover:text-rose-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+            </div>
+          </template>
+        </div>
+        <button type="button" @click="requirements.push('')" class="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-700 hover:text-brand-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>Ajouter un élément</button>
+      </div>
+    </div>
+
+    {# Étape 4 — Questions de présélection #}
+    <div x-show="step === 4" x-cloak class="space-y-3">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">4. Questions de présélection</h2>
+      <p class="text-[12.5px] text-slate-500">Les candidats y répondront lors de leur candidature.</p>
+      <div class="space-y-2">
+        <template x-for="(q, i) in questions" :key="i">
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 p-3">
+            <input x-model="q.text" placeholder="Votre question…" class="flex-1 text-[13px] text-slate-800 outline-none">
+            <label class="flex items-center gap-1.5 text-[12px] text-slate-500 shrink-0">
+              <input type="checkbox" x-model="q.required" class="rounded"> Obligatoire
+            </label>
+            <button type="button" @click="questions.splice(i,1)" class="text-slate-400 hover:text-rose-500 shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m-1 0v14a2 2 0 01-2 2H9a2 2 0 01-2-2V6"/></svg></button>
+          </div>
+        </template>
+      </div>
+      <button type="button" @click="questions.push({text:'', required:true})" class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-700 hover:text-brand-800"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>Ajouter une question</button>
+    </div>
+
+    {# Étape 5 — Récapitulatif #}
+    <div x-show="step === 5" x-cloak class="space-y-4">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">5. Récapitulatif & publication</h2>
+      <div class="rounded-xl bg-slate-50 p-4">
+        <p class="text-[18px] font-display font-bold text-slate-900" x-text="title || 'Intitulé manquant'"></p>
+        <p class="mt-1 text-[13px] text-slate-500">
+          <span x-text="contractLabel()"></span>
+          <span x-show="location"> · <span x-text="location"></span></span>
+          <span x-show="workModeLabel()"> · <span x-text="workModeLabel()"></span></span>
+        </p>
+      </div>
+      <div class="border-t border-slate-100 pt-3">
+        <p class="text-[13px] font-semibold text-slate-700">Description</p>
+        <p class="mt-1 text-[12.5px] leading-relaxed text-slate-500 whitespace-pre-line" x-text="description || 'Aucune description.'"></p>
+      </div>
+      <div class="border-t border-slate-100 pt-3">
+        <p class="text-[13px] font-semibold text-slate-700">Compétences (<span x-text="skills.length"></span>)</p>
+        <div class="mt-1.5 flex flex-wrap gap-1.5">
+          <template x-for="(s,i) in skills" :key="i"><span class="rounded-full bg-slate-200 px-2.5 py-0.5 text-[12px] font-medium text-slate-700" x-text="s"></span></template>
+          <span x-show="skills.length === 0" class="text-[12.5px] text-slate-400">Aucune compétence ajoutée.</span>
+        </div>
+      </div>
+    </div>
+
+    {# Navigation bas #}
+    <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+      <button type="button" x-show="step > 1" @click="stepError=''; step--" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>Précédent
+      </button>
+      <div x-show="step === 1"></div>
+      <div class="flex items-center gap-2">
+        <button type="submit" name="action" value="draft" x-show="step === 5" x-cloak class="h-10 px-4 rounded-xl {% if company.status != 'verified' %}bg-brand-500 text-slate-900 font-bold hover:bg-brand-400{% else %}border border-slate-200 text-slate-700 font-semibold hover:bg-slate-50{% endif %} text-[13px]">Enregistrer le brouillon</button>
+        <button type="button" x-show="step < 5" @click="nextStep()"
+                class="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">
+          Suivant<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+        </button>
+        {% if company.status == 'verified' %}
+        <button type="submit" name="action" value="publish" x-show="step === 5" x-cloak :disabled="!allRequiredValid()" class="inline-flex items-center gap-1.5 h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400 disabled:opacity-50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>Publier l'offre
+        </button>
+        {% else %}
+        <span x-show="step === 5" x-cloak title="Dossier entreprise en cours de validation" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 text-[13px] font-semibold cursor-not-allowed">
+          Publication bloquée (dossier en attente)
+        </span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function jobForm() {
+      const init = JSON.parse(document.getElementById('job-init').textContent);
+      const CONTRACTS = JSON.parse(document.getElementById('d-contracts').textContent);
+      const MODES = JSON.parse(document.getElementById('d-modes').textContent);
+      return {
+        step: 1,
+        stepError: '',
+        steps: [{n:1,label:'Général'},{n:2,label:'Description'},{n:3,label:'Compétences'},{n:4,label:'Questions'},{n:5,label:'Récap'}],
+        title: init.title, summary: init.summary, contract_type: init.contract_type, work_mode: init.work_mode,
+        experience_level: init.experience_level, location: init.location, description: init.description,
+        missions: init.missions || [], requirements: init.requirements || [], skills: init.skills || [],
+        questions: init.questions || [], newSkill: '',
+        generating: false, aiError: '', aiMethod: '',
+        missingForStep(n) {
+          const miss = [];
+          if (n === 1) {
+            if (!this.title.trim()) miss.push("l'intitulé du poste");
+            if (!this.contract_type) miss.push('le type de contrat');
+            if (!this.work_mode) miss.push('le mode de travail');
+            if (!this.location.trim()) miss.push('le lieu');
+          } else if (n === 2) {
+            if (this.description.trim().length < 30) miss.push('une description (30 caractères minimum)');
+          } else if (n === 3) {
+            if (this.skills.length < 1) miss.push('au moins une compétence clé');
+          } else if (n === 4) {
+            if (this.questions.some(q => !q.text || !q.text.trim())) miss.push('le texte de chaque question ajoutée');
+          }
+          return miss;
+        },
+        stepValid(n) {
+          if (n === 5) return this.allRequiredValid();
+          if (n === 4) return this.missingForStep(4).length === 0 && (this.step > 4 || this.questions.length > 0);
+          return this.missingForStep(n).length === 0;
+        },
+        allRequiredValid() {
+          return [1, 2, 3, 4].every(n => this.missingForStep(n).length === 0);
+        },
+        nextStep() {
+          const miss = this.missingForStep(this.step);
+          if (miss.length) {
+            this.stepError = 'Veuillez renseigner : ' + miss.join(', ') + '.';
+            return;
+          }
+          this.stepError = '';
+          this.step++;
+        },
+        goToStep(target) {
+          if (target <= this.step) {
+            this.stepError = '';
+            this.step = target;
+            return;
+          }
+          for (let n = 1; n < target; n++) {
+            const miss = this.missingForStep(n);
+            if (miss.length) {
+              this.step = n;
+              this.stepError = `Étape ${n} incomplète — veuillez renseigner : ${miss.join(', ')}.`;
+              return;
+            }
+          }
+          this.stepError = '';
+          this.step = target;
+        },
+        addSkill() { const v = this.newSkill.trim(); if (v && !this.skills.includes(v)) this.skills.push(v); this.newSkill=''; },
+        contractLabel() { const f = CONTRACTS.find(c => c[0] === this.contract_type); return f ? f[1] : 'Contrat non précisé'; },
+        workModeLabel() { const f = MODES.find(c => c[0] === this.work_mode); return f ? f[1] : ''; },
+        async generate() {
+          if (!this.title.trim()) { this.aiError = "Renseignez d'abord un intitulé de poste."; return; }
+          this.generating = true; this.aiError = '';
+          try {
+            const token = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            const body = new URLSearchParams({ title: this.title, contract: this.contractLabel(), location: this.location });
+            const res = await fetch('{% url "recruit-job-generate" %}', { method:'POST', headers:{'X-CSRFToken':token,'Content-Type':'application/x-www-form-urlencoded'}, body });
+            const data = await res.json();
+            if (!res.ok) { this.aiError = data.error || "L'assistant IA est indisponible."; return; }
+            if (data.summary && !this.summary) this.summary = data.summary;
+            if (data.description) this.description = data.description;
+            if (data.missions && data.missions.length) this.missions = data.missions;
+            if (data.requirements && data.requirements.length) this.requirements = data.requirements;
+            if (data.suggested_skills && data.suggested_skills.length)
+              this.skills = [...new Set([...this.skills, ...data.suggested_skills])];
+            this.aiMethod = data.method || '';
+          } catch (e) { this.aiError = "Erreur réseau pendant la génération."; }
+          finally { this.generating = false; }
+        },
+      };
+    }
+  </script>
+</form>
+
+{% endwith %}
+{% endblock %}

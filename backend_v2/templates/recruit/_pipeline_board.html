@@ -1,0 +1,61 @@
+{# Board kanban, re-rendu seul par HTMX après un changement d'étape. #}
+<div id="pipeline-board" class="mt-4 max-w-full overflow-x-auto overscroll-x-contain pb-4" tabindex="0" role="region" aria-label="Étapes du pipeline" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <div class="flex gap-4 min-w-max">
+    {% for col in columns %}
+    <div class="w-[78vw] max-w-[300px] shrink-0 rounded-2xl border border-slate-100 bg-slate-50 p-3">
+      <div class="flex items-center gap-2 pb-3">
+        <span class="h-3 w-3 rounded-full" style="background: {{ col.color }};"></span>
+        <span class="text-[14px] font-semibold text-slate-800">{{ col.label }}</span>
+        <span class="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-bold text-slate-600">{{ col.count }}</span>
+      </div>
+      <div class="space-y-2.5">
+        {% for app in col.items %}
+        <div class="rounded-xl border border-slate-100 bg-white p-3.5 shadow-sm">
+          <div class="flex items-start justify-between gap-2">
+            <a href="{% url 'recruit-application' app.id %}" class="flex items-center gap-2.5 min-w-0 group">
+              <span class="h-9 w-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[12px] font-semibold shrink-0">{{ app.initials }}</span>
+              <span class="min-w-0">
+                <span class="block text-[13.5px] font-semibold text-slate-800 truncate group-hover:text-brand-700">{{ app.name }}</span>
+                <span class="block text-[11.5px] text-slate-400 truncate">{{ app.job_title }}</span>
+              </span>
+            </a>
+            {% if app.match_score %}
+            {% if app.match_score >= 85 %}{% include "recruit/_ring.html" with value=app.match_score color="#16A34A" %}
+            {% else %}{% include "recruit/_ring.html" with value=app.match_score color="#2F6FE4" %}{% endif %}
+            {% endif %}
+          </div>
+          {% if app.skills %}
+          <div class="mt-2.5 flex flex-wrap gap-1">
+            {% for s in app.skills %}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{{ s }}</span>{% endfor %}
+          </div>
+          {% endif %}
+          <div class="mt-3 flex items-center justify-between border-t border-slate-50 pt-2">
+            <span class="text-[11px] text-slate-400 truncate pr-2">{{ app.email }}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              {% if col.prev %}
+              <button hx-post="{% url 'recruit-application-stage' app.id %}" hx-vals='{"stage": "{{ col.prev }}"}'
+                      hx-target="#pipeline-board" hx-swap="outerHTML"
+                      class="h-6 w-6 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200" title="Étape précédente">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              {% endif %}
+              {% if col.next %}
+              <button hx-post="{% url 'recruit-application-stage' app.id %}" hx-vals='{"stage": "{{ col.next }}"}'
+                      hx-target="#pipeline-board" hx-swap="outerHTML"
+                      class="h-6 w-6 flex items-center justify-center rounded-full bg-brand-100 text-brand-700 hover:bg-brand-200" title="Étape suivante">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+              </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <div class="rounded-xl border border-dashed border-slate-200 py-7 text-center">
+          <span class="text-[12px] text-slate-400">Aucune candidature</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

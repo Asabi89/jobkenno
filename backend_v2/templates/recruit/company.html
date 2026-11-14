@@ -1,0 +1,114 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Entreprise — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='company' %}
+
+<form method="post" enctype="multipart/form-data"
+      x-data="{
+        logoPreview: '{{ logo_url|default:""|escapejs }}',
+        logoName: '',
+        coverPreview: '{{ cover_url|default:""|escapejs }}',
+        coverName: '',
+        pickFile(e, target) {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          const url = URL.createObjectURL(f);
+          if (target === 'logo') { this.logoPreview = url; this.logoName = f.name; }
+          else { this.coverPreview = url; this.coverName = f.name; }
+        }
+      }">
+  {% csrf_token %}
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="min-w-0">
+      <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Profil entreprise</h1>
+      <p class="mt-1 text-[15px] text-slate-500">Les informations et médias affichés aux candidats sur votre fiche et vos offres.</p>
+    </div>
+    <button type="submit" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">Enregistrer</button>
+  </div>
+
+  {# Onglets Entreprise / Page carrière #}
+  <div class="mt-4 inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100">
+    <span class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-white text-slate-900 shadow-sm">Entreprise</span>
+    <a href="{% url 'recruit-career' %}" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold text-slate-500 hover:text-slate-800">Page carrière</a>
+  </div>
+
+  <section class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card space-y-5">
+    {# Bannière / Couverture #}
+    <div>
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <p class="text-[13px] font-semibold text-slate-800">Image de couverture</p>
+        <label class="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-200 text-[12.5px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4-4 4 4 4-6 4 6M4 4h16v16H4z"/></svg>
+          Choisir une couverture
+          <input type="file" name="cover" accept="image/png,image/jpeg,image/webp" class="hidden" @change="pickFile($event, 'cover')">
+        </label>
+      </div>
+      <div class="h-32 sm:h-36 rounded-xl bg-slate-100 border border-slate-200/70 overflow-hidden relative flex items-center justify-center">
+        <template x-if="coverPreview">
+          <img :src="coverPreview" alt="Couverture" class="h-full w-full object-cover">
+        </template>
+        <template x-if="!coverPreview">
+          <span class="text-[12.5px] text-slate-400">Aucune image de couverture (PNG, JPG ou WebP — 5 Mo max.)</span>
+        </template>
+      </div>
+      <p x-show="coverName" x-cloak class="mt-1.5 text-[12px] font-medium text-emerald-700">
+        Nouvelle couverture sélectionnée : <span x-text="coverName"></span> — cliquez sur <strong>Enregistrer</strong> pour valider.
+      </p>
+    </div>
+
+    {# Logo + statut #}
+    <div class="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-100">
+      <div class="h-16 w-16 rounded-2xl bg-slate-100 border border-slate-200/70 overflow-hidden flex items-center justify-center shrink-0">
+        <template x-if="logoPreview">
+          <img :src="logoPreview" alt="Logo" class="h-full w-full object-cover">
+        </template>
+        <template x-if="!logoPreview">
+          <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V5a2 2 0 012-2h7a2 2 0 012 2v16"/></svg>
+        </template>
+      </div>
+      <div class="min-w-0">
+        <p class="text-[13px] font-semibold text-slate-800">Logo</p>
+        <label class="mt-1.5 inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-slate-200 text-[12.5px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+          Changer le logo
+          <input type="file" name="logo" accept="image/png,image/jpeg,image/webp" class="hidden" @change="pickFile($event, 'logo')">
+        </label>
+        <p x-show="!logoName" class="mt-1 text-[11px] text-slate-400">PNG, JPG ou WebP, 2 Mo max.</p>
+        <p x-show="logoName" x-cloak class="mt-1 text-[12px] font-medium text-emerald-700">
+          Sélectionné : <span x-text="logoName"></span> — cliquez sur <strong>Enregistrer</strong>.
+        </p>
+      </div>
+      {% if company.status == 'verified' %}
+      <span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-emerald-50 text-emerald-700 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Vérifiée</span>
+      {% elif company.status == 'pending' %}
+      <span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-amber-50 text-amber-700 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>En vérification</span>
+      {% endif %}
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Nom de l'entreprise</label><input name="name" value="{{ company.name }}" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+      <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Secteur</label><input name="industry" value="{{ company.industry }}" placeholder="Ex. Fintech, E-santé…" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+      <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Site web</label><input type="text" name="website" value="{{ company.website }}" placeholder="https://monentreprise.fr" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+      <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Effectif</label>
+        <select name="size" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[13.5px] bg-white outline-none focus:border-brand-400">
+          <option value="">—</option>
+          {% for value, label in sizes %}<option value="{{ value }}" {% if company.size == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Téléphone</label><input name="phone" value="{{ company.phone }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+      <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Adresse</label><input name="address" value="{{ company.address }}" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+    </div>
+
+    <div>
+      <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Présentation de l'entreprise</label>
+      <textarea name="description" rows="5" placeholder="Qui êtes-vous, votre mission, votre culture…" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] leading-relaxed outline-none focus:border-brand-400">{{ company.description }}</textarea>
+    </div>
+
+    <div class="pt-2 border-t border-slate-100 flex justify-end">
+      <button type="submit" class="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">Enregistrer les modifications</button>
+    </div>
+  </section>
+</form>
+
+{% endwith %}
+{% endblock %}

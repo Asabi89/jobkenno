@@ -1,0 +1,16 @@
+{# Pastille de statut. Passez soit `status` (offre), soit `stage` (candidature). #}
+{% if status %}
+  {% if status == 'published' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-emerald-50 text-emerald-700"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Publiée</span>
+  {% elif status == 'draft' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Brouillon</span>
+  {% elif status == 'paused' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-amber-50 text-amber-700"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>En pause</span>
+  {% elif status == 'closed' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-rose-50 text-rose-700"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Clôturée</span>
+  {% else %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600">{{ status }}</span>{% endif %}
+{% elif stage %}
+  {% if stage == 'new' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-blue-50 text-blue-700">Nouvelle</span>
+  {% elif stage == 'screening' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-orange-50 text-orange-700">Présélection</span>
+  {% elif stage == 'interview' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-teal-50 text-teal-700">Entretien</span>
+  {% elif stage == 'offer' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-rose-50 text-rose-700">Offre</span>
+  {% elif stage == 'hired' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-emerald-50 text-emerald-700">Embauché</span>
+  {% elif stage == 'rejected' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-500">Non retenu</span>
+  {% else %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600">{{ stage }}</span>{% endif %}
+{% endif %}

@@ -1,0 +1,338 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block title %}Connexion Recruteur — Kenno Espace Entreprise{% endblock %}
+
+{% block extra_css %}
+<style>
+    .recruit-login { min-height: 100svh; background: #f8f9fb; color: #101827; }
+    .recruit-login-story { display: none; }
+    .recruit-login-main {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: .7rem;
+        min-height: 100svh;
+        padding: clamp(.8rem, 2.2vw, 2rem);
+    }
+    .recruit-login-candidate { align-self: flex-end; }
+    .recruit-login-card {
+        width: min(100%, 37.5rem);
+        margin-inline: auto;
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 1rem;
+        padding: clamp(1rem, 2.7vw, 2.6rem);
+        box-shadow: 0 8px 28px #12203a08;
+    }
+    .recruit-login-card header { text-align: center; margin-bottom: clamp(.8rem, 2.6svh, 1.7rem); }
+    .recruit-login-card header img { width: clamp(8rem, 14vw, 13rem); margin: 0 auto clamp(.7rem, 2.6svh, 1.65rem); }
+    .recruit-login-card h1 { font-weight: 800; font-size: clamp(1.3rem, 2.1vw, 2.1rem); letter-spacing: -.035em; line-height: 1.12; }
+    .recruit-login-card header p { color: #536686; margin-top: .55rem; font-size: .9rem; }
+    .recruit-login-fields { display: grid; gap: clamp(.5rem, 1.5svh, 1rem); }
+    .recruit-login-fields :is(input[type="email"], input[type="password"], input[autocomplete="current-password"]) { padding-block: .63rem; }
+    .recruit-login-support { margin-inline: auto; color: #536686; text-align: center; font-size: .75rem; }
+    .recruit-login-security {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        padding: .75rem 1rem;
+        margin-top: clamp(.6rem, 2.4svh, 1.6rem);
+        border-radius: .9rem;
+        background: #f1f4f8;
+        color: #405777;
+        font-size: .75rem;
+    }
+
+    @media (min-width: 960px) {
+        .recruit-login { display: grid; grid-template-columns: 57fr 43fr; }
+        .recruit-login-main { background: #fdfdfd; padding-inline: clamp(1.5rem, 4.3vw, 4.15rem); }
+        .recruit-login-card {
+            max-width: 30.1rem;
+            margin-right: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            box-shadow: none;
+        }
+        .recruit-login-card header { text-align: left; }
+        .recruit-login-card header img { margin-left: 0; }
+        .recruit-login-support {
+            display: flex;
+            justify-content: space-between;
+            width: min(100%, 30.1rem);
+            margin-right: 0;
+        }
+        .recruit-login-story {
+            display: block;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: clamp(1.5rem, 4.6svh, 3rem) clamp(2rem, 4.75vw, 4.6rem);
+            background: linear-gradient(143deg, #fcf9ef 48%, #fff5d4 48% 74%, #fff8e5 74%);
+        }
+        .recruit-login-story::before {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            right: 0;
+            top: 22%;
+            width: 24%;
+            height: 49%;
+            transform: skewY(-13deg);
+            border: clamp(.7rem, 2vw, 1.75rem) solid #ffebac;
+            border-radius: 1.4rem;
+            background: linear-gradient(90deg, #fffef3 78%, #ffecb2 78% 83%, #fffef3 83%);
+        }
+        .recruit-login-story::after {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            right: 11%;
+            bottom: 16%;
+            width: 47%;
+            height: 44%;
+            border-radius: 43% 55% 30% 45%;
+            background: #ffeb9f85;
+        }
+        .recruit-login-story > img:first-child {
+            width: clamp(10rem, 17.6vw, 17rem);
+            margin-bottom: clamp(1.25rem, 5.5svh, 3.5rem);
+        }
+        .recruit-login-story h2 { font-size: clamp(1.9rem, min(3vw, 4.45svh), 2.75rem); line-height: 1.08; font-weight: 800; letter-spacing: -.045em; margin: .95rem 0; }
+        .recruit-login-story h2 span { color: #f6be00; }
+        .recruit-login-intro { color: #405777; max-width: 27rem; font-size: clamp(.88rem, 1.2vw, 1.15rem); }
+        .recruit-login-benefits { display: grid; gap: clamp(.55rem, 2.6svh, 1.6rem); width: min(42%, 17rem); margin-top: clamp(.9rem, 4svh, 2.55rem); }
+        .recruit-login-benefits li { display: flex; align-items: flex-start; gap: .8rem; font-size: .85rem; }
+        .recruit-login-benefits svg { padding: .5rem; width: 2.5rem; height: 2.5rem; flex: 0 0 2.5rem; color: #111827; background: #fff7d8; border: 1px solid #f6c900; border-radius: 50%; }
+        .recruit-login-benefits p { margin-top: .2rem; font-size: .72rem; color: #405777; line-height: 1.4; }
+        .recruit-login-art { position: absolute; z-index: -1; right: 0; bottom: 12%; width: min(79%, 110svh); aspect-ratio: 3 / 2; }
+        .recruit-login-art > img:first-child { width: 100%; height: auto; }
+        .recruit-login-art .recruit-login-mark { position: absolute; width: 5%; top: 59%; left: 63%; }
+        .recruit-login-notice { position: absolute; top: 34%; right: 9.5%; width: clamp(8rem, 13vw, 13rem); background: white; padding: .8rem; border-radius: .85rem; box-shadow: 0 8px 18px #2c210c19; font-size: clamp(.62rem, .85vw, .85rem); }
+        .recruit-login-motto { position: absolute; bottom: 10%; left: 8.3%; width: fit-content; transform: rotate(-8deg); font: italic 700 clamp(.8rem, 1.4vw, 1.3rem)/1.1 'Segoe Print', cursive; border-bottom: .22rem solid #ffcc08; padding-bottom: .25rem; border-radius: 0 0 55% 25%; }
+    }
+    @media (max-height: 780px) {
+        .recruit-login-card { padding-block: .95rem; }
+        .recruit-login-main { padding-block: .7rem; gap: .45rem; }
+        .recruit-login-card header { margin-bottom: .75rem; }
+        .recruit-login-card header img { margin-bottom: .7rem; }
+        .recruit-login-fields { gap: .45rem; }
+        .recruit-login-card .recruit-login-divider { margin-block: .5rem; }
+    }
+    @media (min-width: 960px) and (max-height: 650px) {
+        .recruit-login-notice { top: 46%; }
+        .recruit-login-motto { position: static; margin-top: 1rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="recruit-login">
+    <aside class="recruit-login-story" aria-label="Espace Entreprises Kenno">
+        <img src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno">
+        <span class="inline-flex items-center gap-2 rounded-full bg-[#ffdc60] px-3 py-1 text-xs font-bold">
+            <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l8-5v18m0-13 6 3v10M8 10h2m-2 4h2m-2 4h2m6-4h1m-1 4h1"/></svg>
+            Espace Entreprises
+        </span>
+        <h2>Trouvez les meilleurs<br>talents, <span>plus rapidement.</span></h2>
+        <p class="recruit-login-intro">Publiez vos offres, gérez vos candidatures et recrutez les profils qui font la différence, avec Kenno.</p>
+        <ul class="recruit-login-benefits">
+            <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg>
+                <div><strong>Publiez vos offres</strong><p>En quelques clics, atteignez des milliers de talents qualifiés.</p></div>
+            </li>
+            <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg>
+                <div><strong>Gérez vos candidatures</strong><p>Suivez en temps réel et simplifiez votre processus de recrutement.</p></div>
+            </li>
+            <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M4 15h4v6H4zM10 10h4v11h-4zM16 3h4v18h-4z"/></svg>
+                <div><strong>Trouvez le bon profil</strong><p>Des outils intelligents pour un matching plus précis.</p></div>
+            </li>
+        </ul>
+        <div class="recruit-login-notice" aria-hidden="true">
+            <strong>Nouvelle candidature</strong>
+            <div class="mt-2 flex items-center gap-2">
+                <img class="h-7 w-7" src="{% static 'brand/kenno-mark.svg' %}" alt="">
+                <div class="flex-1 space-y-1">
+                    <div class="h-1.5 rounded-full bg-slate-200"></div><div class="h-1.5 w-3/4 rounded-full bg-slate-200"></div>
+                    <span class="inline-block rounded-full bg-emerald-100 px-2 py-0.5 text-[.65rem] font-medium text-emerald-800">Candidature reçue</span>
+                </div>
+            </div>
+        </div>
+        <figure class="recruit-login-art" aria-hidden="true">
+            <img src="{% static 'web/illustrations/recruit-login-desk.png' %}" alt="" width="1536" height="1024">
+            <img class="recruit-login-mark" src="{% static 'brand/kenno-mark.svg' %}" alt="">
+        </figure>
+        <p class="recruit-login-motto">Ensemble pour<br>aller plus loin</p>
+    </aside>
+    <main class="recruit-login-main">
+        <a href="http://localhost:8081/connexion" class="recruit-login-candidate rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            Vous êtes candidat ? <span aria-hidden="true">→</span>
+        </a>
+        <div class="recruit-login-card">
+            <header>
+                <img src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno">
+                <h1>Se connecter à votre espace entreprise</h1>
+                <p>Accédez à votre tableau de bord et gérez vos recrutements en toute simplicité.</p>
+            </header>
+            <form method="POST" action="{% url 'recruit-login' %}" class="recruit-login-fields">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs sm:text-sm text-red-700 font-medium space-y-1">
+                        {% for err in form.non_field_errors %}
+                            <p class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                <span>{{ err }}</span>
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Email -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Email professionnel
+                    </label>
+                    <div class="relative rounded-xl shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <input type="email"
+                               name="email"
+                               id="email" autocomplete="username"
+                               required
+                               placeholder="exemple@votreentreprise.com"
+                               value="{{ form.email.value|default:'' }}"
+                               class="block w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FEBC06] focus:border-[#FEBC06] sm:text-sm transition-all" />
+                    </div>
+                </div>
+
+                <!-- Mot de passe -->
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Mot de passe
+                    </label>
+                    <div class="relative rounded-xl shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <input type="password"
+                               name="password"
+                               id="password" autocomplete="current-password"
+                               required
+                               placeholder="Votre mot de passe"
+                               class="block w-full pl-11 pr-11 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FEBC06] focus:border-[#FEBC06] sm:text-sm transition-all" />
+                        <button type="button"
+                                onclick="togglePasswordVisibility()" aria-label="Afficher ou masquer le mot de passe"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none">
+                            <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Se souvenir & Oublié -->
+                <div class="flex items-center justify-between text-sm pt-1">
+                    <label class="flex items-center gap-2.5 cursor-pointer">
+                        <input type="checkbox"
+                               name="remember_me"
+                               checked
+                               class="w-4 h-4 rounded text-amber-500 border-slate-300 focus:ring-amber-400 accent-[#FEBC06]">
+                        <span class="text-slate-700 font-medium select-none text-xs sm:text-sm">Se souvenir de moi</span>
+                    </label>
+                    <a href="{% url 'recruit-forgot-password' %}"
+                       class="text-xs sm:text-sm text-slate-600 hover:text-slate-900 font-medium underline underline-offset-2 transition-colors">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <!-- Bouton Se connecter -->
+                <div class="pt-2">
+                    <button type="submit"
+                            class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-slate-950 bg-[#FEBC06] hover:bg-[#E5A805] active:scale-[0.99] transition-all shadow-sm">
+                        <span>Se connecter</span>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Séparateur "ou" -->
+            <div class="recruit-login-divider relative my-3">
+                <div class="absolute inset-0 flex items-center">
+                    <div class="w-full border-t border-slate-200"></div>
+                </div>
+                <div class="relative flex justify-center text-xs uppercase">
+                    <span class="bg-[#fdfdfd] px-3 text-slate-500 font-medium normal-case">ou</span>
+                </div>
+            </div>
+
+            <!-- Boutons SSO (Google & Microsoft) -->
+            <div class="space-y-2">
+                <a href="{% url 'recruit-oauth-google' %}"
+                   class="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                    </svg>
+                    <span>Continuer avec Google</span>
+                </a>
+
+                <a href="{% url 'recruit-oauth-microsoft' %}"
+                   class="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm">
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 23 23">
+                        <path fill="#f35325" d="M1 1h10v10H1z"/>
+                        <path fill="#81bc06" d="M12 1h10v10H12z"/>
+                        <path fill="#05a6f0" d="M1 12h10v10H1z"/>
+                        <path fill="#ffba08" d="M12 12h10v10H12z"/>
+                    </svg>
+                    <span>Continuer avec Microsoft</span>
+                </a>
+            </div>
+
+
+
+            <!-- Inscription lien -->
+            <div class="mt-3 text-center text-sm text-slate-600">
+                Vous n'avez pas de compte ?
+                <a href="{% url 'recruit-register' %}" class="font-bold text-slate-900 hover:text-amber-600 underline underline-offset-2 ml-1">
+                    Créer un compte entreprise
+                </a>
+            </div>
+
+            <div class="recruit-login-security">
+                <svg aria-hidden="true" class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6v5c0 5.6 3.8 9.9 9 11 5.2-1.1 9-5.4 9-11V6l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg>
+                <div><strong>Votre sécurité est notre priorité</strong><p>Votre connexion est protégée par une vérification en deux étapes.</p></div>
+            </div>
+        </div>
+        <p class="recruit-login-support"><span>Besoin d’aide ?</span> <a href="mailto:support@kenno.fr" class="font-semibold underline underline-offset-2">Contactez notre équipe <span aria-hidden="true">→</span></a></p>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function togglePasswordVisibility() {
+        const input = document.getElementById('password');
+        const icon = document.getElementById('eye-icon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.add('text-[#FEBC06]');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('text-[#FEBC06]');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,1 @@
+"""Espace Recruteur Web Kenno."""

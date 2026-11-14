@@ -1,0 +1,23 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Pipeline — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='pipeline' %}
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Pipeline de recrutement</h1>
+    <p class="mt-1 text-[15px] text-slate-500">Faites avancer vos candidats d'une étape à l'autre, en direct.</p>
+  </div>
+  <form method="get" class="flex items-center gap-2">
+    <select name="job" onchange="this.form.submit()" class="h-10 rounded-xl border border-slate-200 bg-white px-3 text-[13px] text-slate-700 outline-none focus:border-brand-400">
+      <option value="">Toutes les offres</option>
+      {% for j in jobs %}<option value="{{ j.id }}" {% if job_filter == j.id|stringformat:'s' %}selected{% endif %}>{{ j.title }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+
+{% include "recruit/_pipeline_board.html" %}
+
+{% endwith %}
+{% endblock %}

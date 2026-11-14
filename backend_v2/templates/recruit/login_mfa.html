@@ -1,0 +1,16 @@
+{% extends "web/mfa_otp.html" %}
+
+{% block otp_page_title %}Vérification en deux étapes — Kenno Recruteur{% endblock %}
+
+{% block otp_help %}
+    Pour sécuriser votre accès, saisissez le code à 6 chiffres envoyé {% if email %}à <strong>{{ email }}</strong>{% else %}à votre adresse e-mail{% endif %}.
+{% endblock %}
+
+{% block otp_form_action %}{% url 'recruit-login-mfa' %}{% endblock %}
+
+{% block otp_submit_label %}Valider et accéder{% endblock %}
+
+{% block otp_footer %}
+    <p>Vous n’avez rien reçu ? <a href="{% url 'recruit-login-mfa' %}?resend=1" class="font-semibold text-slate-900 underline underline-offset-2">Renvoyer le code</a></p>
+    <p><a href="{% url 'recruit-login' %}" class="underline underline-offset-2 hover:text-slate-900">Annuler</a></p>
+{% endblock %}

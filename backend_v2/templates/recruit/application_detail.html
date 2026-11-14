@@ -1,0 +1,202 @@
+{% extends "recruit/_app.html" %}
+{% block title %}{{ candidate.full_name|default:candidate.email }} — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='pipeline' %}
+<div x-data="{ schedule: false, offer: false }">
+
+<a href="{% url 'recruit-pipeline' %}" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-slate-800">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+  Pipeline
+</a>
+
+{# En-tête candidat #}
+<div class="mt-3 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="flex items-center gap-4 min-w-0">
+      <span class="h-14 w-14 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[18px] font-bold shrink-0">
+        {{ candidate.first_name|slice:":1"|upper }}{{ candidate.last_name|slice:":1"|upper|default:candidate.email|slice:":1"|upper }}
+      </span>
+      <div class="min-w-0">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h1 class="text-[22px] font-display font-bold text-slate-900">{{ candidate.full_name|default:candidate.email }}</h1>
+          {% include "recruit/_status_pill.html" with stage=app.stage %}
+        </div>
+        <p class="mt-1 text-[13px] text-slate-500">
+          Candidat·e pour <span class="font-semibold text-slate-700">{{ app.job.title }}</span>
+          · reçu le {{ app.submitted_at|date:"d M Y"|default:app.created_at|date:"d M Y" }}
+        </p>
+        <p class="mt-0.5 text-[12.5px] text-slate-400">{{ candidate.email }}{% if candidate.phone %} · {{ candidate.phone }}{% endif %}</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      {% if app.match_score %}
+      <div class="text-center">
+        {% if app.match_score >= 85 %}{% include "recruit/_ring.html" with value=app.match_score color="#16A34A" %}
+        {% else %}{% include "recruit/_ring.html" with value=app.match_score color="#2F6FE4" %}{% endif %}
+        <p class="mt-1 text-[11px] text-slate-400">adéquation</p>
+      </div>
+      {% endif %}
+      {% if cv_url %}
+      <a href="{{ cv_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 6a2 2 0 012-2h7l5 5v9a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+        CV
+      </a>
+      {% endif %}
+      <button type="button" @click="schedule = true" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>
+        Entretien
+      </button>
+      <button type="button" @click="offer = true" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6M9 13h6M9 17h6"/></svg>
+        Proposition
+      </button>
+      <a href="{% url 'recruit-messages' %}?app={{ app.pk }}" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Message
+      </a>
+    </div>
+  </div>
+
+  {% if offers %}
+  <div class="mt-4 border-t border-slate-100 pt-4 space-y-2">
+    <p class="text-[12.5px] font-semibold text-slate-600">Propositions</p>
+    {% for o in offers %}
+    <div class="flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-2.5">
+      <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6"/></svg>
+      <span class="text-[13px] text-slate-700">{% if o.salary %}{{ o.salary|floatformat:0 }} €{% if o.salary_period == 'month' %}/mois{% else %}/an{% endif %}{% else %}Rémunération à discuter{% endif %}{% if o.start_date %} <span class="text-slate-400">· début {{ o.start_date|date:"d M Y" }}</span>{% endif %}</span>
+      {% include "recruit/_offer_pill.html" with status=o.status %}
+      {% if o.status == 'draft' %}
+      <form method="post" action="{% url 'recruit-offer-send' o.pk %}" class="ml-auto inline">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}">
+        <button class="text-[12.5px] font-semibold text-brand-700 hover:text-brand-800">Transmettre</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if upcoming_interviews %}
+  <div class="mt-4 border-t border-slate-100 pt-4 space-y-2">
+    <p class="text-[12.5px] font-semibold text-slate-600">Entretiens planifiés</p>
+    {% for itw in upcoming_interviews %}
+    <div class="flex flex-wrap items-center gap-3 rounded-xl bg-slate-50 px-3.5 py-2.5">
+      <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span class="text-[13px] text-slate-700">{{ itw.starts_at|date:"D d M Y" }} · {{ itw.starts_at|time:"H:i" }} <span class="text-slate-400">({{ itw.duration_minutes }} min · {{ itw.get_mode_display }})</span></span>
+      {% include "recruit/_interview_pill.html" with status=itw.status %}
+      {% if itw.video_url %}<a href="{{ itw.video_url }}" target="_blank" rel="noopener" class="text-[12.5px] font-semibold text-brand-700 hover:text-brand-800">Lien visio</a>{% endif %}
+      <form method="post" action="{% url 'recruit-interview-cancel' itw.pk %}" class="ml-auto inline"
+            onsubmit="var r=prompt('Motif de l\'annulation ?'); if(!r){return false;} this.reason.value=r;">
+        {% csrf_token %}
+        <input type="hidden" name="reason" value="">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button class="text-[12px] font-medium text-rose-600 hover:text-rose-700">Annuler</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {# Changer d'étape #}
+  <form method="post" action="{% url 'recruit-application-stage' app.pk %}" class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}">
+    <span class="text-[12.5px] font-semibold text-slate-600">Déplacer vers :</span>
+    {% for value, label in stage_choices %}
+    <button name="stage" value="{{ value }}" {% if value == app.stage %}disabled{% endif %}
+            class="h-8 px-3 rounded-lg text-[12.5px] font-semibold {% if value == app.stage %}bg-slate-100 text-slate-400 cursor-default{% else %}border border-slate-200 text-slate-700 hover:bg-slate-50{% endif %}">
+      {{ label }}
+    </button>
+    {% endfor %}
+  </form>
+</div>
+
+<div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+  {# Profil partagé #}
+  <div class="lg:col-span-2 space-y-4 min-w-0">
+    {% if profile and app.share_profile %}
+      {% if profile.headline or profile.summary %}
+      <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+        {% if profile.headline %}<p class="text-[15px] font-semibold text-slate-800">{{ profile.headline }}</p>{% endif %}
+        {% if profile.summary %}<p class="mt-1.5 text-[13.5px] leading-relaxed text-slate-600">{{ profile.summary }}</p>{% endif %}
+      </section>
+      {% endif %}
+
+      {% if experiences %}
+      <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+        <h2 class="text-[16px] font-display font-bold text-slate-900">Expériences</h2>
+        <div class="mt-3 space-y-3">
+          {% for e in experiences %}
+          <div class="flex gap-3">
+            <span class="mt-1.5 w-2 h-2 rounded-full bg-brand-400 shrink-0"></span>
+            <div class="min-w-0">
+              <p class="text-[13.5px] font-semibold text-slate-800">{{ e.title }}{% if e.company %} · {{ e.company }}{% endif %}</p>
+              <p class="text-[12px] text-slate-400">{{ e.start_date|date:"M Y" }} – {% if e.current %}en cours{% else %}{{ e.end_date|date:"M Y"|default:"—" }}{% endif %}</p>
+              {% if e.description %}<p class="mt-1 text-[12.5px] leading-relaxed text-slate-500">{{ e.description|truncatechars:280 }}</p>{% endif %}
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      {% if education %}
+      <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+        <h2 class="text-[16px] font-display font-bold text-slate-900">Formation</h2>
+        <div class="mt-3 space-y-2">
+          {% for ed in education %}
+          <div>
+            <p class="text-[13.5px] font-semibold text-slate-800">{{ ed.degree }}{% if ed.field %} — {{ ed.field }}{% endif %}</p>
+            <p class="text-[12px] text-slate-400">{{ ed.school }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+    {% else %}
+      <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+        <p class="text-[13.5px] text-slate-500">Ce candidat n'a pas partagé son profil Kenno complet. Consultez son CV ci-dessus.</p>
+      </section>
+    {% endif %}
+
+    {% if app.letter_text %}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[16px] font-display font-bold text-slate-900">Lettre de motivation</h2>
+      <p class="mt-2 text-[13px] leading-relaxed text-slate-600 whitespace-pre-line">{{ app.letter_text }}</p>
+    </section>
+    {% endif %}
+  </div>
+
+  {# Latéral : compétences + réponses #}
+  <div class="space-y-4 min-w-0">
+    {% if skills and app.share_profile %}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[15px] font-display font-bold text-slate-900">Compétences</h2>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {% for s in skills %}<span class="rounded-full bg-slate-100 px-2.5 py-1 text-[12px] font-medium text-slate-600">{{ s.name }}</span>{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if app.answers %}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[15px] font-display font-bold text-slate-900">Réponses au questionnaire</h2>
+      <div class="mt-3 space-y-3">
+        {% for a in app.answers %}
+        <div>
+          <p class="text-[12.5px] font-semibold text-slate-700">{{ a.question }}</p>
+          <p class="text-[12.5px] text-slate-500">{{ a.answer|default:"—" }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+{% include "recruit/_schedule_modal.html" %}
+{% include "recruit/_offer_modal.html" %}
+</div>
+{% endwith %}
+{% endblock %}

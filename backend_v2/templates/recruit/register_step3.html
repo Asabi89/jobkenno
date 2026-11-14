@@ -1,0 +1,425 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block title %}Vérification du Compte (Étape 3/3) — Kenno{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hauteur stricte 100dvh avec fallback 100vh sans scroll global */
+    html, body {
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100dvh;
+        overflow: hidden;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Conteneur racine : Occupe strictement 100dvh/100vh, overflow: hidden -->
+<div class="w-full h-[100vh] h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col lg:flex-row bg-[#F8F9FA]">
+
+    <!-- Panneau Gauche Marketing : Visible sur toute la hauteur sans débordement -->
+    <aside class="hidden lg:flex lg:w-[48%] xl:w-[50%] h-full relative bg-[#FFFDF8] border-r border-amber-100/60 flex-col justify-between p-6 xl:p-10 select-none overflow-hidden shrink-0">
+        
+        <!-- Motifs d'arrière-plan organiques fidèles à la maquette -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden select-none -z-0">
+            <!-- Vague organique douce en bas à gauche -->
+            <svg class="absolute -bottom-6 -left-6 w-[420px] h-[320px] text-[#FEF3C7]/90" viewBox="0 0 440 340" fill="currentColor">
+                <path d="M0,80 C160,60 280,170 350,250 C390,295 420,340 440,340 L0,340 Z"/>
+            </svg>
+            
+            <!-- Grand halo jaune chaud organique centré derrière l'illustration -->
+            <div class="absolute right-2 top-[24%] w-[460px] h-[460px] rounded-full bg-[#FEF08A]/60 blur-3xl pointer-events-none"></div>
+            <div class="absolute right-6 top-[28%] w-[360px] h-[360px] rounded-full bg-[#FDE047]/35 blur-2xl pointer-events-none"></div>
+            
+            <!-- Courbe fluide douce en haut à droite -->
+            <svg class="absolute top-0 right-0 w-[320px] h-[240px] text-[#FFF9E6]/90" viewBox="0 0 360 280" fill="currentColor">
+                <path d="M0,0 C120,60 220,10 360,120 L360,0 Z"/>
+            </svg>
+        </div>
+
+        <!-- 1. En-tête : Logo Kenno officiel (shrink-0) -->
+        <div class="relative z-10 shrink-0">
+            <a href="/" class="inline-block">
+                <img src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno" class="h-8 xl:h-9 w-auto" />
+            </a>
+        </div>
+
+        <!-- 2. Bloc Titre & Sous-titre (shrink-0) -->
+        <div class="relative z-10 shrink-0 my-auto py-2">
+            <!-- Badge Espace Entreprises aligné à gauche -->
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#FEF3C7] border border-[#FDE68A] rounded-lg text-xs font-semibold text-[#92400E] mb-3">
+                <svg class="w-3.5 h-3.5 text-[#D97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                </svg>
+                <span>Espace Entreprises</span>
+            </div>
+
+            <!-- Titre sur 3 lignes exactes -->
+            <h1 class="text-3xl xl:text-4xl 2xl:text-5xl font-black text-slate-900 tracking-tight leading-[1.12]">
+                Recrutez les<br>
+                meilleurs talents<br>
+                <span class="text-[#FEBC06]">avec Kenno.</span>
+            </h1>
+
+            <!-- Sous-titre -->
+            <p class="mt-2.5 text-slate-600 text-xs xl:text-sm 2xl:text-base leading-relaxed max-w-md">
+                Publiez vos offres, gérez vos candidatures<br class="hidden sm:inline"> et développez votre équipe facilement.
+            </p>
+        </div>
+
+        <!-- 3. Conteneur Fonctionnalités & Illustration : flex-1 min-h-0 overflow-hidden -->
+        <div class="relative z-10 flex-1 min-h-0 flex flex-row items-center justify-between gap-4 overflow-hidden my-auto">
+            <!-- Les 3 cartes de fonctionnalités à gauche : shrink-0 -->
+            <div class="space-y-4 xl:space-y-5 max-w-[240px] xl:max-w-[260px] shrink-0">
+                <!-- Feature 1 : Publiez vos offres -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-[#FEF3C7] flex items-center justify-center shrink-0 text-[#D97706] shadow-sm">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-900 text-xs xl:text-sm leading-snug">Publiez vos offres</h2>
+                        <p class="text-[11px] xl:text-xs text-slate-500 mt-0.5 leading-snug">Touchez des milliers de candidats qualifiés.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 : Gérez vos candidatures -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-[#FEF3C7] flex items-center justify-center shrink-0 text-[#D97706] shadow-sm">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-900 text-xs xl:text-sm leading-snug">Gérez vos candidatures</h2>
+                        <p class="text-[11px] xl:text-xs text-slate-500 mt-0.5 leading-snug">Suivez, filtrez et collaborez avec votre équipe.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 : Recrutez plus vite -->
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 xl:w-11 xl:h-11 rounded-xl bg-[#FEF3C7] flex items-center justify-center shrink-0 text-[#D97706] shadow-sm">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 9h4v11H4zm6-5h4v16h-4zm6 8h4v8h-4z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-slate-900 text-xs xl:text-sm leading-snug">Recrutez plus vite</h2>
+                        <p class="text-[11px] xl:text-xs text-slate-500 mt-0.5 leading-snug">Des outils simples et puissants pour votre croissance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conteneur Illustration (CONTRAINTE 5 : flex: 1, min-height: 0, overflow: hidden, object-fit: contain, PAS de position absolute) -->
+            <div class="flex-1 min-h-0 h-full flex items-center justify-center overflow-hidden p-2">
+                <img src="{% static 'web/illustrations/illus_register.png' %}" 
+                     alt="Illustration Recrutement Kenno" 
+                     class="w-full h-full max-h-full object-contain pointer-events-none select-none drop-shadow-sm" />
+            </div>
+        </div>
+
+        <!-- 4. Bas de colonne discret (shrink-0) -->
+        <div class="relative z-10 shrink-0 h-2"></div>
+    </aside>
+
+    <!-- Panneau Droit : En-tête fixe + Zone formulaire scrollable -->
+    <main class="flex-1 h-full min-h-0 flex flex-col bg-[#F8F9FA] overflow-hidden">
+        
+        <!-- En-tête : flex-shrink-0 (Reste TOUJOURS en haut, ne défile jamais) -->
+        <header class="shrink-0 w-full px-6 pt-5 pb-3 sm:px-8 sm:pt-6 flex items-center justify-between sm:justify-end gap-4 z-20">
+            <!-- Logo sur mobile uniquement (masqué sur desktop) -->
+            <div class="lg:hidden flex items-center gap-2">
+                <a href="/">
+                    <img src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno Logo" class="h-8 w-auto" />
+                </a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-sm text-slate-500 hidden sm:inline">Vous avez déjà un compte ?</span>
+                <a href="{% url 'recruit-login' %}" 
+                   class="text-sm font-semibold text-blue-600 hover:text-blue-700 hover:underline">
+                    Se connecter
+                </a>
+                
+                <!-- Sélecteur de langue interactif en pur code SVG vectoriel -->
+                <div class="relative" id="lang-dropdown-wrapper">
+                    <button type="button" 
+                            id="lang-btn"
+                            onclick="document.getElementById('lang-menu').classList.toggle('hidden')" 
+                            class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200/90 rounded-xl text-xs font-semibold text-slate-700 shadow-sm cursor-pointer select-none hover:bg-slate-50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#FEBC06]">
+                        <!-- Drapeau Français vectoriel SVG -->
+                        <svg class="w-4 h-3 rounded-[2px] overflow-hidden shadow-xs shrink-0" viewBox="0 0 3 2">
+                            <rect width="1" height="2" fill="#002654"/>
+                            <rect width="1" height="2" x="1" fill="#FFFFFF"/>
+                            <rect width="1" height="2" x="2" fill="#CE1126"/>
+                        </svg>
+                        <span id="current-lang-text">FR</span>
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <!-- Menu déroulant interactif -->
+                    <div id="lang-menu" class="hidden absolute right-0 mt-1.5 w-32 bg-white rounded-xl shadow-lg border border-slate-100 py-1 z-50 text-xs font-medium">
+                        <button type="button" onclick="selectLang('FR')" class="w-full flex items-center gap-2 px-3 py-2 text-slate-700 hover:bg-amber-50 hover:text-amber-900 text-left">
+                            <svg class="w-4 h-3 rounded-[2px] overflow-hidden shadow-xs shrink-0" viewBox="0 0 3 2">
+                                <rect width="1" height="2" fill="#002654"/>
+                                <rect width="1" height="2" x="1" fill="#FFFFFF"/>
+                                <rect width="1" height="2" x="2" fill="#CE1126"/>
+                            </svg>
+                            <span>Français</span>
+                        </button>
+                        <button type="button" onclick="selectLang('EN')" class="w-full flex items-center gap-2 px-3 py-2 text-slate-700 hover:bg-amber-50 hover:text-amber-900 text-left">
+                            <svg class="w-4 h-3 rounded-[2px] overflow-hidden shadow-xs shrink-0" viewBox="0 0 60 30">
+                                <clipPath id="uk-clip-s3"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+                                <clipPath id="uk-diag-s3"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+                                <g clip-path="url(#uk-clip-s3)">
+                                    <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                                    <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-diag-s3)" stroke="#C8102E" stroke-width="4"/>
+                                    <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                                    <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                                </g>
+                            </svg>
+                            <span>English</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SEULE cette zone contenant le formulaire défile verticalement : flex-1 min-h-0 overflow-y-auto -->
+        <div class="flex-1 min-h-0 overflow-y-auto px-4 py-4 sm:px-8 sm:py-6 flex flex-col items-center">
+            
+            <!-- Carte Blanche Flottante (pas de hauteur arbitraire, dimensions confortables) -->
+            <div class="w-full max-w-[620px] xl:max-w-[660px] bg-white rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 p-7 sm:p-9 my-auto">
+                
+                <!-- En-tête de la carte -->
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight font-display">
+                        Créer un compte entreprise
+                    </h2>
+                    <p class="mt-1 text-xs sm:text-sm text-slate-500">
+                        Dernière étape ! Vérifiez quelques informations pour finaliser votre inscription.
+                    </p>
+                </div>
+
+                <!-- Stepper (Étape 3 active) -->
+                <div class="mb-8">
+                    <div class="flex items-center justify-between relative max-w-sm mx-auto">
+                        <!-- Ligne arrière pleine jaune -->
+                        <div class="absolute left-8 right-8 top-4 -translate-y-1/2 h-0.5 bg-[#FEBC06] -z-0"></div>
+                        
+                        <!-- Étape 1 Validée -->
+                        <div class="flex flex-col items-center relative z-10">
+                            <div class="w-8 h-8 rounded-full bg-[#FEBC06] text-slate-950 font-bold flex items-center justify-center text-sm shadow-sm">
+                                <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="mt-2 text-xs font-semibold text-slate-700 text-center leading-tight">Informations<br>entreprise</span>
+                        </div>
+
+                        <!-- Étape 2 Validée -->
+                        <div class="flex flex-col items-center relative z-10">
+                            <div class="w-8 h-8 rounded-full bg-[#FEBC06] text-slate-950 font-bold flex items-center justify-center text-sm shadow-sm">
+                                <svg class="w-4 h-4 stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <span class="mt-2 text-xs font-semibold text-slate-700 text-center leading-tight">Responsable</span>
+                        </div>
+
+                        <!-- Étape 3 Active -->
+                        <div class="flex flex-col items-center relative z-10">
+                            <div class="w-8 h-8 rounded-full bg-[#FEBC06] text-slate-950 font-bold flex items-center justify-center text-sm shadow-sm ring-4 ring-amber-100">
+                                3
+                            </div>
+                            <span class="mt-2 text-xs font-bold text-slate-900 text-center leading-tight">Vérification</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sous-titre Vérification du compte -->
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-slate-900">Vérification du compte</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">Pour garantir la sécurité de la plateforme, veuillez vérifier votre entreprise.</p>
+                </div>
+
+                <!-- Messages d'erreur Django éventuels -->
+                {% if messages %}
+                <div class="mb-4 space-y-2">
+                    {% for message in messages %}
+                    <div class="p-3 rounded-xl text-xs font-semibold {% if message.tags == 'error' %}bg-rose-50 text-rose-700 border border-rose-200{% else %}bg-emerald-50 text-emerald-700 border border-emerald-200{% endif %}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Erreurs de validation du formulaire -->
+                {% if form.errors %}
+                <div role="alert" class="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-3 text-xs text-rose-700 space-y-1">
+                    <p class="font-bold">Veuillez corriger les erreurs suivantes :</p>
+                    {% for field, errs in form.errors.items %}
+                        {% for err in errs %}<p>• {{ err }}</p>{% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <!-- Formulaire Étape 3 -->
+                <form method="POST" action="{% url 'recruit-register-step3' %}" enctype="multipart/form-data" class="space-y-4" id="step3-form" data-no-loading>
+                    {% csrf_token %}
+
+                    <!-- Zone d'upload document officiel -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-800 mb-1">
+                            Document officiel de l'entreprise <span class="text-red-500">*</span>
+                        </label>
+                        <div class="border-2 border-dashed border-slate-200 hover:border-[#FEBC06] rounded-2xl p-6 text-center transition-all bg-slate-50/50 hover:bg-amber-50/20 cursor-pointer relative group">
+                            <input type="file"
+                                   name="document"
+                                   id="document"
+                                   accept=".pdf,.png,.jpg,.jpeg"
+                                   class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" />
+                            <div class="flex flex-col items-center justify-center">
+                                <div id="dropzone-icon" class="w-12 h-12 rounded-2xl bg-white shadow-sm border border-slate-200/80 flex items-center justify-center {% if has_doc %}text-emerald-600 border-emerald-200{% else %}text-slate-500 group-hover:text-[#D97706] group-hover:border-amber-200{% endif %} transition-all mb-2.5">
+                                    <svg id="dropzone-icon-check" class="w-6 h-6 stroke-[1.8] {% if not has_doc %}hidden{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                    <svg id="dropzone-icon-upload" class="w-6 h-6 stroke-[1.8] {% if has_doc %}hidden{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                </div>
+                                <p id="dropzone-text" class="text-sm font-bold text-slate-900 group-hover:text-amber-900">
+                                    {% if has_doc %}Document fourni ✓ — cliquez pour le remplacer{% else %}Déposez un fichier ici ou cliquez pour parcourir{% endif %}
+                                </p>
+                                <p class="text-xs text-slate-500 mt-0.5">
+                                    Extrait Kbis, SIRET, ou tout document officiel de votre entreprise
+                                </p>
+                                <p class="text-[11px] text-slate-400 mt-1 font-medium">
+                                    PDF, JPG ou PNG (max 5 Mo)
+                                </p>
+                            </div>
+                        </div>
+                        {% if form.document.errors %}<p class="mt-1.5 text-xs font-medium text-red-600">{{ form.document.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <!-- Numéro SIRET -->
+                    <div>
+                        <label for="siret" class="block text-xs font-bold text-slate-800 mb-1">
+                            Numéro SIRET <span class="text-red-500">*</span>
+                        </label>
+                        <div class="relative rounded-xl shadow-sm">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            </div>
+                            <input type="text" 
+                                   name="siret" 
+                                   id="siret" 
+                                   required 
+                                   placeholder="123 456 789 00012" 
+                                   value="{{ draft.siret|default:'' }}"
+                                   maxlength="17"
+                                   class="block w-full pl-11 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#FEBC06] focus:border-[#FEBC06] sm:text-sm tracking-wider font-mono transition-all" />
+                        </div>
+                        {% if form.siret.errors %}<p class="mt-1.5 text-xs font-medium text-red-600">{{ form.siret.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <!-- Checkbox Attestation -->
+                    <div class="pt-1">
+                        <label class="flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" 
+                                   name="attestation" 
+                                   id="attestation" 
+                                   required 
+                                   {% if draft.attestation %}checked{% endif %}
+                                   class="w-4 h-4 mt-0.5 rounded text-amber-500 border-slate-300 focus:ring-[#FEBC06] accent-[#FEBC06]">
+                            <span class="text-xs text-slate-600 leading-snug select-none">
+                                J'atteste que les informations fournies sont exactes et que je représente autorisément cette entreprise.
+                            </span>
+                        </label>
+                        {% if form.attestation.errors %}<p class="mt-1.5 text-xs font-medium text-red-600">{{ form.attestation.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <!-- Boutons Retour & Créer mon compte -->
+                    <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-3">
+                        <a href="{% url 'recruit-register-step2' %}" 
+                           class="w-full sm:w-2/5 min-w-0 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 active:scale-[0.99] transition-all shadow-sm whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                            <span>Retour</span>
+                        </a>
+                        <button type="submit"
+                                id="submit-btn"
+                                class="w-full sm:w-3/5 min-w-0 flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-slate-950 bg-[#FEBC06] hover:bg-[#E5A700] active:scale-[0.99] transition-all shadow-sm whitespace-nowrap disabled:opacity-70 disabled:cursor-not-allowed disabled:active:scale-100">
+                            <!-- Spinner (masqué tant que le formulaire n'est pas soumis) -->
+                            <svg id="submit-spinner" class="w-4 h-4 shrink-0 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                            </svg>
+                            <span id="submit-label">Créer mon compte</span>
+                            <svg id="submit-arrow" class="w-4 h-4 shrink-0 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- Espace bas pour défilement aéré -->
+            <div class="h-6 shrink-0"></div>
+        </div>
+    </main>
+</div>
+
+<script>
+    function selectLang(lang) {
+        document.getElementById('current-lang-text').innerText = lang;
+        document.getElementById('lang-menu').classList.add('hidden');
+    }
+    document.addEventListener('click', function(e) {
+        var wrapper = document.getElementById('lang-dropdown-wrapper');
+        var menu = document.getElementById('lang-menu');
+        if (wrapper && !wrapper.contains(e.target)) {
+            menu.classList.add('hidden');
+        }
+    });
+
+    // Retour visuel immédiat quand un document est choisi (l'utilisateur voit que le fichier est bien pris).
+    (function () {
+        var input = document.getElementById('document');
+        var text = document.getElementById('dropzone-text');
+        var icon = document.getElementById('dropzone-icon');
+        var check = document.getElementById('dropzone-icon-check');
+        var upload = document.getElementById('dropzone-icon-upload');
+        if (input) {
+            input.addEventListener('change', function () {
+                if (input.files && input.files.length) {
+                    var f = input.files[0];
+                    var kb = f.size / 1024;
+                    var size = kb >= 1024 ? (kb / 1024).toFixed(1) + ' Mo' : Math.round(kb) + ' Ko';
+                    text.textContent = f.name + ' (' + size + ') ✓';
+                    if (check) check.classList.remove('hidden');
+                    if (upload) upload.classList.add('hidden');
+                    if (icon) icon.classList.add('text-emerald-600', 'border-emerald-200');
+                }
+            });
+        }
+    })();
+
+    // État « chargement » sur le bouton au submit : évite le double-clic et montre que le traitement est en cours.
+    (function () {
+        var form = document.getElementById('step3-form');
+        var btn = document.getElementById('submit-btn');
+        if (!form || !btn) return;
+        var submitting = false;
+        form.addEventListener('submit', function (e) {
+            // Laisse la validation HTML native bloquer si des champs requis manquent.
+            if (typeof form.checkValidity === 'function' && !form.checkValidity()) return;
+            if (submitting) { e.preventDefault(); return; }
+            submitting = true;
+            btn.disabled = true;
+            var spinner = document.getElementById('submit-spinner');
+            var label = document.getElementById('submit-label');
+            var arrow = document.getElementById('submit-arrow');
+            if (spinner) spinner.classList.remove('hidden');
+            if (arrow) arrow.classList.add('hidden');
+            if (label) label.textContent = 'Création en cours…';
+        });
+    })();
+</script>
+{% endblock %}

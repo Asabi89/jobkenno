@@ -1,0 +1,21 @@
+{# Actions de statut sur une offre (depuis la fiche). #}
+<form method="post" action="{% url 'recruit-job-status' job.pk %}" class="inline-flex">
+  {% csrf_token %}
+  {% if job.status == 'published' %}
+  <button name="status" value="pause" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-amber-200 bg-amber-50 text-[13px] font-semibold text-amber-700 hover:bg-amber-100">Mettre en pause</button>
+  <button name="status" value="close" class="ml-2 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-rose-200 bg-rose-50 text-[13px] font-semibold text-rose-700 hover:bg-rose-100">Clôturer</button>
+  {% elif job.status == 'draft' or job.status == 'paused' %}
+  {% if company.status == 'verified' %}
+  <button name="status" value="publish" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+    Publier
+  </button>
+  {% else %}
+  <span title="Votre dossier entreprise doit être validé avant de publier" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-400 text-[13px] font-semibold cursor-not-allowed">
+    Publication bloquée (dossier en attente)
+  </span>
+  {% endif %}
+  {% elif job.status == 'closed' %}
+  <button name="status" value="draft" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">Rouvrir en brouillon</button>
+  {% endif %}
+</form>

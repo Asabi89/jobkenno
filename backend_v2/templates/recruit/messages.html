@@ -1,0 +1,113 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Messages — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active_nav='messages' %}
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Messages</h1>
+    <p class="mt-1 text-[15px] text-slate-500">Échangez avec vos candidats.</p>
+  </div>
+</div>
+
+<div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+
+  {# ----- Liste des conversations ----- #}
+  <div class="lg:col-span-1 bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+    <div class="px-4 py-3 border-b border-slate-100">
+      <h2 class="text-[15px] font-display font-bold text-slate-900">Conversations ({{ conversations|length }})</h2>
+    </div>
+    {% if conversations %}
+    <div class="max-h-[600px] overflow-y-auto">
+      {% for row in conversations %}
+      <a href="?c={{ row.c.pk }}" class="flex items-start gap-3 px-4 py-3 border-b border-slate-50 hover:bg-slate-50 {% if active and active.pk == row.c.pk %}bg-brand-50{% endif %}">
+        <span class="h-10 w-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[12px] font-semibold shrink-0">{{ row.c.candidate.first_name|slice:":1"|upper }}{{ row.c.candidate.last_name|slice:":1"|upper }}</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[13.5px] font-semibold text-slate-800 truncate">{{ row.c.candidate.full_name|default:row.c.candidate.email }}</p>
+            {% if row.c.last_message_at %}<span class="text-[11px] text-slate-400 shrink-0">{{ row.c.last_message_at|date:"d/m" }}</span>{% endif %}
+          </div>
+          {% if row.c.job %}<p class="text-[11.5px] text-slate-400 truncate">{{ row.c.job.title }}</p>{% endif %}
+          <p class="text-[12px] text-slate-500 truncate {% if row.unread %}font-semibold text-slate-800{% endif %}">{{ row.c.last_message_preview|default:"—" }}</p>
+        </div>
+        {% if row.unread %}<span class="mt-1 h-2 w-2 rounded-full bg-brand-500 shrink-0"></span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="py-12 px-4 text-center">
+      <p class="text-[13.5px] font-semibold text-slate-700">Aucune conversation</p>
+      <p class="mt-1 text-[12.5px] text-slate-400">Écrivez à un candidat depuis sa fiche.</p>
+    </div>
+    {% endif %}
+  </div>
+
+  {# ----- Fil de la conversation ----- #}
+  <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 shadow-card flex flex-col min-h-[500px]">
+    {% if active %}
+    <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="h-10 w-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[13px] font-semibold shrink-0">{{ active.candidate.first_name|slice:":1"|upper }}{{ active.candidate.last_name|slice:":1"|upper }}</span>
+        <div class="min-w-0">
+          <p class="text-[14px] font-semibold text-slate-800 truncate">{{ active.candidate.full_name|default:active.candidate.email }}</p>
+          <p class="text-[12px] text-slate-400 truncate">{% if active.job %}{{ active.job.title }}{% else %}Conversation directe{% endif %}</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        {% if app_link %}<a href="{% url 'recruit-application' app_link %}" class="text-[12.5px] font-semibold text-brand-700 hover:text-brand-800 px-2">Fiche</a>{% endif %}
+        <form method="post" action="{% url 'recruit-message-archive' active.pk %}" class="inline" onsubmit="return confirm('Archiver cette conversation ?')">
+          {% csrf_token %}
+          <button class="text-slate-400 hover:text-slate-700 p-1.5" title="Archiver"><svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/></svg></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-3 max-h-[480px] flex flex-col-reverse">
+      <div class="space-y-3">
+        {% for m in msgs %}
+        {% if m.kind == 'system' or m.side == 'system' %}
+        <div class="text-center"><span class="inline-block rounded-full bg-slate-100 px-3 py-1 text-[11.5px] text-slate-500">{{ m.body }}</span></div>
+        {% elif m.side == 'recruiter' %}
+        <div class="flex justify-end">
+          <div class="max-w-[78%]">
+            <div class="rounded-2xl rounded-br-md bg-brand-500 px-3.5 py-2 text-[13.5px] text-slate-900 whitespace-pre-line">{{ m.body }}</div>
+            <p class="mt-1 text-right text-[10.5px] text-slate-400">{{ m.author.full_name|default:"Vous" }} · {{ m.created_at|date:"d/m H:i" }}</p>
+          </div>
+        </div>
+        {% else %}
+        <div class="flex justify-start">
+          <div class="max-w-[78%]">
+            <div class="rounded-2xl rounded-bl-md bg-slate-100 px-3.5 py-2 text-[13.5px] text-slate-700 whitespace-pre-line">{{ m.body }}</div>
+            <p class="mt-1 text-[10.5px] text-slate-400">{{ active.candidate.full_name|default:"Candidat" }} · {{ m.created_at|date:"d/m H:i" }}</p>
+          </div>
+        </div>
+        {% endif %}
+        {% empty %}
+        <p class="text-center text-[13px] text-slate-400 py-8">Aucun message. Écrivez le premier ci-dessous.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if active.closed %}
+    <div class="px-5 py-4 border-t border-slate-100 text-center text-[12.5px] text-slate-400">Cette conversation est fermée.</div>
+    {% else %}
+    <form method="post" action="{% url 'recruit-message-send' active.pk %}" class="px-4 py-3 border-t border-slate-100 flex items-end gap-2">
+      {% csrf_token %}
+      <textarea name="body" rows="1" required placeholder="Écrire un message…" class="flex-1 rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] text-slate-800 outline-none focus:border-brand-400 resize-none"></textarea>
+      <button type="submit" class="h-10 w-10 shrink-0 rounded-xl bg-brand-500 text-slate-900 flex items-center justify-center hover:bg-brand-400"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+    </form>
+    {% endif %}
+
+    {% else %}
+    <div class="flex-1 flex flex-col items-center justify-center text-center p-8">
+      <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <p class="mt-3 text-[15px] font-semibold text-slate-700">Sélectionnez une conversation</p>
+      <p class="mt-1 text-[13px] text-slate-400">Ou écrivez à un candidat depuis sa fiche.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endwith %}
+{% endblock %}

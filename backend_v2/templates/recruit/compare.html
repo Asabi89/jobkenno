@@ -1,0 +1,80 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Comparer — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='candidates' %}
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Comparer les candidats</h1>
+    <p class="mt-1 text-[15px] text-slate-500">Mettez en regard les profils pour décider plus vite.</p>
+  </div>
+  <a href="{% url 'recruit-candidates' %}" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-xl border border-slate-200 text-[13.5px] font-semibold text-slate-700 hover:bg-slate-50">← Candidats</a>
+</div>
+
+{% if cols|length >= 2 %}
+<div class="mt-5 grid gap-4" style="grid-template-columns: repeat({{ cols|length }}, minmax(0, 1fr));">
+  {% for c in cols %}
+  <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+    <div class="flex items-center gap-3">
+      <span class="h-12 w-12 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[15px] font-bold shrink-0">{{ c.initials }}</span>
+      <div class="min-w-0">
+        <a href="{% url 'recruit-application' c.id %}" class="block text-[15px] font-bold text-slate-900 truncate hover:text-brand-700">{{ c.name }}</a>
+        <p class="text-[12px] text-slate-400 truncate">{{ c.job_title }}</p>
+      </div>
+    </div>
+    {% if c.headline %}<p class="mt-2 text-[12.5px] text-slate-600">{{ c.headline }}</p>{% endif %}
+
+    <dl class="mt-4 space-y-2.5 text-[12.5px]">
+      <div class="flex items-center justify-between gap-2">
+        <dt class="text-slate-400">Adéquation</dt>
+        <dd class="font-bold {% if c.match_score and c.match_score >= 85 %}text-emerald-600{% elif c.match_score %}text-blue-600{% else %}text-slate-400{% endif %}">{% if c.match_score %}{{ c.match_score }}%{% else %}—{% endif %}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <dt class="text-slate-400">Étape</dt>
+        <dd>{% include "recruit/_status_pill.html" with stage=c.stage %}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <dt class="text-slate-400">Reçue le</dt>
+        <dd class="font-medium text-slate-700">{{ c.applied|date:"d M Y"|default:"—" }}</dd>
+      </div>
+      <div class="flex items-start justify-between gap-2">
+        <dt class="text-slate-400 shrink-0">Contact</dt>
+        <dd class="font-medium text-slate-700 text-right truncate">{{ c.email }}{% if c.phone %}<br>{{ c.phone }}{% endif %}</dd>
+      </div>
+    </dl>
+
+    <div class="mt-4 border-t border-slate-100 pt-3">
+      <p class="text-[11.5px] font-semibold text-slate-500 uppercase tracking-wide">Compétences</p>
+      <div class="mt-2 flex flex-wrap gap-1.5">
+        {% for s in c.skills %}<span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-[12px] font-medium text-brand-800">{{ s }}</span>{% empty %}<span class="text-[12px] text-slate-400">Profil non partagé</span>{% endfor %}
+      </div>
+    </div>
+    <a href="{% url 'recruit-application' c.id %}" class="mt-4 block text-center h-9 leading-9 rounded-lg bg-slate-900 text-white text-[13px] font-semibold hover:bg-slate-800">Ouvrir la fiche</a>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<section class="mt-5 bg-white rounded-2xl border border-slate-100 p-6 shadow-card" x-data="{ sel: [] }">
+  <p class="text-[14px] font-semibold text-slate-700">Choisissez 2 ou 3 candidats à comparer</p>
+  <div class="mt-3 space-y-1.5 max-h-[420px] overflow-y-auto">
+    {% for p in pick %}
+    <label class="flex items-center gap-3 rounded-xl border border-slate-100 px-3.5 py-2.5 cursor-pointer hover:bg-slate-50">
+      <input type="checkbox" value="{{ p.id }}" x-model="sel" :disabled="sel.length >= 3 && !sel.includes('{{ p.id }}')" class="rounded border-slate-300">
+      <span class="min-w-0"><span class="block text-[13.5px] font-semibold text-slate-800 truncate">{{ p.name }}</span><span class="block text-[12px] text-slate-400 truncate">{{ p.job_title }}</span></span>
+    </label>
+    {% empty %}
+    <p class="text-[13px] text-slate-400">Aucune candidature à comparer pour l'instant.</p>
+    {% endfor %}
+  </div>
+  {% if pick %}
+  <button type="button" x-show="sel.length >= 2" x-cloak @click="window.location='{% url 'recruit-compare' %}?ids='+sel.join(',')"
+          class="mt-4 inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">
+    Comparer (<span x-text="sel.length"></span>)
+  </button>
+  {% endif %}
+</section>
+{% endif %}
+
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "recruit/_app.html" %}
+{% block title %}{{ job.title }} — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='jobs' %}
+
+<a href="{% url 'recruit-jobs' %}" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-500 hover:text-slate-800">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+  Toutes les offres
+</a>
+
+{# En-tête #}
+<div class="mt-3 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="min-w-0">
+      <div class="flex items-center gap-3 flex-wrap">
+        <h1 class="text-[24px] font-display font-bold text-slate-900">{{ job.title }}</h1>
+        {% include "recruit/_status_pill.html" with status=job.status %}
+      </div>
+      <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-slate-500">
+        {% if job.get_contract_type_display %}<span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>{{ job.get_contract_type_display }}</span>{% endif %}
+        {% if job.location_label or job.city %}<span class="inline-flex items-center gap-1.5"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>{{ job.location_label|default:job.city.name }}</span>{% endif %}
+        {% if job.get_work_mode_display %}<span>{{ job.get_work_mode_display }}</span>{% endif %}
+        {% if job.get_experience_level_display %}<span>{{ job.get_experience_level_display }}</span>{% endif %}
+        {% if job.published_at %}<span>Publiée le {{ job.published_at|date:"d M Y" }}</span>{% endif %}
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="{% url 'recruit-job-edit' job.pk %}" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Modifier
+      </a>
+      {% include "recruit/_job_status_form.html" %}
+    </div>
+  </div>
+
+  {# Compteurs par étape #}
+  <div class="mt-5 grid grid-cols-3 sm:grid-cols-6 gap-2">
+    {% for row in stage_rows %}
+    <div class="rounded-xl bg-slate-50 px-3 py-2.5 text-center">
+      <p class="text-[20px] font-display font-bold text-slate-900">{{ row.count }}</p>
+      <p class="text-[11px] text-slate-400 mt-0.5">{{ row.label }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+  <div class="lg:col-span-2 space-y-4 min-w-0">
+    {# Description #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">Description du poste</h2>
+      {% if job.summary %}<p class="mt-2 text-[14px] font-medium text-slate-700">{{ job.summary }}</p>{% endif %}
+      {% if job.description_text %}
+      <div class="mt-2 text-[13.5px] leading-relaxed text-slate-600 whitespace-pre-line">{{ job.description_text }}</div>
+      {% else %}
+      <p class="mt-2 text-[13px] text-slate-400">Aucune description renseignée.</p>
+      {% endif %}
+    </section>
+
+    {% if job.missions %}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">Missions</h2>
+      <ul class="mt-2 space-y-1.5">
+        {% for m in job.missions %}
+        <li class="flex items-start gap-2 text-[13.5px] text-slate-600"><span class="mt-[7px] w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>{{ m }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if job.requirements %}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[17px] font-display font-bold text-slate-900">Profil recherché</h2>
+      <ul class="mt-2 space-y-1.5">
+        {% for r in job.requirements %}
+        <li class="flex items-start gap-2 text-[13.5px] text-slate-600"><svg class="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg>{{ r }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="space-y-4 min-w-0">
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[15px] font-display font-bold text-slate-900">Candidatures</h2>
+      <p class="mt-1 text-[32px] font-display font-bold text-brand-600 leading-none">{{ job.applications_count }}</p>
+      <p class="text-[12.5px] text-slate-400">reçue(s) sur cette offre</p>
+      <a href="{% url 'recruit-pipeline' %}?job={{ job.pk }}" class="mt-3 inline-flex w-full items-center justify-center gap-1.5 h-9 rounded-lg bg-slate-900 text-white text-[13px] font-semibold hover:bg-slate-800">Voir le pipeline</a>
+    </section>
+
+    {% if job_skills %}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[15px] font-display font-bold text-slate-900">Compétences clés</h2>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {% for s in job_skills %}
+        <span class="px-2.5 py-1 rounded-full text-[12px] font-medium {% if s.required %}bg-brand-100 text-brand-800{% else %}bg-slate-100 text-slate-600{% endif %}">{{ s.label }}</span>
+        {% endfor %}
+      </div>
+      <p class="mt-2 text-[11px] text-slate-400">Les 3 premières (jaune) sont requises pour le matching.</p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+
+{% endwith %}
+{% endblock %}

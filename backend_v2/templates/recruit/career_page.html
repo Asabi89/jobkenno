@@ -1,0 +1,116 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Page carrière — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='career-page' %}
+<div x-data="{
+  color: '{{ company.career_color|default:"#FECE1D"|escapejs }}',
+  heading: '{{ company.career_heading|escapejs }}',
+  intro: '{{ company.career_intro|escapejs }}',
+  bannerPreview: '{{ banner_url|default:""|escapejs }}',
+  bannerName: '',
+  pickBanner(e) {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    this.bannerPreview = URL.createObjectURL(f);
+    this.bannerName = f.name;
+  }
+}">
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="min-w-0">
+      <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Page carrière</h1>
+      <p class="mt-1 text-[15px] text-slate-500">Synchronisée avec la fiche entreprise et la page de candidature de l'espace Candidat Kenno.</p>
+    </div>
+    <button type="submit" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">Enregistrer</button>
+  </div>
+
+  <div class="mt-4 inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100">
+    <a href="{% url 'recruit-company' %}" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold text-slate-500 hover:text-slate-800">Entreprise</a>
+    <span class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-white text-slate-900 shadow-sm">Page carrière</span>
+  </div>
+
+  <div class="mt-4 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3 text-[13px] text-blue-900">
+    <strong>Flux de candidature unifié :</strong> toutes vos offres publiées redirigent directement les candidats vers la page de candidature de l'espace Candidat Kenno (CV, profil, matching et suivi en temps réel — aucune page dupliquée).
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+    {# ----- Édition ----- #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card space-y-4">
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Titre d'accroche</label>
+        <input name="career_heading" x-model="heading" maxlength="200" placeholder="Rejoignez-nous et construisons l'avenir" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400">
+      </div>
+      <div>
+        <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Texte d'introduction</label>
+        <textarea name="career_intro" x-model="intro" rows="4" placeholder="Présentez votre culture, vos valeurs, ce qui vous rend unique…" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] leading-relaxed outline-none focus:border-brand-400"></textarea>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Couleur de marque</label>
+          <div class="flex items-center gap-2">
+            <input type="color" name="career_color" x-model="color" class="h-10 w-12 rounded-lg border border-slate-200 cursor-pointer p-0.5">
+            <input x-model="color" class="flex-1 rounded-xl border border-slate-200 px-3 py-2.5 text-[13px] font-mono outline-none focus:border-brand-400">
+          </div>
+        </div>
+        <div>
+          <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Bannière</label>
+          <label class="inline-flex items-center gap-1.5 h-10 px-3 rounded-xl border border-slate-200 text-[12.5px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer w-full">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4-4 4 4 4-6 4 6M4 4h16v16H4z"/></svg>
+            <span class="truncate">Changer la bannière</span>
+            <input type="file" name="banner" accept="image/png,image/jpeg,image/webp" class="hidden" @change="pickBanner($event)">
+          </label>
+          <p x-show="bannerName" x-cloak class="mt-1 text-[11.5px] font-medium text-emerald-700 truncate" x-text="'Sélectionnée : ' + bannerName"></p>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-slate-100 flex justify-end">
+        <button type="submit" class="inline-flex items-center gap-2 h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">Enregistrer</button>
+      </div>
+    </section>
+
+    {# ----- Aperçu live (vue Espace Candidat) ----- #}
+    <section class="bg-white rounded-2xl border border-slate-100 shadow-card overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-slate-100 flex items-center justify-between text-[12px]">
+        <span class="font-semibold text-slate-500">Aperçu fiche Espace Candidat</span>
+        <span class="text-slate-400">{{ published_jobs|length }} offre(s) en ligne</span>
+      </div>
+      <div class="h-32 relative" :style="`background: linear-gradient(135deg, ${color}, ${color}cc)`">
+        <template x-if="bannerPreview">
+          <img :src="bannerPreview" alt="" class="absolute inset-0 w-full h-full object-cover opacity-90">
+        </template>
+      </div>
+      <div class="px-5 pb-5 -mt-8">
+        <div class="h-16 w-16 rounded-2xl bg-white shadow-md overflow-hidden flex items-center justify-center relative z-10">
+          {% if logo_url %}<img src="{{ logo_url }}" alt="Logo" class="h-full w-full object-cover">
+          {% else %}<span class="font-display text-[22px] font-bold" :style="`color: ${color}`">{{ company.name|slice:":1"|upper }}</span>{% endif %}
+        </div>
+        <h3 class="mt-3 text-[18px] font-display font-bold text-slate-900">{{ company.name }}</h3>
+        <p class="text-[19px] font-display font-bold leading-snug mt-1.5" x-text="heading || 'Votre titre d’accroche ici'" :style="`color: ${color}`"></p>
+        <p class="mt-2 text-[13px] leading-relaxed text-slate-600 whitespace-pre-line" x-text="intro || '{{ company.description|default:"Votre texte de présentation apparaîtra ici."|escapejs }}'"></p>
+
+        {# Offres publiées -> lien direct vers la page offre/candidature de l'espace Candidat #}
+        <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+          <p class="text-[12px] font-semibold uppercase tracking-wider text-slate-400">Offres ouvertes (candidature espace Candidat)</p>
+          {% for j in published_jobs %}
+          <a href="{{ frontend_url }}/offre/{{ j.pk }}" target="_blank" rel="noopener"
+             class="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 px-3.5 py-2.5 hover:bg-slate-50 transition-colors">
+            <div class="min-w-0">
+              <p class="text-[13.5px] font-semibold text-slate-900 truncate">{{ j.title }}</p>
+              <p class="text-[11.5px] text-slate-500">{{ j.get_contract_type_display|default:"Contrat" }}{% if j.location_label %} · {{ j.location_label }}{% endif %}</p>
+            </div>
+            <span class="shrink-0 text-[12px] font-semibold px-2.5 py-1 rounded-lg text-slate-900" :style="`background: ${color}`">Postuler →</span>
+          </a>
+          {% empty %}
+          <p class="text-[12.5px] text-slate-400">Aucune offre publiée pour le moment. Vos offres publiées apparaîtront ici avec le lien de candidature direct.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+</form>
+
+</div>
+{% endwith %}
+{% endblock %}

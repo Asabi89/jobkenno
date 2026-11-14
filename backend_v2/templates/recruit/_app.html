@@ -1,0 +1,114 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{# ------------------------------------------------------------------ #}
+{#  Socle de l'espace recruteur : barre latérale + barre du haut.      #}
+{#  Chaque page recruteur étend ce template et remplit `recruit_content`#}
+{#  en passant `active` (clé de l'entrée de nav courante).              #}
+{# ------------------------------------------------------------------ #}
+
+{% block extra_css %}<style>[x-cloak]{display:none!important}</style>{% endblock %}
+
+{% block extra_js %}
+<script defer src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+{% block recruit_js %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex bg-slate-50" x-data="{ nav: false, closeNav() { this.nav = false; this.$refs.openMenu.focus() } }" @keydown.escape.window="if (nav) closeNav()">
+
+  {# ----------------------------------------------------------- Sidebar #}
+  <div x-show="nav" @click="closeNav()" class="fixed inset-0 z-30 bg-slate-900/40 xl:hidden" x-cloak></div>
+
+  <aside id="recruit-navigation"
+    class="fixed inset-y-0 left-0 z-40 w-[248px] max-w-[90vw] bg-white border-r border-slate-200 flex flex-col transition-transform xl:translate-x-0 xl:visible"
+    :class="nav ? 'translate-x-0' : 'invisible -translate-x-full'"
+    x-cloak
+  >
+    <div class="h-16 flex items-center gap-2.5 px-5 border-b border-slate-100 shrink-0">
+      <img src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno" class="h-7 w-auto" />
+      <span class="text-[11px] font-semibold text-brand-700 bg-brand-100 px-2 py-0.5 rounded-full">Recruteur</span>
+      <button type="button" x-ref="closeMenu" @click="closeNav()" class="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-xl xl:hidden" aria-label="Fermer le menu">×</button>
+    </div>
+
+    {% url 'recruit-dashboard' as url_dashboard %}
+    {% url 'recruit-jobs' as url_jobs %}
+    {% url 'recruit-pipeline' as url_pipeline %}
+    {% url 'recruit-interviews' as url_interviews %}
+    {% url 'recruit-offers' as url_offers %}
+    {% url 'recruit-hires' as url_hires %}
+    {% url 'recruit-candidates' as url_candidates %}
+    {% url 'recruit-talent-pool' as url_talent %}
+    {% url 'recruit-messages' as url_messages %}
+    {% url 'recruit-company' as url_company %}
+    {% url 'recruit-career' as url_career %}
+    {% url 'recruit-team' as url_team %}
+    {% url 'recruit-settings' as url_settings %}
+    {% url 'recruit-analytics' as url_analytics %}
+    <nav aria-label="Navigation principale" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-0.5">
+      {% include "recruit/_nav_item.html" with key='dashboard' label='Tableau de bord' href=url_dashboard %}
+      {% include "recruit/_nav_item.html" with key='jobs' label='Offres' href=url_jobs %}
+      {% include "recruit/_nav_item.html" with key='candidates' label='Candidats' href=url_candidates %}
+      {% include "recruit/_nav_item.html" with key='pipeline' label='Pipeline' href=url_pipeline %}
+      {% include "recruit/_nav_item.html" with key='interviews' label='Entretiens' href=url_interviews %}
+      {% include "recruit/_nav_item.html" with key='offers' label='Propositions' href=url_offers %}
+      {% include "recruit/_nav_item.html" with key='hiring' label='Embauches' href=url_hires %}
+      {% include "recruit/_nav_item.html" with key='talent-pool' label='Vivier de talents' href=url_talent %}
+      {% include "recruit/_nav_item.html" with key='messages' label='Messages' href=url_messages %}
+      {% include "recruit/_nav_item.html" with key='analytics' label='Analytics' href=url_analytics %}
+      <div class="pt-3 mt-3 border-t border-slate-100 space-y-0.5">
+        {% include "recruit/_nav_item.html" with key='team' label='Équipe' href=url_team %}
+        {% include "recruit/_nav_item.html" with key='company' label='Entreprise' href=url_company %}
+        {% include "recruit/_nav_item.html" with key='career-page' label='Page carrière' href=url_career %}
+        {% include "recruit/_nav_item.html" with key='settings' label='Réglages' href=url_settings %}
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-slate-100 shrink-0">
+      <div class="flex items-center gap-2.5 px-2 py-2">
+        <div class="h-9 w-9 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm shrink-0">
+          {{ company.name|default:"K"|slice:":1"|upper }}
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold text-slate-800 truncate">{{ company.name|default:"Mon entreprise" }}</p>
+          <p class="text-[11px] text-slate-400 truncate">{{ user.first_name|default:user.email }}</p>
+        </div>
+      </div>
+      <a href="{% url 'recruit-logout' %}"
+         class="mt-1 flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Déconnexion
+      </a>
+    </div>
+  </aside>
+
+  {# ----------------------------------------------------------- Main #}
+  <div class="flex-1 min-w-0 xl:ml-[248px] flex flex-col">
+    <header class="h-16 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center gap-3 px-4 sm:px-6 sticky top-0 z-20">
+      <button type="button" x-ref="openMenu" @click="nav=true; $nextTick(() => $refs.closeMenu.focus())" :aria-expanded="nav.toString()" aria-controls="recruit-navigation" class="xl:hidden h-11 w-11 shrink-0 -ml-2 flex items-center justify-center text-slate-500 hover:text-slate-800" aria-label="Ouvrir le menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex-1 min-w-0 max-w-md hidden sm:flex items-center gap-2 h-10 px-3.5 rounded-xl bg-slate-100 text-slate-400">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+        <span class="truncate text-[13px]">Rechercher candidats, offres, mots-clés…</span>
+      </div>
+      <div class="ml-auto flex items-center gap-3">
+        {% if company.status == 'verified' %}
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Entreprise vérifiée
+        </span>
+        {% elif company.status == 'pending' %}
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En attente de vérification
+        </span>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="flex-1 min-w-0 px-3 sm:px-6 py-6 max-w-[1400px] w-full mx-auto">
+      {% block recruit_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

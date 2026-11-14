@@ -1,0 +1,69 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Réglages — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='settings' %}
+
+<form method="post">
+  {% csrf_token %}
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="min-w-0">
+      <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Réglages</h1>
+      <p class="mt-1 text-[15px] text-slate-500">Automatisations appliquées à vos candidatures.</p>
+    </div>
+    {% if can_manage %}<button type="submit" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">Enregistrer</button>{% endif %}
+  </div>
+
+  {% if not can_manage %}
+  <div class="mt-4 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3 text-[12.5px] text-amber-800">Seuls les administrateurs peuvent modifier ces réglages.</div>
+  {% endif %}
+
+  <section class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+    <h2 class="text-[16px] font-display font-bold text-slate-900">Communication avec les candidats</h2>
+
+    <label class="mt-4 flex items-start justify-between gap-4 cursor-pointer">
+      <span class="min-w-0">
+        <span class="block text-[13.5px] font-semibold text-slate-800">Accusé de réception automatique</span>
+        <span class="block text-[12.5px] text-slate-500">Envoie un e-mail de confirmation poli à chaque nouvelle candidature.</span>
+      </span>
+      <input type="checkbox" name="auto_reply_enabled" {% if ats.auto_reply_enabled %}checked{% endif %} {% if not can_manage %}disabled{% endif %} class="mt-1 h-5 w-5 rounded border-slate-300 text-brand-500 shrink-0">
+    </label>
+
+    <div class="mt-4">
+      <label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Modèle de l'accusé de réception</label>
+      <textarea name="auto_reply_template" rows="5" {% if not can_manage %}readonly{% endif %} class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13px] leading-relaxed outline-none focus:border-brand-400 font-mono">{{ ats.auto_reply_template }}</textarea>
+      <p class="mt-1 text-[11.5px] text-slate-400">Variables disponibles : <code class="bg-slate-100 px-1 rounded">{prenom}</code>, <code class="bg-slate-100 px-1 rounded">{poste}</code>, <code class="bg-slate-100 px-1 rounded">{entreprise}</code>.</p>
+    </div>
+  </section>
+
+  <section class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+    <h2 class="text-[16px] font-display font-bold text-slate-900">Suivi & rappels</h2>
+
+    <label class="mt-4 flex items-start justify-between gap-4 cursor-pointer">
+      <span class="min-w-0">
+        <span class="block text-[13.5px] font-semibold text-slate-800">Rappels d'entretien</span>
+        <span class="block text-[12.5px] text-slate-500">Rappelle automatiquement les entretiens à venir aux candidats.</span>
+      </span>
+      <input type="checkbox" name="interview_reminders_enabled" {% if ats.interview_reminders_enabled %}checked{% endif %} {% if not can_manage %}disabled{% endif %} class="mt-1 h-5 w-5 rounded border-slate-300 text-brand-500 shrink-0">
+    </label>
+
+    <div class="mt-4 flex items-center justify-between gap-4">
+      <span class="min-w-0">
+        <span class="block text-[13.5px] font-semibold text-slate-800">Alerte candidatures sans réponse</span>
+        <span class="block text-[12.5px] text-slate-500">Signale les candidatures restées sans suite au-delà de ce délai.</span>
+      </span>
+      <div class="flex items-center gap-2 shrink-0">
+        <input type="number" name="stale_application_days" value="{{ ats.stale_application_days }}" min="1" max="90" {% if not can_manage %}readonly{% endif %} class="h-10 w-20 rounded-xl border border-slate-200 px-3 text-[13.5px] text-center outline-none focus:border-brand-400">
+        <span class="text-[13px] text-slate-500">jours</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+    <h2 class="text-[16px] font-display font-bold text-slate-900">Outils connectés</h2>
+    <p class="mt-2 text-[13px] text-slate-500">La synchronisation d'agenda (Google Calendar / Outlook) et la visioconférence automatique seront disponibles une fois les connexions OAuth configurées. Les liens de visio se renseignent manuellement sur chaque entretien en attendant.</p>
+  </section>
+</form>
+
+{% endwith %}
+{% endblock %}

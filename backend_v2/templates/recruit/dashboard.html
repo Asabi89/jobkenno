@@ -1,0 +1,252 @@
+{% extends "recruit/_app.html" %}
+{% load static %}
+
+{% block title %}Tableau de bord — {{ company.name|default:"Kenno Recruteur" }}{% endblock %}
+
+{% block recruit_content %}
+{% if not company %}
+  <div class="max-w-md mx-auto text-center py-20">
+    <h1 class="text-2xl font-display font-bold text-slate-900">Aucune entreprise rattachée</h1>
+    <p class="mt-2 text-sm text-slate-500">Votre compte n'est associé à aucune entreprise. Contactez l'administrateur de votre organisation.</p>
+  </div>
+{% else %}
+{% with active='dashboard' %}
+
+{# ---------------------------------------------------------- En-tête #}
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Tableau de bord Recrutement 👋</h1>
+    <p class="mt-1 text-[15px] text-slate-500">Indicateurs clés et candidatures en temps réel pour {{ company.name }}.</p>
+  </div>
+  <a href="{% url 'recruit-job-new' %}" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 transition-colors shadow-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+    Créer une offre
+  </a>
+</div>
+
+{% if company.status == 'pending' %}
+<div class="mt-5 bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex items-start gap-4">
+  <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+  </div>
+  <div class="flex-1">
+    <h3 class="text-[15px] font-bold text-amber-900">Dossier d'entreprise en cours d'examen</h3>
+    <p class="text-[13px] text-amber-800 mt-0.5">Dès validation (sous 24h), vous pourrez publier vos offres auprès des candidats.</p>
+  </div>
+</div>
+{% endif %}
+
+{# ---------------------------------------------------------- KPIs #}
+<div class="mt-5 grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3">
+  {% include "recruit/_kpi.html" with value=kpis.active_jobs label="Offres actives" color="#2F6FE4" tint="#EBF2FD" icon="briefcase" %}
+  {% include "recruit/_kpi.html" with value=kpis.total_applications label="Candidatures reçues" color="#16A34A" tint="#EAF7EE" icon="users" %}
+  {% include "recruit/_kpi.html" with value=kpis.new_applications label="Nouvelles candidatures" color="#EA580C" tint="#FFF7ED" icon="inbox" %}
+  {% include "recruit/_kpi.html" with value=kpis.in_review label="En cours d'évaluation" color="#8B5CF6" tint="#F3E8FF" icon="eye" %}
+  {% include "recruit/_kpi.html" with value=kpis.upcoming_interviews label="Entretiens prévus" color="#0D9488" tint="#CCFBF1" icon="calendar" %}
+  {% include "recruit/_kpi.html" with value=kpis.offers_pending label="Propositions envoyées" color="#E11D48" tint="#FFE4E6" icon="check" sub=kpis.hires subword="embauché(s)" %}
+</div>
+
+{# ---------------------------------------------------------- Grille principale #}
+<div class="mt-4 grid grid-cols-1 2xl:grid-cols-5 gap-4 items-start">
+
+  {# ------- Colonne gauche (3/5) ------- #}
+  <div class="2xl:col-span-3 space-y-4 min-w-0">
+
+    {# Recrutements actifs #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-[18px] font-display font-bold text-slate-900">Recrutements actifs ({{ active_jobs|length }})</h2>
+        <a href="{% url 'recruit-jobs' %}" class="text-[13px] font-semibold text-brand-700 hover:text-brand-800">Toutes les offres →</a>
+      </div>
+      {% if active_jobs %}
+      <div class="mt-3 overflow-x-auto max-w-full overscroll-x-contain" tabindex="0" role="region" aria-label="Recrutements actifs">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-[12.5px] text-slate-400 bg-slate-50">
+              <th class="font-medium rounded-l-lg px-3 py-2">Intitulé du poste</th>
+              <th class="font-medium px-2 py-2">Candidatures</th>
+              <th class="font-medium px-2 py-2 hidden md:table-cell">Lieu / Mode</th>
+              <th class="font-medium px-2 py-2">Statut</th>
+              <th class="font-medium rounded-r-lg px-2 py-2 hidden lg:table-cell">Créée le</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in active_jobs %}
+            <tr class="border-b border-slate-50 last:border-0 hover:bg-slate-50/60">
+              <td class="px-3 py-2.5">
+                <div class="flex items-center gap-3">
+                  <div class="h-9 w-9 rounded-[9px] bg-brand-100 text-brand-600 flex items-center justify-center shrink-0">
+                    <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-slate-800 truncate">{{ job.title }}</p>
+                    <p class="text-[12px] text-slate-400 truncate">{{ job.get_contract_type_display|default:"CDI" }}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-2 py-2.5 text-[13px] font-semibold text-slate-800">{{ job.applications_count }} reçue(s)</td>
+              <td class="px-2 py-2.5 text-[12.5px] text-slate-500 hidden md:table-cell">{{ job.city.name|default:"—" }} · {{ job.get_work_mode_display|default:"" }}</td>
+              <td class="px-2 py-2.5">{% include "recruit/_status_pill.html" with status=job.status %}</td>
+              <td class="px-2 py-2.5 text-[12.5px] text-slate-400 hidden lg:table-cell">{{ job.published_at|date:"d M"|default:"—" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="py-10 flex flex-col items-center text-center">
+        <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+        <p class="mt-2 text-[14px] font-semibold text-slate-700">Aucun recrutement en cours</p>
+        <p class="mt-1 text-[12.5px] text-slate-400">Créez votre première offre pour recevoir des candidatures.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    {# Dernières candidatures #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-5 h-5 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l1.9 5.8L20 9l-4.9 3.3L17 18l-5-3.5L7 18l1.9-5.7L4 9l6.1-1.2L12 2z"/></svg>
+          <h2 class="text-[18px] font-display font-bold text-slate-900 truncate">Dernières candidatures ({{ recent_apps|length }})</h2>
+        </div>
+        <a href="{% url 'recruit-candidates' %}" class="text-[13px] font-semibold text-brand-700 hover:text-brand-800 shrink-0">Tous les candidats →</a>
+      </div>
+      {% if recent_apps %}
+      <div class="mt-4 space-y-2">
+        {% for app in recent_apps %}
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-x-3 gap-y-2 rounded-xl border border-slate-100 p-2.5">
+          <div class="h-10 w-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-semibold text-[13px] shrink-0">
+            {{ app.candidate.first_name|slice:":1"|upper }}{{ app.candidate.last_name|slice:":1"|upper|default:app.candidate.email|slice:":1"|upper }}
+          </div>
+          <div class="min-w-0 sm:w-[150px]">
+            <p class="text-[13.5px] font-semibold text-slate-800 truncate">{{ app.candidate.full_name|default:app.candidate.email }}</p>
+            <p class="text-[12px] text-slate-400 truncate">{{ app.job.title }}</p>
+          </div>
+          <div class="flex items-center gap-2.5 min-w-0 sm:flex-1">
+            {% if app.match_score %}
+            {% if app.match_score >= 85 %}{% with ring="#16A34A" %}{% include "recruit/_ring.html" with value=app.match_score color=ring %}{% endwith %}
+            {% elif app.match_score >= 60 %}{% include "recruit/_ring.html" with value=app.match_score color="#2F6FE4" %}
+            {% else %}{% include "recruit/_ring.html" with value=app.match_score color="#64748B" %}{% endif %}
+            <span class="text-[13px] font-medium {% if app.match_score >= 85 %}text-emerald-600{% elif app.match_score >= 60 %}text-blue-600{% else %}text-slate-500{% endif %}">{{ app.match_score }}% d'adéquation</span>
+            {% else %}
+            <span class="text-[12.5px] text-slate-400">Score non calculé</span>
+            {% endif %}
+          </div>
+          <div class="ml-auto shrink-0">{% include "recruit/_status_pill.html" with stage=app.stage %}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="py-8 flex flex-col items-center text-center">
+        <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4z"/></svg>
+        <p class="mt-2 text-[14px] font-semibold text-slate-700">Aucune candidature reçue</p>
+        <p class="mt-1 text-[12.5px] text-slate-400">Elles s'afficheront ici dès qu'un candidat postule.</p>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+
+  {# ------- Colonne droite (2/5) ------- #}
+  <div class="2xl:col-span-2 space-y-4 min-w-0">
+
+    {# Origine des candidatures #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[18px] font-display font-bold text-slate-900">Origine des candidatures</h2>
+      {% if total_apps %}
+      <div class="mt-4 flex flex-col sm:flex-row items-center gap-6">
+        <div class="relative h-[150px] w-[150px] shrink-0">
+          <div class="absolute inset-0 rounded-full" style="background: {{ donut_gradient }};"></div>
+          <div class="absolute inset-[22px] rounded-full bg-white flex flex-col items-center justify-center">
+            <span class="text-[24px] font-display font-bold text-slate-900 leading-none">{{ total_apps }}</span>
+            <span class="text-[11px] text-slate-400 mt-1">candidatures</span>
+          </div>
+        </div>
+        <div class="w-full flex-1 space-y-2.5">
+          {% for s in sources %}
+          <div class="flex items-center gap-2.5">
+            <span class="h-2.5 w-2.5 rounded-full shrink-0" style="background: {{ s.color }};"></span>
+            <span class="min-w-0 flex-1 text-[13px] text-slate-700 truncate">{{ s.label }}</span>
+            <span class="w-8 text-right text-[13px] font-medium text-slate-800">{{ s.n }}</span>
+            <span class="w-9 text-right text-[13px] text-slate-400">{{ s.pct }}%</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <p class="mt-4 text-[13px] text-slate-400">Aucune candidature pour l'instant.</p>
+      {% endif %}
+    </section>
+
+    {# Pipeline #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-[18px] font-display font-bold text-slate-900">Pipeline de recrutement</h2>
+        <a href="{% url 'recruit-pipeline' %}" class="text-[13px] font-semibold text-brand-700 hover:text-brand-800">Kanban →</a>
+      </div>
+      <div class="mt-4 grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6 sm:gap-x-1">
+        {% for step in pipeline %}
+        <div class="flex min-w-0 flex-col items-center gap-2">
+          <div class="relative h-10 w-full flex items-center justify-center">
+            {% if not forloop.last %}<div class="hidden sm:block absolute top-[11px] left-1/2 right-[-50%] h-[18px] bg-slate-100"></div>{% endif %}
+            <div class="relative h-10 min-w-10 px-2.5 rounded-full flex items-center justify-center" style="background: {{ step.fill }};">
+              <span class="text-[14px] font-bold text-slate-800">{{ step.count }}</span>
+            </div>
+          </div>
+          <span class="text-center text-[11px] {% if step.count %}font-semibold text-slate-700{% else %}text-slate-400{% endif %} leading-tight">{{ step.label }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    {# Entretiens à venir #}
+    <section class="bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+      <h2 class="text-[18px] font-display font-bold text-slate-900">Entretiens à venir ({{ upcoming_interviews|length }})</h2>
+      {% if upcoming_interviews %}
+      <div class="mt-3">
+        {% for itw in upcoming_interviews %}
+        <div class="flex items-center gap-3 py-2.5 {% if not forloop.first %}border-t border-slate-50{% endif %}">
+          <div class="w-[80px] shrink-0">
+            <p class="text-[12px] font-semibold text-slate-800">{{ itw.starts_at|date:"D d M" }}</p>
+            <p class="text-[11.5px] text-slate-400">{{ itw.starts_at|time:"H:i" }}</p>
+          </div>
+          <div class="h-8 w-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-semibold text-[11px] shrink-0">
+            {{ itw.application.candidate.first_name|slice:":1"|upper }}{{ itw.application.candidate.last_name|slice:":1"|upper }}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[13px] font-semibold text-slate-800 truncate">{{ itw.application.candidate.full_name|default:itw.application.candidate.email }}</p>
+            <p class="text-[12px] text-slate-400 truncate">{{ itw.application.job.title }}</p>
+          </div>
+          <span class="hidden sm:flex items-center gap-1.5 text-[12px] text-slate-400 shrink-0">
+            {% if itw.mode == 'onsite' %}
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg> Sur site
+            {% else %}
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 10l6-3v10l-6-3"/></svg> Visio
+            {% endif %}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="py-6 flex flex-col items-center text-center">
+        <svg class="w-7 h-7 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <p class="mt-2 text-[13.5px] font-medium text-slate-700">Aucun entretien prévu</p>
+        <p class="mt-0.5 text-[12px] text-slate-400">Planifiez-en un depuis la fiche candidat.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    {# Carte IA #}
+    <div class="rounded-2xl border border-brand-200 bg-brand-50 p-4 flex flex-col sm:flex-row items-center gap-3">
+      <svg class="w-7 h-7 text-brand-500 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l1.9 5.8L20 9l-4.9 3.3L17 18l-5-3.5L7 18l1.9-5.7L4 9l6.1-1.2L12 2z"/></svg>
+      <div class="min-w-0 flex-1 text-center sm:text-left">
+        <p class="text-[14.5px] font-bold text-slate-900">Gagnez du temps avec l'IA Kenno</p>
+        <p class="mt-0.5 text-[12.5px] text-slate-500">Générez des fiches de poste et des questions d'entretien adaptées.</p>
+      </div>
+      <a href="#" class="h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold flex items-center hover:bg-brand-400 transition-colors shrink-0">Essayer →</a>
+    </div>
+  </div>
+</div>
+
+{% endwith %}
+{% endif %}
+{% endblock %}

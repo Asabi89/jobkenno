@@ -1,0 +1,118 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Vivier de talents — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='talent-pool' %}
+<div x-data="{ add: false, imp: false }">
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Vivier de talents</h1>
+    <p class="mt-1 text-[15px] text-slate-500">Vos profils sourcés, à recontacter pour de futurs postes.</p>
+  </div>
+  <div class="flex items-center gap-2">
+    <button type="button" @click="imp = true" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl border border-slate-200 text-[13.5px] font-semibold text-slate-700 hover:bg-slate-50">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0-6l-3 3m3-3l3 3M4 6a2 2 0 012-2h7l5 5v9a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+      Importer un CSV
+    </button>
+    <button type="button" @click="add = true" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+      Ajouter un profil
+    </button>
+  </div>
+</div>
+
+<div class="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3">
+  {% include "recruit/_kpi.html" with value=total label="Profils dans le vivier" color="#8B5CF6" tint="#F3E8FF" icon="users" %}
+</div>
+
+<form method="get" class="mt-4 flex items-center gap-2 h-10 px-3 rounded-xl border border-slate-200 bg-white max-w-sm">
+  <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+  <input name="q" value="{{ q }}" placeholder="Rechercher dans le vivier…" class="flex-1 min-w-0 text-[13px] text-slate-700 outline-none bg-transparent">
+</form>
+
+<section class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+  {% if entries %}
+  <div class="space-y-2.5">
+    {% for e in entries %}
+    <div class="flex flex-wrap items-center gap-4 rounded-xl border border-slate-100 p-3.5">
+      <span class="h-10 w-10 rounded-full bg-violet-50 text-violet-700 flex items-center justify-center text-[13px] font-bold shrink-0">{{ e.full_name|slice:":1"|upper }}</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[14px] font-semibold text-slate-800 truncate">{{ e.full_name }}</p>
+        <p class="text-[12.5px] text-slate-400 truncate">{{ e.headline|default:"" }}{% if e.email %} · {{ e.email }}{% endif %}{% if e.location %} · {{ e.location }}{% endif %}</p>
+        {% if e.skills %}<div class="mt-1 flex flex-wrap gap-1">{% for s in e.skills %}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{{ s }}</span>{% endfor %}</div>{% endif %}
+      </div>
+      <span class="text-[11px] text-slate-400 shrink-0">{{ e.get_source_display }}</span>
+      <form method="post" action="{% url 'recruit-talent-delete' e.pk %}" class="inline" onsubmit="return confirm('Retirer ce profil du vivier ?')">
+        {% csrf_token %}
+        <button class="text-slate-300 hover:text-rose-500" title="Retirer"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m-1 0v14a2 2 0 01-2 2H9a2 2 0 01-2-2V6"/></svg></button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="py-14 flex flex-col items-center text-center">
+    <svg class="w-9 h-9 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7l3-7z"/></svg>
+    <p class="mt-2 text-[15px] font-semibold text-slate-700">Votre vivier est vide</p>
+    <p class="mt-1 text-[13px] text-slate-400">Ajoutez un profil ou importez un fichier CSV pour commencer.</p>
+  </div>
+  {% endif %}
+</section>
+
+{# ----- Modale ajout manuel ----- #}
+<div x-show="add" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display:none;">
+  <div class="absolute inset-0 bg-slate-900/40" @click="add = false"></div>
+  <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+    <form method="post" action="{% url 'recruit-talent-add' %}">
+      {% csrf_token %}
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 class="text-[17px] font-display font-bold text-slate-900">Ajouter un profil</h3>
+        <button type="button" @click="add = false" class="text-slate-400 hover:text-slate-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div class="px-5 py-4 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Nom complet *</label><input name="full_name" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+          <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">E-mail</label><input type="email" name="email" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+        </div>
+        <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Titre / poste</label><input name="headline" placeholder="Ex. Développeur Full Stack" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Lieu</label><input name="location" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+          <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Compétences (virgules)</label><input name="skills" placeholder="React, Node.js, SQL" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+        </div>
+        <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Notes</label><textarea name="notes" rows="2" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13px] outline-none focus:border-brand-400"></textarea></div>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-slate-100">
+        <button type="button" @click="add = false" class="h-10 px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+        <button type="submit" class="h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">Ajouter</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{# ----- Modale import CSV ----- #}
+<div x-show="imp" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display:none;">
+  <div class="absolute inset-0 bg-slate-900/40" @click="imp = false"></div>
+  <div class="relative w-full max-w-lg bg-white rounded-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+    <form method="post" action="{% url 'recruit-talent-import' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 class="text-[17px] font-display font-bold text-slate-900">Importer un CSV</h3>
+        <button type="button" @click="imp = false" class="text-slate-400 hover:text-slate-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div class="px-5 py-4 space-y-3">
+        <p class="text-[12.5px] text-slate-500">Colonnes attendues : <code class="text-[11.5px] bg-slate-100 px-1 rounded">name, email, headline, location, skills</code> (compétences séparées par des virgules ou des points-virgules).</p>
+        <input type="file" name="file" accept=".csv,text/csv" class="w-full text-[13px] text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-100 file:px-3 file:py-2 file:text-[13px] file:font-semibold file:text-slate-700">
+        <p class="text-[12px] text-slate-400">…ou collez le contenu CSV :</p>
+        <textarea name="csv" rows="4" placeholder="name,email,headline,skills&#10;Marie Martin,marie@ex.com,Développeuse,React;Node.js" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[12.5px] font-mono outline-none focus:border-brand-400"></textarea>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-slate-100">
+        <button type="button" @click="imp = false" class="h-10 px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+        <button type="submit" class="h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">Importer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</div>
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{# Pastille de statut d'entretien. Param : status #}
+{% if status == 'scheduled' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-blue-50 text-blue-700">Planifié</span>
+{% elif status == 'confirmed' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-emerald-50 text-emerald-700">Confirmé</span>
+{% elif status == 'reschedule_requested' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-amber-50 text-amber-700">Report demandé</span>
+{% elif status == 'cancelled' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-500">Annulé</span>
+{% elif status == 'done' %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600">Passé</span>
+{% else %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600">{{ status }}</span>{% endif %}

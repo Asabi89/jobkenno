@@ -1,0 +1,107 @@
+{% extends "recruit/_app.html" %}
+{% block title %}Équipe — {{ company.name }}{% endblock %}
+
+{% block recruit_content %}
+{% with active='team' %}
+<div x-data="{ invite: false }">
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-slate-900">Équipe</h1>
+    <p class="mt-1 text-[15px] text-slate-500">Les recruteurs qui accèdent à cet espace.</p>
+  </div>
+  {% if can_manage %}
+  <button type="button" @click="invite = true" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 text-slate-900 text-[13.5px] font-semibold hover:bg-brand-400 shadow-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zm10-3v6m3-3h-6"/></svg>
+    Inviter un membre
+  </button>
+  {% endif %}
+</div>
+
+<div class="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3">
+  {% include "recruit/_kpi.html" with value=members|length label="Membres actifs" color="#2F6FE4" tint="#EBF2FD" icon="users" %}
+  {% include "recruit/_kpi.html" with value=invites|length label="Invitations en attente" color="#E8A800" tint="#FFF7ED" icon="inbox" %}
+</div>
+
+<section class="mt-4 bg-white rounded-2xl border border-slate-100 p-5 shadow-card">
+  <h2 class="text-[16px] font-display font-bold text-slate-900">Membres ({{ members|length }})</h2>
+  <div class="mt-3 space-y-2.5">
+    {% for m in members %}
+    <div class="flex flex-wrap items-center gap-4 rounded-xl border border-slate-100 p-3.5">
+      <span class="h-10 w-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-[13px] font-bold shrink-0">{{ m.user.first_name|slice:":1"|upper }}{{ m.user.last_name|slice:":1"|upper|default:m.user.email|slice:":1"|upper }}</span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[14px] font-semibold text-slate-800 truncate">{{ m.user.full_name|default:m.user.email }}{% if m.user_id == me_id %} <span class="text-[11px] text-slate-400">(vous)</span>{% endif %}</p>
+        <p class="text-[12.5px] text-slate-400 truncate">{{ m.user.email }}{% if m.title %} · {{ m.title }}{% endif %}</p>
+      </div>
+      {% if can_manage and m.role != 'owner' and m.user_id != me_id %}
+      <form method="post" action="{% url 'recruit-team-member' m.pk %}" class="flex items-center gap-2">
+        {% csrf_token %}<input type="hidden" name="action" value="role">
+        <select name="role" onchange="this.form.submit()" class="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-[12.5px] font-semibold text-slate-700 outline-none focus:border-brand-400">
+          {% for value, label in roles %}{% if value != 'owner' %}<option value="{{ value }}" {% if m.role == value %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}
+        </select>
+      </form>
+      <form method="post" action="{% url 'recruit-team-member' m.pk %}" class="inline" onsubmit="return confirm('Retirer ce membre de l’équipe ?')">
+        {% csrf_token %}<input type="hidden" name="action" value="remove">
+        <button class="text-slate-300 hover:text-rose-500 p-1" title="Retirer"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </form>
+      {% else %}
+      <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11.5px] font-semibold bg-slate-100 text-slate-600 shrink-0">{{ m.get_role_display }}</span>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {% if invites %}
+  <h2 class="mt-6 text-[16px] font-display font-bold text-slate-900">Invitations en attente ({{ invites|length }})</h2>
+  <div class="mt-3 space-y-2.5">
+    {% for inv in invites %}
+    <div class="flex flex-wrap items-center gap-4 rounded-xl border border-dashed border-slate-200 p-3.5">
+      <span class="h-10 w-10 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 6l-10 7L2 6M2 6h20v12H2z"/></svg></span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[14px] font-semibold text-slate-800 truncate">{{ inv.email }}</p>
+        <p class="text-[12.5px] text-slate-400">{{ inv.get_role_display }} · invitée le {{ inv.created_at|date:"d M Y" }}</p>
+      </div>
+      {% if can_manage %}
+      <form method="post" action="{% url 'recruit-team-invite-cancel' inv.pk %}" class="inline">
+        {% csrf_token %}
+        <button class="text-[12.5px] font-medium text-rose-600 hover:text-rose-700">Révoquer</button>
+      </form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+{# ----- Modale inviter ----- #}
+{% if can_manage %}
+<div x-show="invite" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4" style="display:none;">
+  <div class="absolute inset-0 bg-slate-900/40" @click="invite = false"></div>
+  <div class="relative w-full max-w-md bg-white rounded-2xl shadow-xl">
+    <form method="post" action="{% url 'recruit-team-invite' %}">
+      {% csrf_token %}
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 class="text-[17px] font-display font-bold text-slate-900">Inviter un membre</h3>
+        <button type="button" @click="invite = false" class="text-slate-400 hover:text-slate-700"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg></button>
+      </div>
+      <div class="px-5 py-4 space-y-4">
+        <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">E-mail *</label><input type="email" name="email" required placeholder="collegue@entreprise.com" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-[13.5px] outline-none focus:border-brand-400"></div>
+        <div><label class="block text-[12.5px] font-semibold text-slate-700 mb-1">Rôle</label>
+          <select name="role" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[13.5px] bg-white outline-none focus:border-brand-400">
+            {% for value, label in roles %}{% if value != 'owner' %}<option value="{{ value }}" {% if value == 'recruiter' %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}
+          </select>
+        </div>
+        <p class="text-[12px] text-slate-400">Un lien d'invitation valable 7 jours sera envoyé par e-mail.</p>
+      </div>
+      <div class="flex items-center justify-end gap-2 px-5 py-4 border-t border-slate-100">
+        <button type="button" @click="invite = false" class="h-10 px-4 rounded-xl border border-slate-200 text-[13px] font-semibold text-slate-700 hover:bg-slate-50">Annuler</button>
+        <button type="submit" class="h-10 px-5 rounded-xl bg-brand-500 text-slate-900 text-[13px] font-semibold hover:bg-brand-400">Envoyer l'invitation</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+</div>
+{% endwith %}
+{% endblock %}
