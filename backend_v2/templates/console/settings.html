@@ -1,0 +1,23 @@
+{% extends "console/_app.html" %}
+{% block title %}Réglages — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='settings' %}
+
+<h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Réglages</h1>
+<p class="mt-1 text-[15px] text-slate-400">Configuration de la plateforme (lecture seule — définie par l'environnement serveur).</p>
+
+<section class="mt-5 bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+  <dl class="divide-y divide-slate-800">
+    {% for label, value in rows %}
+    <div class="flex items-center justify-between gap-4 py-3">
+      <dt class="text-[13px] text-slate-400">{{ label }}</dt>
+      <dd class="text-[13px] font-semibold text-slate-100 font-mono text-right truncate">{{ value }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <p class="mt-4 text-[12px] text-slate-500">Ces valeurs se modifient via les variables d'environnement du serveur, pas depuis l'interface (aucun secret n'est affiché).</p>
+</section>
+
+{% endwith %}
+{% endblock %}

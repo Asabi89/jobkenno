@@ -1,0 +1,375 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block title %}Connexion Administrateur — Console Kenno{% endblock %}
+
+{% block extra_css %}
+<style>
+    .admin-login {
+        --ink: #101a2a;
+        --muted: #536686;
+        --yellow: #ffcc08;
+        --space: clamp(.7rem, 2.2svh, 1.45rem);
+        min-height: 100svh;
+        color: var(--ink);
+        background: #f8f9fb;
+    }
+    .admin-login-story { display: none; }
+    .admin-login-panel {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        box-sizing: border-box;
+    }
+    .admin-login-card {
+        width: min(100%, 37.5rem);
+        box-sizing: border-box;
+        margin-inline: auto;
+        padding: clamp(1rem, 2.65vw, 2.6rem);
+        padding-block: clamp(1rem, 5.3svh, 3.5rem);
+        background: white;
+        border: 1px solid #eef0f4;
+        border-radius: 1rem;
+        box-shadow: 0 8px 28px #12203a06;
+    }
+    .admin-login-card header { text-align: center; }
+    .admin-login-logo { display: block; width: clamp(8rem, 17vw, 13rem); height: auto; }
+    .admin-login-card .admin-login-logo { margin: 0 auto clamp(1rem, 4svh, 2.6rem); }
+    .admin-login-card h1 {
+        font-size: clamp(1.25rem, 2.2vw, 2.1rem);
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -.035em;
+    }
+    .admin-login-card header p { color: var(--muted); margin: .65rem 0 clamp(1rem, 4svh, 2.6rem); }
+    .admin-login-fields { display: grid; gap: var(--space); }
+    .admin-login-fields input:not([type="checkbox"]) { min-height: 2.75rem; }
+    .admin-login-submit { padding-top: .45rem; }
+    .admin-login-divider {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: var(--space) 0;
+        color: var(--muted);
+        font-size: .875rem;
+    }
+    .admin-login-divider::before, .admin-login-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #dbe0eb;
+    }
+    .admin-login-security {
+        display: flex;
+        align-items: center;
+        gap: .85rem;
+        padding: .8rem 1rem;
+        background: #f3f6fa;
+        border-radius: .9rem;
+        font-size: .8rem;
+    }
+    .admin-login-security p { color: var(--muted); margin-top: .2rem; }
+    .admin-login-security svg { flex: 0 0 1.65rem; width: 1.65rem; color: #647594; }
+    @media (min-width: 960px) {
+        .admin-login { display: grid; grid-template-columns: 57fr 43fr; }
+        .admin-login-panel { min-width: 0; padding: clamp(1rem, 2vw, 2rem); }
+        .admin-login-story {
+            display: block;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            min-width: 0;
+            padding: clamp(1.6rem, 7.8svh, 5rem) clamp(1.6rem, 4.25vw, 4.1rem);
+            background: #fcf9ee;
+        }
+        .admin-login-story::before, .admin-login-story::after {
+            content: "";
+            position: absolute;
+            z-index: -2;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .admin-login-story::before {
+            width: 69%;
+            height: 55%;
+            right: -34%;
+            top: -34%;
+            background: #ffdf7238;
+        }
+        .admin-login-story::after {
+            width: 64%;
+            height: 65%;
+            right: -9%;
+            bottom: 7%;
+            background: linear-gradient(145deg, #fff4cc, #ffe48f);
+        }
+        .admin-login-story .admin-login-logo {
+            width: clamp(10rem, 15vw, 14.4rem);
+            margin-bottom: clamp(1.1rem, 5svh, 3.3rem);
+        }
+        .admin-login-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .36rem .8rem;
+            border-radius: 2rem;
+            background: #ffe48b;
+            font-size: .875rem;
+            font-weight: 750;
+        }
+        .admin-login-badge svg { width: 1.15rem; height: 1.15rem; }
+        .admin-login-story h2 {
+            margin: clamp(.7rem, 2.2svh, 1.35rem) 0 .75rem;
+            font-size: clamp(2rem, min(3.35vw, 5.1svh), 3.25rem);
+            line-height: 1.02;
+            font-weight: 800;
+            letter-spacing: -.045em;
+        }
+        .admin-login-story h2 span { color: #f4bc00; }
+        .admin-login-intro {
+            color: var(--muted);
+            line-height: 1.4;
+            font-size: clamp(.9rem, min(1.3vw, 2svh), 1.25rem);
+            max-width: 30rem;
+        }
+        .admin-login-benefits {
+            display: grid;
+            gap: clamp(.7rem, 3.5svh, 2.15rem);
+            margin-top: clamp(1rem, 4.1svh, 2.7rem);
+            width: min(45%, 20rem);
+        }
+        .admin-login-benefits li { display: flex; align-items: flex-start; gap: clamp(.5rem, 1.4vw, 1.35rem); }
+        .admin-login-benefits svg {
+            flex: 0 0 clamp(2.1rem, 4.5vw, 4.25rem);
+            width: clamp(2.1rem, 4.5vw, 4.25rem);
+            height: clamp(2.1rem, 6.8svh, 4.25rem);
+            padding: clamp(.45rem, 1.2vw, 1rem);
+            border-radius: .9rem;
+            background: #fcf2d3;
+            color: #edb600;
+        }
+        .admin-login-benefits strong { font-size: clamp(.82rem, 1.15vw, 1.15rem); line-height: 1.25; }
+        .admin-login-benefits p {
+            margin-top: .22rem;
+            color: var(--muted);
+            font-size: clamp(.72rem, 1vw, .95rem);
+            line-height: 1.35;
+        }
+        .admin-login-art {
+            position: absolute;
+            z-index: -1;
+            right: 0;
+            bottom: 7%;
+            width: min(61%, 102svh);
+            aspect-ratio: 3 / 2;
+            margin: 0;
+        }
+        .admin-login-desk { display: block; width: 100%; height: auto; }
+        .admin-login-screen-mark {
+            position: absolute;
+            top: 7.35%;
+            left: 39.2%;
+            width: 5%;
+            height: 6.7%;
+            padding: .2%;
+            object-fit: contain;
+            border-radius: 15%;
+            background: #f7f6f3;
+        }
+        .admin-login-window {
+            position: absolute;
+            z-index: -2;
+            top: 20%;
+            right: -3%;
+            width: 27%;
+            height: 44%;
+            border: clamp(.75rem, 2.2vw, 2.1rem) solid #ffe69b88;
+            border-radius: .8rem;
+            transform: skewY(-16deg);
+            background:
+                linear-gradient(90deg, transparent 46%, #ffe69bbb 46% 53%, transparent 53%),
+                linear-gradient(transparent 46%, #ffe69bbb 46% 50%, transparent 50%),
+                #fffdf6a0;
+        }
+        .admin-login-motto {
+            width: fit-content;
+            margin-top: clamp(.9rem, 5.5svh, 4rem);
+            color: var(--ink);
+            font: italic 700 clamp(.8rem, 1.45vw, 1.4rem)/1.15 'Outfit', sans-serif;
+            transform: rotate(-7deg);
+            border-bottom: .25rem solid var(--yellow);
+            border-radius: 0 0 55% 25%;
+            padding-bottom: .2rem;
+        }
+    }
+    @media (max-height: 800px) {
+        .admin-login-panel { padding-block: .75rem; }
+        .admin-login-card { padding-block: clamp(1rem, 4svh, 2rem); }
+    }
+    @media (max-height: 800px) and (min-width: 960px) {
+        .admin-login-story { padding-block: clamp(1.4rem, 5svh, 2.5rem); }
+        .admin-login-benefits { gap: clamp(.6rem, 2.5svh, 1.3rem); }
+        .admin-login-motto { margin-top: clamp(.7rem, 3svh, 1.4rem); }
+    }
+    @media (max-height: 650px) and (min-width: 960px) {
+        .admin-login-card { padding-block: 1rem; }
+        .admin-login-story { padding-block: 1.4rem; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-login">
+    <aside class="admin-login-story" aria-label="Présentation de la console">
+        <img class="admin-login-logo" src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno" />
+        <div class="admin-login-badge">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6v5c0 5.6 3.8 9.9 9 11 5.2-1.1 9-5.4 9-11V6l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg>
+            Administration
+        </div>
+        <h2>Gérez la plateforme<br>en toute <span>simplicité.</span></h2>
+        <p class="admin-login-intro">Accédez à votre tableau de bord administrateur et pilotez l’ensemble de l’écosystème Kenno.</p>
+        <ul class="admin-login-benefits">
+            <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="11" width="5" height="11" rx="1.5"/><rect x="9.5" y="2" width="5" height="20" rx="1.5"/><rect x="17" y="6" width="5" height="16" rx="1.5"/></svg>
+                <div><strong>Suivi en temps réel</strong><p>Utilisateurs, entreprises, offres et candidatures.</p></div>
+            </li>
+            <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 2 6v5c0 5.6 4.2 10 10 11 5.8-1 10-5.4 10-11V6l-10-4Z"/><path d="m7 12 3 3 7-7" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div><strong>Modération sécurisée</strong><p>Assurez la qualité et la conformité des contenus.</p></div>
+            </li>
+            <li>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 3h6l.7 2.5 2 .9 2.4-.9 2 3.5-1.8 1.8v2.4l1.8 1.8-2 3.5-2.4-.9-2 .9L15 21H9l-.7-2.5-2-.9-2.4.9-2-3.5 1.8-1.8v-2.4L1.9 9l2-3.5 2.4.9 2-.9L9 3Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <div><strong>Gestion complète</strong><p>Paramètres, rôles, et outils d’administration.</p></div>
+            </li>
+        </ul>
+        <p class="admin-login-motto">Une meilleure<br>opportunité pour tous</p>
+        <div class="admin-login-window" aria-hidden="true"></div>
+        <figure class="admin-login-art" aria-hidden="true">
+            <img class="admin-login-desk" src="{% static 'web/illustrations/admin-login-desk.png' %}" alt="" />
+            <img class="admin-login-screen-mark" src="{% static 'brand/kenno-mark.svg' %}" alt="" />
+        </figure>
+    </aside>
+
+    <main class="admin-login-panel">
+        <div class="admin-login-card">
+            <header>
+                <img class="admin-login-logo" src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno" />
+                <h1>Connexion administrateur</h1>
+                <p>Accédez à votre espace pour gérer la plateforme Kenno.</p>
+            </header>
+            <form method="POST" action="{% url 'console-login' %}" class="admin-login-fields">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs sm:text-sm text-red-700 font-medium space-y-1">
+                        {% for err in form.non_field_errors %}
+                            <p class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-red-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                <span>{{ err }}</span>
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Email admin -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Email
+                    </label>
+                    <div class="relative rounded-xl shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <input type="email"
+                               name="email"
+                               id="email" autocomplete="username"
+                               required
+                               placeholder="votre@kenno.com"
+                               value="{{ form.email.value|default:'' }}"
+                               class="block w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FEBC06] focus:border-[#FEBC06] sm:text-sm transition-all" />
+                    </div>
+                </div>
+
+                <!-- Mot de passe -->
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Mot de passe
+                    </label>
+                    <div class="relative rounded-xl shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <input type="password"
+                               name="password"
+                               id="password" autocomplete="current-password"
+                               required
+                               placeholder="Votre mot de passe"
+                               class="block w-full pl-11 pr-11 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FEBC06] focus:border-[#FEBC06] sm:text-sm transition-all" />
+                        <button type="button"
+                                onclick="togglePasswordVisibility()"
+                                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none">
+                            <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Options : Se souvenir de moi & Mot de passe oublié -->
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-sm">
+                    <label class="flex items-center gap-2.5 cursor-pointer">
+                        <input type="checkbox"
+                               name="remember_me"
+                               checked
+                               class="w-4 h-4 rounded text-amber-500 border-slate-300 focus:ring-amber-400 accent-[#FEBC06]">
+                        <span class="text-slate-700 font-medium select-none text-xs sm:text-sm">Se souvenir de moi</span>
+                    </label>
+                    <a href="mailto:contact@kenno.fr?subject=Reinitialisation%20acces%20admin"
+                       class="text-xs sm:text-sm text-slate-600 hover:text-slate-900 font-medium underline underline-offset-2 transition-colors">
+                        Mot de passe oublié ?
+                    </a>
+                </div>
+
+                <!-- Bouton Se connecter -->
+                <div class="admin-login-submit">
+                    <button type="submit"
+                            class="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-slate-950 bg-[#FFCC08] hover:bg-[#EDB900] active:scale-[0.99] transition-all shadow-sm">
+                        <span>Se connecter</span>
+                        <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </form>
+            <div class="admin-login-divider" aria-hidden="true">ou</div>
+            <div class="admin-login-security">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 6v5c0 5.6 3.8 9.9 9 11 5.2-1.1 9-5.4 9-11V6l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg>
+                <div>
+                    <strong>Accès réservé aux administrateurs Kenno</strong>
+                    <p>Connexion protégée par une vérification en deux étapes.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function togglePasswordVisibility() {
+        const input = document.getElementById('password');
+        const icon = document.getElementById('eye-icon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.add('text-[#FEBC06]');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('text-[#FEBC06]');
+        }
+    }
+</script>
+{% endblock %}

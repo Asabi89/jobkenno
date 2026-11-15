@@ -1,0 +1,6 @@
+{# Pastille de statut entreprise (console sombre). Param : status #}
+{% if status == 'verified' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-emerald-500/15 text-emerald-400"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Vérifiée</span>
+{% elif status == 'pending' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-amber-500/15 text-amber-400"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>En attente</span>
+{% elif status == 'changes_requested' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-orange-500/15 text-orange-400"><span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>Corrections demandées</span>
+{% elif status == 'suspended' %}<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-rose-500/15 text-rose-400"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Suspendue</span>
+{% else %}<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-700 text-slate-300">{{ status }}</span>{% endif %}

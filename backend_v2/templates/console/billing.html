@@ -1,0 +1,28 @@
+{% extends "console/_app.html" %}
+{% block title %}Paiements — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='billing' %}
+
+<h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Paiements & facturation</h1>
+<p class="mt-1 text-[15px] text-slate-400">Suivi des comptes entreprises.</p>
+
+<section class="mt-5 grid grid-cols-2 lg:grid-cols-3 gap-3">
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 px-4 py-4">
+    <p class="text-[24px] font-display font-bold text-white">{{ verified_companies }}</p>
+    <p class="mt-1 text-[12.5px] text-slate-400">Entreprises vérifiées (facturables)</p>
+  </div>
+</section>
+
+<section class="mt-4 bg-slate-800/50 rounded-2xl border border-slate-800 p-6">
+  <div class="flex items-start gap-4">
+    <span class="h-11 w-11 rounded-xl bg-slate-700 text-slate-300 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M2 10h20"/></svg></span>
+    <div>
+      <h2 class="text-[15px] font-display font-bold text-white">Aucun système de facturation connecté</h2>
+      <p class="mt-1.5 text-[13px] leading-relaxed text-slate-400">La plateforme ne gère pas encore de paiements : il n'existe pas de modèle d'abonnement ou de transaction côté serveur. Cet écran affichera les abonnements, factures et transactions une fois un prestataire de paiement intégré (ex. Stripe / FedaPay).</p>
+    </div>
+  </div>
+</section>
+
+{% endwith %}
+{% endblock %}

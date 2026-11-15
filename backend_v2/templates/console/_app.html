@@ -1,0 +1,99 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{# Socle de la console d'administration (thème sombre). Chaque page étend ce template et passe `active`. #}
+
+{% block extra_css %}<style>[x-cloak]{display:none!important}</style>{% endblock %}
+
+{% block extra_js %}
+<script defer src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+{% block console_js %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex bg-slate-900 text-slate-100" x-data="{ nav: false, closeNav() { this.nav = false; this.$refs.openMenu.focus() } }" @keydown.escape.window="if (nav) closeNav()">
+
+  <div x-show="nav" @click="closeNav()" class="fixed inset-0 z-30 bg-black/50 xl:hidden" x-cloak></div>
+
+  {# Sidebar #}
+  <aside id="console-navigation" class="fixed inset-y-0 left-0 z-40 w-[244px] max-w-[90vw] bg-slate-950 border-r border-slate-800 flex flex-col transition-transform xl:translate-x-0 xl:visible"
+         :class="nav ? 'translate-x-0' : 'invisible -translate-x-full'" x-cloak>
+    <div class="h-16 flex items-center gap-2.5 px-5 border-b border-slate-800 shrink-0">
+      <img src="{% static 'brand/kenno-mark.svg' %}" alt="Kenno" class="h-7 w-auto" />
+      <span class="font-display font-extrabold text-[15px] text-white">Admin</span>
+      <span class="text-[10px] uppercase font-bold tracking-wider bg-brand-500 text-slate-950 px-1.5 py-0.5 rounded">Console</span>
+      <button type="button" x-ref="closeMenu" @click="closeNav()" class="ml-auto flex h-11 w-11 items-center justify-center rounded-lg text-xl xl:hidden" aria-label="Fermer le menu">×</button>
+    </div>
+
+    {% url 'console-home' as url_overview %}
+    {% url 'console-analytics' as url_analytics %}
+    {% url 'console-companies' as url_companies %}
+    {% url 'console-jobs' as url_jobs %}
+    {% url 'console-applications' as url_applications %}
+    {% url 'console-candidates' as url_candidates %}
+    {% url 'console-moderation' as url_moderation %}
+    {% url 'console-support' as url_support %}
+    {% url 'console-users' as url_users %}
+    {% url 'console-reports' as url_reports %}
+    {% url 'console-billing' as url_billing %}
+    {% url 'console-health' as url_health %}
+    {% url 'console-settings' as url_settings %}
+    <nav aria-label="Navigation principale" class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-0.5">
+      {% include "console/_nav_item.html" with key='overview' label='Vue d’ensemble' href=url_overview %}
+      {% include "console/_nav_item.html" with key='analytics' label='Analytique' href=url_analytics %}
+      {% include "console/_nav_item.html" with key='companies' label='Entreprises' href=url_companies %}
+      {% include "console/_nav_item.html" with key='jobs' label='Offres' href=url_jobs %}
+      {% include "console/_nav_item.html" with key='applications' label='Candidatures' href=url_applications %}
+      {% include "console/_nav_item.html" with key='candidates' label='Candidats' href=url_candidates %}
+      {% include "console/_nav_item.html" with key='moderation' label='Modération' href=url_moderation %}
+      {% include "console/_nav_item.html" with key='support' label='Support & tickets' href=url_support %}
+      {% include "console/_nav_item.html" with key='reports' label='Rapports' href=url_reports|default:'#' %}
+      <div class="pt-3 mt-3 border-t border-slate-800 space-y-0.5">
+        {% include "console/_nav_item.html" with key='users' label='Utilisateurs & accès' href=url_users %}
+        {% include "console/_nav_item.html" with key='billing' label='Paiements' href=url_billing %}
+        {% include "console/_nav_item.html" with key='health' label='Santé système' href=url_health %}
+        {% include "console/_nav_item.html" with key='settings' label='Réglages' href=url_settings %}
+        {% if user.is_staff or user.is_superuser %}
+          <a href="{% url 'admin:index' %}" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium text-brand-400 hover:bg-slate-800 hover:text-brand-300 transition-colors">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Django Admin (/amios/)
+          </a>
+        {% endif %}
+      </div>
+    </nav>
+
+    <div class="p-3 border-t border-slate-800 shrink-0">
+      <div class="flex items-center gap-2.5 px-2 py-2">
+        <div class="h-9 w-9 rounded-full bg-slate-800 text-brand-400 flex items-center justify-center font-bold text-sm shrink-0">{{ user.email|slice:":1"|upper }}</div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13px] font-semibold text-slate-100 truncate">{{ user.full_name|default:user.email }}</p>
+          <p class="text-[11px] text-slate-500 truncate">Administrateur</p>
+        </div>
+      </div>
+      <a href="{% url 'console-logout' %}" class="mt-1 flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Déconnexion
+      </a>
+    </div>
+  </aside>
+
+  {# Main #}
+  <div class="flex-1 min-w-0 xl:ml-[244px] flex flex-col">
+    <header class="h-16 bg-slate-900/90 backdrop-blur border-b border-slate-800 flex items-center gap-3 px-4 sm:px-6 sticky top-0 z-20">
+      <button type="button" x-ref="openMenu" @click="nav=true; $nextTick(() => $refs.closeMenu.focus())" :aria-expanded="nav.toString()" aria-controls="console-navigation" class="xl:hidden h-11 w-11 shrink-0 -ml-2 flex items-center justify-center text-slate-400 hover:text-white" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <form method="get" action="{% url 'console-search' %}" class="flex-1 min-w-0 max-w-md flex items-center gap-2 h-10 px-3.5 rounded-xl bg-slate-800 border border-slate-700/70 focus-within:border-brand-500">
+        <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+        <input name="q" value="{{ request.GET.q|default:'' }}" placeholder="Rechercher entreprises, offres, utilisateurs, tickets…" class="flex-1 min-w-0 bg-transparent text-[13px] text-slate-100 placeholder-slate-500 outline-none" />
+      </form>
+      <span class="ml-auto hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-500/15 text-brand-400 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>Console plateforme</span>
+    </header>
+
+    <main class="flex-1 min-w-0 px-3 sm:px-6 py-6 max-w-[1400px] w-full mx-auto">
+      {% block console_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

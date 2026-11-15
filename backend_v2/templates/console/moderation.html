@@ -1,0 +1,115 @@
+{% extends "console/_app.html" %}
+{% block title %}Modération — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='moderation' %}
+
+<h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Modération</h1>
+<p class="mt-1 text-[15px] text-slate-400">File des signalements à traiter ({{ open_count }} ouverts).</p>
+
+<div class="mt-4 inline-flex items-center gap-1 p-1 rounded-xl bg-slate-800 flex-wrap">
+  <a href="?tab=jobs" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'jobs' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Offres ({{ counts.jobs }})</a>
+  <a href="?tab=conversations" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'conversations' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Conversations ({{ counts.conversations }})</a>
+  <a href="?tab=history" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'history' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Historique ({{ counts.history }})</a>
+</div>
+
+{% if tab == 'jobs' %}
+<section class="mt-5 space-y-3">
+  {% for r in reports %}
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400">{{ r.get_reason_display }}</span>
+          <span class="text-[12px] text-slate-500">signalée par {{ r.reporter.email|default:"un utilisateur" }} · {{ r.created_at|date:"d M Y" }}</span>
+        </div>
+        <p class="mt-1.5 text-[14.5px] font-semibold text-slate-100 truncate">{{ r.job.title }}</p>
+        <p class="text-[12.5px] text-slate-500">{{ r.job.company.name|default:r.job.external_company_name|default:"Externe" }}</p>
+        {% if r.detail %}<p class="mt-2 text-[13px] text-slate-300 bg-slate-900 rounded-lg px-3 py-2 border border-slate-800">« {{ r.detail }} »</p>{% endif %}
+      </div>
+      <form method="post" action="{% url 'console-report-handle' r.pk %}" class="flex flex-wrap items-center gap-2 shrink-0">
+        {% csrf_token %}
+        <button name="action" value="reject_job" class="h-9 px-3.5 rounded-lg bg-rose-500/90 text-white text-[12.5px] font-semibold hover:bg-rose-500">Retirer l'offre</button>
+        <button name="action" value="resolve" class="h-9 px-3.5 rounded-lg border border-slate-700 text-slate-200 text-[12.5px] font-semibold hover:bg-slate-800">Traité</button>
+        <button name="action" value="dismiss" class="h-9 px-3.5 rounded-lg border border-slate-700 text-slate-400 text-[12.5px] font-semibold hover:bg-slate-800">Rejeter</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 p-12 text-center">
+    <svg class="w-10 h-10 text-emerald-500 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <p class="mt-3 text-[15px] font-semibold text-slate-200">Aucun signalement d'offre en attente</p>
+  </div>
+  {% endfor %}
+</section>
+
+{% elif tab == 'conversations' %}
+<section class="mt-5 space-y-3">
+  {% for r in conv_reports %}
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300">{{ r.reason }}</span>
+          <span class="text-[12px] text-slate-500">signalée par {{ r.reporter.email }} · {{ r.created_at|date:"d M Y H:i" }}</span>
+        </div>
+        <p class="mt-1.5 text-[14.5px] font-semibold text-slate-100">Conversation avec {{ r.conversation.company.name }}</p>
+        <p class="text-[12.5px] text-slate-500">Candidat : {{ r.conversation.candidate.email }}{% if r.conversation.closed %} · (Fermée){% endif %}</p>
+        {% if r.detail %}<p class="mt-2 text-[13px] text-slate-300 bg-slate-900 rounded-lg px-3 py-2 border border-slate-800">« {{ r.detail }} »</p>{% endif %}
+      </div>
+      <form method="post" action="{% url 'console-conv-report-handle' r.pk %}" class="flex flex-wrap items-center gap-2 shrink-0">
+        {% csrf_token %}
+        <button name="action" value="close_conv" class="h-9 px-3.5 rounded-lg bg-rose-500/90 text-white text-[12.5px] font-semibold hover:bg-rose-500">Fermer la conversation</button>
+        <button name="action" value="resolve" class="h-9 px-3.5 rounded-lg border border-slate-700 text-slate-200 text-[12.5px] font-semibold hover:bg-slate-800">Traité</button>
+        <button name="action" value="dismiss" class="h-9 px-3.5 rounded-lg border border-slate-700 text-slate-400 text-[12.5px] font-semibold hover:bg-slate-800">Rejeter</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 p-12 text-center">
+    <svg class="w-10 h-10 text-emerald-500 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    <p class="mt-3 text-[15px] font-semibold text-slate-200">Aucun signalement de conversation en attente</p>
+  </div>
+  {% endfor %}
+</section>
+
+{% else %}
+<section class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <h2 class="text-[15px] font-display font-bold text-white mb-3">Offres traitées ({{ history_jobs|length }})</h2>
+    <div class="space-y-2">
+      {% for r in history_jobs %}
+      <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 text-[13px]">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-slate-200 truncate">{{ r.job.title }}</span>
+          <span class="text-[11px] text-slate-400">{{ r.get_status_display }}</span>
+        </div>
+        <p class="text-[12px] text-slate-500 mt-0.5">Par {{ r.handled_by.email|default:"—" }} · {{ r.handled_at|date:"d/m/Y H:i" }}</p>
+      </div>
+      {% empty %}
+      <p class="text-[13px] text-slate-500">Aucun historique.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <h2 class="text-[15px] font-display font-bold text-white mb-3">Conversations traitées ({{ history_convs|length }})</h2>
+    <div class="space-y-2">
+      {% for r in history_convs %}
+      <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3 text-[13px]">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-slate-200 truncate">{{ r.conversation.company.name }} ({{ r.reason }})</span>
+          <span class="text-[11px] text-slate-400">{{ r.get_status_display }}</span>
+        </div>
+        <p class="text-[12px] text-slate-500 mt-0.5">Par {{ r.handled_by.email|default:"—" }} · {{ r.handled_at|date:"d/m/Y H:i" }}</p>
+      </div>
+      {% empty %}
+      <p class="text-[13px] text-slate-500">Aucun historique.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endwith %}
+{% endblock %}

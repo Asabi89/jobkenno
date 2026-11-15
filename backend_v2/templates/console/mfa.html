@@ -1,0 +1,20 @@
+{% extends "web/mfa_otp.html" %}
+
+{% block otp_page_title %}Vérification en deux étapes — Console Kenno{% endblock %}
+
+{% block otp_help %}
+    {% if via_email %}
+        Saisissez le code envoyé {% if email %}à <strong>{{ email }}</strong>{% else %}à votre adresse e-mail{% endif %}.
+    {% else %}
+        Saisissez le code donné par votre application d’authentification.
+    {% endif %}
+{% endblock %}
+
+{% block otp_form_action %}{% url 'console-mfa' %}{% endblock %}
+
+{% block otp_footer %}
+    {% if via_email %}
+        <p>Vous n’avez rien reçu ? <a href="{% url 'console-mfa' %}?resend=1" class="font-semibold text-slate-900 underline underline-offset-2">Renvoyer le code</a></p>
+    {% endif %}
+    <p><a href="{% url 'console-logout' %}" class="underline underline-offset-2 hover:text-slate-900">Annuler et se déconnecter</a></p>
+{% endblock %}

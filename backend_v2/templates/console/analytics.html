@@ -1,0 +1,203 @@
+{% extends "console/_app.html" %}
+{% block title %}Analytique — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='analytics' %}
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Analytique plateforme</h1>
+    <p class="mt-1 text-[15px] text-slate-400">Indicateurs temps réel issus de PostgreSQL sur les {{ days }} derniers jours.</p>
+  </div>
+  <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-800 border border-slate-700/70">
+    <a href="?days=30" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if days == 30 %}bg-brand-500 text-slate-950{% else %}text-slate-300 hover:text-white{% endif %}">30 jours</a>
+    <a href="?days=90" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if days == 90 %}bg-brand-500 text-slate-950{% else %}text-slate-300 hover:text-white{% endif %}">90 jours</a>
+    <a href="?days=365" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if days == 365 %}bg-brand-500 text-slate-950{% else %}text-slate-300 hover:text-white{% endif %}">12 mois</a>
+  </div>
+</div>
+
+{# KPI Grid #}
+<section class="mt-6 grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+  <div class="rounded-2xl bg-slate-800/60 border border-slate-800 p-4">
+    <p class="text-[12px] font-medium text-slate-400">Utilisateurs</p>
+    <p class="mt-1.5 text-[26px] font-display font-bold text-white">{{ kpis.total_users }}</p>
+    <p class="mt-1 text-[12px] text-emerald-400">+{{ kpis.new_users }} sur {{ days }} j</p>
+  </div>
+  <div class="rounded-2xl bg-slate-800/60 border border-slate-800 p-4">
+    <p class="text-[12px] font-medium text-slate-400">Entreprises vérifiées</p>
+    <p class="mt-1.5 text-[26px] font-display font-bold text-white">{{ kpis.verified_companies }}</p>
+    <p class="mt-1 text-[12px] text-slate-400">sur {{ kpis.total_companies }} inscrites</p>
+  </div>
+  <div class="rounded-2xl bg-slate-800/60 border border-slate-800 p-4">
+    <p class="text-[12px] font-medium text-slate-400">Offres publiées</p>
+    <p class="mt-1.5 text-[26px] font-display font-bold text-white">{{ kpis.published_jobs }}</p>
+    <p class="mt-1 text-[12px] text-slate-400">{{ kpis.total_jobs }} au total</p>
+  </div>
+  <div class="rounded-2xl bg-slate-800/60 border border-slate-800 p-4">
+    <p class="text-[12px] font-medium text-slate-400">Candidatures</p>
+    <p class="mt-1.5 text-[26px] font-display font-bold text-white">{{ kpis.total_apps }}</p>
+    <p class="mt-1 text-[12px] text-brand-400">+{{ kpis.new_apps }} sur {{ days }} j</p>
+  </div>
+  <div class="rounded-2xl bg-slate-800/60 border border-slate-800 p-4 col-span-2 lg:col-span-1">
+    <p class="text-[12px] font-medium text-slate-400">Entretiens / Conv.</p>
+    <p class="mt-1.5 text-[26px] font-display font-bold text-white">{{ kpis.total_interviews }}</p>
+    <p class="mt-1 text-[12px] text-sky-400">{{ kpis.conv_rate }} % des candidatures</p>
+  </div>
+</section>
+
+{# Chart 1: Multi-series Growth #}
+<section class="mt-6 rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <div>
+      <h2 class="text-[16px] font-display font-bold text-white">Croissance hebdomadaire</h2>
+      <p class="text-[12.5px] text-slate-400">Inscriptions candidats, recruteurs, nouvelles offres et candidatures par semaine.</p>
+    </div>
+  </div>
+  <div class="relative h-[300px] w-full">
+    <canvas id="chartGrowth"></canvas>
+  </div>
+</section>
+
+{# Row 2: App Status + Job Sources #}
+<section class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <div class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+    <h2 class="text-[16px] font-display font-bold text-white">Candidatures par statut</h2>
+    <p class="text-[12.5px] text-slate-400 mb-4">Entonnoir global de toutes les candidatures.</p>
+    <div class="relative h-[260px] w-full">
+      <canvas id="chartAppStatus"></canvas>
+    </div>
+  </div>
+  <div class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+    <h2 class="text-[16px] font-display font-bold text-white">Origine des offres</h2>
+    <p class="text-[12.5px] text-slate-400 mb-4">Entreprises Kenno vs fournisseurs externes synchronisés.</p>
+    <div class="relative h-[260px] w-full">
+      <canvas id="chartJobSources"></canvas>
+    </div>
+  </div>
+</section>
+
+{# Row 3: Top Companies + AI Usage #}
+<section class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <div class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+    <h2 class="text-[16px] font-display font-bold text-white">Top 10 entreprises</h2>
+    <p class="text-[12.5px] text-slate-400 mb-4">Volume d’offres publiées et candidatures reçues.</p>
+    <div class="relative h-[280px] w-full">
+      <canvas id="chartTopCompanies"></canvas>
+    </div>
+  </div>
+  <div class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+    <h2 class="text-[16px] font-display font-bold text-white">Activité IA DeepSeek (14 jours)</h2>
+    <p class="text-[12.5px] text-slate-400 mb-4">Requêtes réussies vs erreurs quotidiennes.</p>
+    <div class="relative h-[280px] w-full">
+      <canvas id="chartAiUsage"></canvas>
+    </div>
+  </div>
+</section>
+
+{{ chart_data|json_script:"kenno-analytics-data" }}
+
+{% endwith %}
+{% endblock %}
+
+{% block console_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+  (() => {
+    const raw = document.getElementById('kenno-analytics-data');
+    if (!raw || typeof Chart === 'undefined') return;
+    const data = JSON.parse(raw.textContent);
+
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.12)';
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+
+    const palette = ['#FEBC06', '#38bdf8', '#34d399', '#a78bfa', '#fb7185', '#fb923c', '#2dd4bf', '#94a3b8'];
+
+    new Chart(document.getElementById('chartGrowth'), {
+      type: 'line',
+      data: {
+        labels: data.growth.labels,
+        datasets: [
+          { label: 'Candidats', data: data.growth.candidates, borderColor: '#38bdf8', backgroundColor: 'rgba(56,189,248,0.12)', tension: 0.3, fill: true },
+          { label: 'Recruteurs', data: data.growth.recruiters, borderColor: '#a78bfa', backgroundColor: 'rgba(167,139,250,0.08)', tension: 0.3, fill: false },
+          { label: 'Offres', data: data.growth.jobs, borderColor: '#34d399', backgroundColor: 'rgba(52,211,153,0.08)', tension: 0.3, fill: false },
+          { label: 'Candidatures', data: data.growth.applications, borderColor: '#FEBC06', backgroundColor: 'rgba(254,188,6,0.14)', tension: 0.3, fill: true },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: { position: 'top' } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+      },
+    });
+
+    new Chart(document.getElementById('chartAppStatus'), {
+      type: 'doughnut',
+      data: {
+        labels: data.appStatus.labels.length ? data.appStatus.labels : ['Aucune donnée'],
+        datasets: [{ data: data.appStatus.values.length ? data.appStatus.values : [1], backgroundColor: palette, borderWidth: 0 }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: { legend: { position: 'right' } },
+      },
+    });
+
+    new Chart(document.getElementById('chartJobSources'), {
+      type: 'doughnut',
+      data: {
+        labels: data.jobSources.labels.length ? data.jobSources.labels : ['Aucune offre'],
+        datasets: [{ data: data.jobSources.values.length ? data.jobSources.values : [1], backgroundColor: palette, borderWidth: 0 }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: { legend: { position: 'right' } },
+      },
+    });
+
+    new Chart(document.getElementById('chartTopCompanies'), {
+      type: 'bar',
+      data: {
+        labels: data.topCompanies.labels,
+        datasets: [
+          { label: 'Offres', data: data.topCompanies.jobs, backgroundColor: '#FEBC06', borderRadius: 6 },
+          { label: 'Candidatures', data: data.topCompanies.apps, backgroundColor: '#38bdf8', borderRadius: 6 },
+        ],
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: { x: { beginAtZero: true, ticks: { precision: 0 } } },
+      },
+    });
+
+    new Chart(document.getElementById('chartAiUsage'), {
+      type: 'bar',
+      data: {
+        labels: data.aiUsage.labels,
+        datasets: [
+          { label: 'Succès', data: data.aiUsage.ok, backgroundColor: '#34d399', borderRadius: 4 },
+          { label: 'Erreurs', data: data.aiUsage.errors, backgroundColor: '#fb7185', borderRadius: 4 },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'top' } },
+        scales: {
+          x: { stacked: true },
+          y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
+        },
+      },
+    });
+  })();
+</script>
+{% endblock %}

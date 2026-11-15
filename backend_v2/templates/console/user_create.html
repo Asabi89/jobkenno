@@ -1,0 +1,122 @@
+{% extends "console/_app.html" %}
+{% block title %}Créer un utilisateur — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='users' %}
+
+<div class="max-w-3xl mx-auto">
+  <a href="{% url 'console-users' %}" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 hover:text-white">
+    ← Retour aux utilisateurs
+  </a>
+
+  <div class="mt-3">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Créer un utilisateur</h1>
+    <p class="mt-1 text-[14.5px] text-slate-400">Créez un compte candidat, recruteur ou administrateur directement depuis la console.</p>
+  </div>
+
+  {% if form.errors %}
+  <div class="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-[13px] text-rose-200 space-y-1">
+    <p class="font-semibold text-rose-300">Veuillez corriger les erreurs ci-dessous :</p>
+    {% for field, errs in form.errors.items %}
+      {% for err in errs %}<p>• {{ err }}</p>{% endfor %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="post" class="mt-6 space-y-5">
+    {% csrf_token %}
+
+    {# Card 1: Identité #}
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+      <h2 class="text-[15px] font-display font-bold text-white">Identité</h2>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label for="id_email" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Adresse e-mail *</label>
+          <input id="id_email" type="email" name="email" required value="{{ form.email.value|default:'' }}" placeholder="prenom.nom@entreprise.fr" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white placeholder-slate-500 outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label for="id_first_name" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Prénom</label>
+          <input id="id_first_name" type="text" name="first_name" value="{{ form.first_name.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label for="id_last_name" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Nom</label>
+          <input id="id_last_name" type="text" name="last_name" value="{{ form.last_name.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label for="id_phone" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Téléphone</label>
+          <input id="id_phone" type="text" name="phone" value="{{ form.phone.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label for="id_locale" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Langue</label>
+          <select id="id_locale" name="locale" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[13.5px] text-white outline-none focus:border-brand-500">
+            <option value="fr" {% if form.locale.value != 'en' %}selected{% endif %}>Français</option>
+            <option value="en" {% if form.locale.value == 'en' %}selected{% endif %}>English</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    {# Card 2: Rôle & privilèges #}
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+      <h2 class="text-[15px] font-display font-bold text-white">Rôle & accès</h2>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="id_role" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Rôle</label>
+          <select id="id_role" name="role" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[13.5px] text-white outline-none focus:border-brand-500">
+            {% for value, label in roles %}
+              <option value="{{ value }}" {% if form.role.value == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="id_status" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Statut</label>
+          <select id="id_status" name="status" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[13.5px] text-white outline-none focus:border-brand-500">
+            {% for value, label in statuses %}
+              <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-4 space-y-2.5">
+        <label class="flex items-center gap-2.5 text-[13px] text-slate-200 cursor-pointer">
+          <input type="checkbox" name="verify_email" {% if form.verify_email.value != False %}checked{% endif %} class="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-brand-500">
+          <span>Marquer l’adresse e-mail comme déjà vérifiée</span>
+        </label>
+        {% if request.user.is_superuser %}
+        <label class="flex items-center gap-2.5 text-[13px] text-slate-200 cursor-pointer">
+          <input type="checkbox" name="is_staff" {% if form.is_staff.value %}checked{% endif %} class="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-brand-500">
+          <span>Accès Staff (console d’administration)</span>
+        </label>
+        <label class="flex items-center gap-2.5 text-[13px] text-amber-300 cursor-pointer">
+          <input type="checkbox" name="is_superuser" {% if form.is_superuser.value %}checked{% endif %} class="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-brand-500">
+          <span>Superutilisateur (tous les droits sur la plateforme)</span>
+        </label>
+        {% endif %}
+      </div>
+    </section>
+
+    {# Card 3: Mot de passe #}
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+      <h2 class="text-[15px] font-display font-bold text-white">Mot de passe initial</h2>
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="id_password1" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Mot de passe (8 caractères min.) *</label>
+          <input id="id_password1" type="password" name="password1" required autocomplete="new-password" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label for="id_password2" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Confirmation *</label>
+          <input id="id_password2" type="password" name="password2" required autocomplete="new-password" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-end gap-3 pt-1">
+      <a href="{% url 'console-users' %}" class="h-10 px-4 inline-flex items-center rounded-xl border border-slate-700 text-[13.5px] font-semibold text-slate-300 hover:bg-slate-800">Annuler</a>
+      <button type="submit" class="h-10 px-5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-[13.5px] font-bold">Créer l’utilisateur</button>
+    </div>
+  </form>
+</div>
+
+{% endwith %}
+{% endblock %}

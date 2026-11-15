@@ -1,0 +1,70 @@
+{% extends "console/_app.html" %}
+{% block title %}Candidatures — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='applications' %}
+
+<h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Candidatures</h1>
+<p class="mt-1 text-[15px] text-slate-400">{{ total }} candidatures enregistrées sur la plateforme.</p>
+
+<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-800 flex-wrap">
+    <a href="?" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if not status_filter %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Toutes ({{ total }})</a>
+    {% for value, label in statuses %}
+      <a href="?status={{ value }}" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if status_filter == value %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <form method="get" class="flex items-center gap-2 h-10 px-3 rounded-xl border border-slate-700 bg-slate-800 min-w-[240px]">
+    {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+    <input name="q" value="{{ q }}" placeholder="Candidat, offre, entreprise…" class="flex-1 min-w-0 text-[13px] text-slate-200 outline-none bg-transparent placeholder-slate-500">
+  </form>
+</div>
+
+<section class="mt-4 bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+  {% if applications %}
+  <div class="overflow-x-auto max-w-full overscroll-x-contain" tabindex="0" role="region" aria-label="Candidatures">
+    <table class="w-full text-left">
+      <thead>
+        <tr class="text-[12.5px] text-slate-500 bg-slate-800">
+          <th class="font-medium rounded-l-lg px-3 py-2">Candidat</th>
+          <th class="font-medium px-2 py-2">Offre</th>
+          <th class="font-medium px-2 py-2">Entreprise</th>
+          <th class="font-medium px-2 py-2">Statut</th>
+          <th class="font-medium rounded-r-lg px-2 py-2 text-right">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in applications %}
+        <tr class="border-b border-slate-800 last:border-0 hover:bg-slate-800/60">
+          <td class="px-3 py-3">
+            <p class="text-[13.5px] font-semibold text-slate-100">{{ a.candidate.full_name|default:a.candidate.email }}</p>
+            <p class="text-[12px] text-slate-500">{{ a.candidate.email }}</p>
+          </td>
+          <td class="px-2 py-3 text-[13.5px] text-slate-200">{{ a.job.title }}</td>
+          <td class="px-2 py-3 text-[13px] text-slate-400">{{ a.job.company.name|default:a.job.external_company_name|default:"—" }}</td>
+          <td class="px-2 py-3">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11.5px] font-semibold bg-slate-700 text-slate-200">{{ a.get_status_display }}</span>
+          </td>
+          <td class="px-2 py-3 text-right text-[12.5px] text-slate-400">{{ a.created_at|date:"d/m/Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+  <div class="mt-4 flex items-center justify-between text-[13px] text-slate-400">
+    <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    <div class="flex gap-2">
+      {% if page_obj.has_previous %}<a href="?status={{ status_filter }}&q={{ q }}&page={{ page_obj.previous_page_number }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Précédent</a>{% endif %}
+      {% if page_obj.has_next %}<a href="?status={{ status_filter }}&q={{ q }}&page={{ page_obj.next_page_number }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Suivant</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="py-14 text-center text-[15px] font-semibold text-slate-300">Aucune candidature trouvée.</p>
+  {% endif %}
+</section>
+
+{% endwith %}
+{% endblock %}

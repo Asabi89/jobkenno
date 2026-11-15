@@ -1,0 +1,76 @@
+{% extends "console/_app.html" %}
+{% block title %}Console Admin — Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='overview' %}
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Vue d'ensemble</h1>
+    <p class="mt-1 text-[15px] text-slate-400">Surveillance et validation de la plateforme Kenno.</p>
+  </div>
+</div>
+
+{# KPIs #}
+<div class="mt-5 grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-3">
+  {% include "console/_kpi.html" with value=stats.companies_total label="Entreprises" color="#3B82F6" icon="companies" sub=stats.companies_verified subword="vérifiées" %}
+  {% include "console/_kpi.html" with value=stats.companies_pending label="À vérifier" color="#E8A800" icon="pending" %}
+  {% include "console/_kpi.html" with value=stats.jobs_published label="Offres en ligne" color="#16A34A" icon="jobs" sub=stats.jobs_total subword="au total" %}
+  {% include "console/_kpi.html" with value=stats.candidates_total label="Candidats" color="#8B5CF6" icon="users" %}
+  {% include "console/_kpi.html" with value=stats.applications_total label="Candidatures" color="#0D9488" icon="apps" %}
+  {% include "console/_kpi.html" with value=stats.open_reports label="Signalements ouverts" color="#E11D48" icon="flag" %}
+</div>
+
+<div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+
+  {# Entreprises à vérifier #}
+  <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-[16px] font-display font-bold text-white">Entreprises à vérifier ({{ stats.companies_pending }})</h2>
+      <a href="{% url 'console-companies' %}?tab=pending" class="text-[13px] font-semibold text-brand-400 hover:text-brand-300">Tout voir →</a>
+    </div>
+    {% if pending_companies %}
+    <div class="mt-3 space-y-2">
+      {% for co in pending_companies %}
+      <div class="flex items-center gap-3 rounded-xl bg-slate-800 border border-slate-700/60 p-3">
+        <div class="h-9 w-9 rounded-lg bg-slate-700 text-slate-300 flex items-center justify-center font-bold text-[12px] shrink-0">{{ co.name|slice:":1"|upper }}</div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13.5px] font-semibold text-slate-100 truncate">{{ co.name }}</p>
+          <p class="text-[12px] text-slate-500 truncate">{{ co.industry|default:"Secteur —" }}{% if co.city %} · {{ co.city.name }}{% endif %} · SIRET {{ co.siret|default:"—" }}</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-400 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>{{ co.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="mt-4 text-[13px] text-slate-500">Aucune entreprise en attente de vérification. ✓</p>
+    {% endif %}
+  </section>
+
+  {# Offres récentes #}
+  <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <div class="flex items-center justify-between gap-3">
+      <h2 class="text-[16px] font-display font-bold text-white">Offres récentes</h2>
+      <a href="{% url 'console-jobs' %}" class="text-[13px] font-semibold text-brand-400 hover:text-brand-300">Tout voir →</a>
+    </div>
+    {% if recent_jobs %}
+    <div class="mt-3 space-y-2">
+      {% for job in recent_jobs %}
+      <div class="flex items-center gap-3 rounded-xl bg-slate-800 border border-slate-700/60 p-3">
+        <div class="h-9 w-9 rounded-lg bg-slate-700 text-brand-400 flex items-center justify-center shrink-0"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[13.5px] font-semibold text-slate-100 truncate">{{ job.title }}</p>
+          <p class="text-[12px] text-slate-500 truncate">{{ job.company.name }} · {{ job.created_at|date:"d M Y" }}</p>
+        </div>
+        <span class="text-[11px] font-semibold text-slate-400 shrink-0">{{ job.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="mt-4 text-[13px] text-slate-500">Aucune offre pour l'instant.</p>
+    {% endif %}
+  </section>
+</div>
+
+{% endwith %}
+{% endblock %}

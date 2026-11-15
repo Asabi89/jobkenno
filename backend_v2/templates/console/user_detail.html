@@ -1,0 +1,348 @@
+{% extends "console/_app.html" %}
+{% block title %}{{ target.full_name|default:target.email }} — Utilisateurs — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='users' %}
+
+<div class="max-w-5xl mx-auto" x-data="{ tab: '{{ active_tab }}', permSearch: '' }">
+  <a href="{% url 'console-users' %}" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 hover:text-white">
+    ← Retour aux utilisateurs
+  </a>
+
+  {# En-tête utilisateur clair et responsive #}
+  <header class="mt-3 rounded-2xl bg-slate-800/60 border border-slate-800 p-5 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="h-12 w-12 rounded-2xl bg-brand-500/15 border border-brand-500/30 text-brand-400 flex items-center justify-center font-display font-bold text-lg shrink-0">
+        {{ target.email|slice:":1"|upper }}
+      </div>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-[20px] sm:text-[22px] font-display font-bold text-white truncate">{{ target.full_name|default:target.email }}</h1>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-700 text-slate-200">{{ target.get_role_display }}</span>
+          {% if target.status == 'active' %}
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-400">Actif</span>
+          {% elif target.status == 'suspended' %}
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-400">Suspendu</span>
+          {% else %}
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-700 text-slate-300">{{ target.get_status_display }}</span>
+          {% endif %}
+          {% if target.is_superuser %}<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-brand-500/20 text-brand-400">Superuser</span>{% endif %}
+          {% if target.is_staff and not target.is_superuser %}<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-sky-500/15 text-sky-300">Staff</span>{% endif %}
+        </div>
+        <p class="mt-0.5 text-[13px] text-slate-400 truncate">{{ target.email }} · Inscrit le {{ target.created_at|date:"d/m/Y" }}</p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-[12px]">
+      {% if target.email_verified %}
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">E-mail vérifié</span>
+      {% else %}
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300">E-mail non vérifié</span>
+      {% endif %}
+      {% if target.mfa_enabled %}
+        <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-300">MFA actif</span>
+      {% endif %}
+    </div>
+  </header>
+
+  {# Messages flash #}
+  {% if messages %}
+  <div class="mt-4 space-y-2">
+    {% for message in messages %}
+    <div class="rounded-xl border px-4 py-3 text-[13px] font-medium {% if message.tags == 'error' %}border-rose-500/30 bg-rose-500/10 text-rose-200{% else %}border-emerald-500/30 bg-emerald-500/10 text-emerald-200{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if form.errors or pwd_form.errors %}
+  <div class="mt-4 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-[13px] text-rose-200 space-y-1">
+    <p class="font-semibold text-rose-300">Erreurs de validation :</p>
+    {% for field, errs in form.errors.items %}{% for err in errs %}<p>• {{ err }}</p>{% endfor %}{% endfor %}
+    {% for field, errs in pwd_form.errors.items %}{% for err in errs %}<p>• {{ err }}</p>{% endfor %}{% endfor %}
+  </div>
+  {% endif %}
+
+  {# Barre d'onglets claire et scrollable sur mobile #}
+  <nav class="mt-5 flex items-center gap-1 p-1 rounded-xl bg-slate-800 border border-slate-700/70 overflow-x-auto">
+    <button type="button" @click="tab='profile'" :class="tab==='profile' ? 'bg-brand-500 text-slate-950 font-bold' : 'text-slate-300 hover:text-white font-semibold'" class="px-3.5 py-2 rounded-lg text-[13px] whitespace-nowrap transition-colors">
+      Profil & identité
+    </button>
+    <button type="button" @click="tab='access'" :class="tab==='access' ? 'bg-brand-500 text-slate-950 font-bold' : 'text-slate-300 hover:text-white font-semibold'" class="px-3.5 py-2 rounded-lg text-[13px] whitespace-nowrap transition-colors">
+      Rôle & permissions
+    </button>
+    <button type="button" @click="tab='security'" :class="tab==='security' ? 'bg-brand-500 text-slate-950 font-bold' : 'text-slate-300 hover:text-white font-semibold'" class="px-3.5 py-2 rounded-lg text-[13px] whitespace-nowrap transition-colors">
+      Sécurité & mot de passe
+    </button>
+    <button type="button" @click="tab='activity'" :class="tab==='activity' ? 'bg-brand-500 text-slate-950 font-bold' : 'text-slate-300 hover:text-white font-semibold'" class="px-3.5 py-2 rounded-lg text-[13px] whitespace-nowrap transition-colors">
+      Activité ({{ applications|length|add:memberships|length|add:tickets|length }})
+    </button>
+  </nav>
+
+  {# Formulaire principal couvrant les onglets Profil + Rôle & permissions #}
+  <form method="post" class="mt-5" x-show="tab === 'profile' || tab === 'access'">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="save_profile">
+    <input type="hidden" name="tab" :value="tab">
+
+    {# ONGLET 1 : Profil & identité #}
+    <div x-show="tab === 'profile'" class="space-y-5">
+      <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+        <h2 class="text-[15px] font-display font-bold text-white">Informations personnelles</h2>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="id_email" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Adresse e-mail</label>
+            <input id="id_email" type="email" name="email" required value="{{ form.email.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label for="id_first_name" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Prénom</label>
+            <input id="id_first_name" type="text" name="first_name" value="{{ form.first_name.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label for="id_last_name" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Nom</label>
+            <input id="id_last_name" type="text" name="last_name" value="{{ form.last_name.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label for="id_phone" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Téléphone</label>
+            <input id="id_phone" type="text" name="phone" value="{{ form.phone.value|default:'' }}" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+          </div>
+          <div>
+            <label for="id_locale" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Langue</label>
+            <select id="id_locale" name="locale" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[13.5px] text-white outline-none focus:border-brand-500">
+              <option value="fr" {% if form.locale.value != 'en' %}selected{% endif %}>Français (fr)</option>
+              <option value="en" {% if form.locale.value == 'en' %}selected{% endif %}>English (en)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="submit" name="action" value="toggle_email_verified" class="h-10 px-4 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-[13px] font-semibold text-sky-300">
+          {% if target.email_verified %}Retirer la vérification e-mail{% else %}Marquer l’e-mail comme vérifié{% endif %}
+        </button>
+        <button type="submit" class="h-10 px-5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-[13.5px] font-bold">
+          Enregistrer les modifications
+        </button>
+      </div>
+    </div>
+
+    {# ONGLET 2 : Rôle, statut, groupes & permissions #}
+    <div x-show="tab === 'access'" x-cloak class="space-y-5">
+      <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+        <h2 class="text-[15px] font-display font-bold text-white">Rôle & statut du compte</h2>
+        {% if is_self %}
+          <p class="mt-1 text-[12.5px] text-amber-300">Vous consultez votre propre compte : le rôle, le statut et les privilèges critiques sont verrouillés par sécurité.</p>
+        {% endif %}
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="id_role" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Rôle plateforme</label>
+            <select id="id_role" name="role" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[13.5px] text-white outline-none focus:border-brand-500">
+              {% for value, label in roles %}
+                <option value="{{ value }}" {% if form.role.value == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div>
+            <label for="id_status" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Statut</label>
+            <select id="id_status" name="status" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[13.5px] text-white outline-none focus:border-brand-500">
+              {% for value, label in statuses %}
+                <option value="{{ value }}" {% if form.status.value == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="id_suspended_reason" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Motif de suspension (optionnel)</label>
+            <textarea id="id_suspended_reason" name="suspended_reason" rows="2" placeholder="Indiquez la raison si le compte est suspendu…" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-[13px] text-white placeholder-slate-500 outline-none focus:border-brand-500">{{ form.suspended_reason.value|default:'' }}</textarea>
+          </div>
+        </div>
+
+        {% if request.user.is_superuser and not is_self %}
+        <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-3.5 cursor-pointer">
+            <input type="checkbox" name="is_staff" {% if form.is_staff.value %}checked{% endif %} class="mt-0.5 h-4 w-4 rounded accent-brand-500">
+            <span>
+              <span class="block text-[13px] font-semibold text-white">Accès Staff</span>
+              <span class="block text-[11.5px] text-slate-400">Autorise la connexion à la console et à l’administration.</span>
+            </span>
+          </label>
+          <label class="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-3.5 cursor-pointer">
+            <input type="checkbox" name="is_superuser" {% if form.is_superuser.value %}checked{% endif %} class="mt-0.5 h-4 w-4 rounded accent-brand-500">
+            <span>
+              <span class="block text-[13px] font-semibold text-amber-300">Superutilisateur</span>
+              <span class="block text-[11.5px] text-slate-400">Attribue toutes les permissions sans restriction.</span>
+            </span>
+          </label>
+        </div>
+        {% endif %}
+      </section>
+
+      {% if request.user.is_superuser %}
+      {# Groupes Django #}
+      <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-display font-bold text-white">Groupes Django</h2>
+            <p class="text-[12.5px] text-slate-400">L’utilisateur hérite automatiquement des permissions de ses groupes.</p>
+          </div>
+          <span class="text-[12px] text-slate-400">{{ selected_group_ids|length }} sélectionné(s)</span>
+        </div>
+        {% if all_groups %}
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          {% for g in all_groups %}
+          <label class="flex items-center gap-2.5 rounded-xl border border-slate-800 bg-slate-900/60 px-3 py-2.5 text-[13px] text-slate-200 cursor-pointer hover:border-slate-700">
+            <input type="checkbox" name="groups" value="{{ g.id }}" {% if g.id in selected_group_ids %}checked{% endif %} class="h-4 w-4 rounded accent-brand-500">
+            <span class="truncate">{{ g.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="mt-3 text-[13px] text-slate-500">Aucun groupe Django créé pour le moment.</p>
+        {% endif %}
+      </section>
+
+      {# Permissions spécifiques avec recherche instantanée #}
+      <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[15px] font-display font-bold text-white">Permissions individuelles</h2>
+            <p class="text-[12.5px] text-slate-400">{{ selected_perm_ids|length }} attribuée(s) · filtrez par nom ou application.</p>
+          </div>
+          <input type="text" x-model="permSearch" placeholder="Filtrer (ex: company, job, user…)" class="h-9 w-full sm:w-64 rounded-xl border border-slate-700 bg-slate-900 px-3 text-[12.5px] text-white placeholder-slate-500 outline-none focus:border-brand-500">
+        </div>
+        <div class="mt-4 max-h-72 overflow-y-auto pr-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {% for p in all_perms %}
+          <label x-show="!permSearch || '{{ p.content_type.app_label }} {{ p.codename }} {{ p.name|escapejs }}'.toLowerCase().includes(permSearch.toLowerCase())"
+                 class="flex items-center gap-2.5 rounded-lg border border-slate-800 bg-slate-900/50 px-3 py-2 text-[12px] text-slate-300 cursor-pointer hover:border-slate-700">
+            <input type="checkbox" name="user_permissions" value="{{ p.id }}" {% if p.id in selected_perm_ids %}checked{% endif %} class="h-3.5 w-3.5 rounded accent-brand-500 shrink-0">
+            <span class="min-w-0 truncate"><span class="text-slate-500">{{ p.content_type.app_label }}.</span>{{ p.codename }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <div class="flex justify-end">
+        <button type="submit" class="h-10 px-5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-[13.5px] font-bold">
+          Enregistrer les accès
+        </button>
+      </div>
+    </div>
+  </form>
+
+  {# ONGLET 3 : Sécurité, mot de passe, MFA, dates, zone de danger #}
+  <div x-show="tab === 'security'" x-cloak class="mt-5 space-y-5">
+    {# Mot de passe #}
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+      <h2 class="text-[15px] font-display font-bold text-white">Définir un nouveau mot de passe</h2>
+      <p class="mt-0.5 text-[12.5px] text-slate-400">Haché automatiquement en Argon2id. L’ancien mot de passe n’est jamais affiché.</p>
+      <form method="post" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="set_password">
+        <div>
+          <label for="id_new_password1" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Nouveau mot de passe</label>
+          <input id="id_new_password1" type="password" name="new_password1" required autocomplete="new-password" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label for="id_new_password2" class="block text-[12.5px] font-semibold text-slate-300 mb-1.5">Confirmation</label>
+          <input id="id_new_password2" type="password" name="new_password2" required autocomplete="new-password" class="w-full h-10 rounded-xl border border-slate-700 bg-slate-900 px-3.5 text-[13.5px] text-white outline-none focus:border-brand-500">
+        </div>
+        <div class="sm:col-span-2 flex justify-end">
+          <button type="submit" class="h-10 px-4 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-[13px] font-bold">Mettre à jour le mot de passe</button>
+        </div>
+      </form>
+    </section>
+
+    {# MFA + Dates clés #}
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+        <h2 class="text-[15px] font-display font-bold text-white">Double authentification (MFA)</h2>
+        <p class="mt-2 text-[13px] text-slate-300">
+          État actuel :
+          {% if target.mfa_enabled %}
+            <span class="font-semibold text-sky-400">Activé (TOTP)</span>
+          {% else %}
+            <span class="font-semibold text-slate-400">Désactivé (OTP e-mail)</span>
+          {% endif %}
+        </p>
+        {% if target.mfa_enabled and not is_self %}
+        <form method="post" class="mt-4">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="reset_mfa">
+          <button type="submit" onclick="return confirm('Réinitialiser la clé MFA de cet utilisateur ?')" class="h-9 px-4 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-[12.5px] font-semibold">
+            Réinitialiser le MFA
+          </button>
+        </form>
+        {% endif %}
+      </section>
+
+      <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5 sm:p-6">
+        <h2 class="text-[15px] font-display font-bold text-white">Dates importantes</h2>
+        <dl class="mt-3 space-y-2 text-[13px]">
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Création</dt><dd class="text-slate-200">{{ target.created_at|date:"d/m/Y H:i" }}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Dernière connexion</dt><dd class="text-slate-200">{{ target.last_login|date:"d/m/Y H:i"|default:"Jamais" }}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">E-mail vérifié</dt><dd class="text-slate-200">{{ target.email_verified_at|date:"d/m/Y H:i"|default:"Non" }}</dd></div>
+          {% if target.deletion_requested_at %}<div class="flex justify-between gap-2"><dt class="text-amber-400">Suppression demandée</dt><dd class="text-amber-300">{{ target.deletion_requested_at|date:"d/m/Y H:i" }}</dd></div>{% endif %}
+        </dl>
+      </section>
+    </div>
+
+    {# Zone de danger #}
+    {% if request.user.is_superuser and not is_self %}
+    <section class="rounded-2xl border border-rose-500/30 bg-rose-500/5 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-[15px] font-display font-bold text-rose-300">Zone de danger</h2>
+        <p class="mt-0.5 text-[12.5px] text-slate-400">Supprime définitivement ce compte et ses données liées. Action irréversible.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete_user">
+        <button type="submit" onclick="return confirm('Supprimer DÉFINITIVEMENT {{ target.email|escapejs }} ? Cette action est irréversible.')" class="h-10 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[13px] font-bold">
+          Supprimer le compte
+        </button>
+      </form>
+    </section>
+    {% endif %}
+  </div>
+
+  {# ONGLET 4 : Activité du compte #}
+  <div x-show="tab === 'activity'" x-cloak class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-5">
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+      <h2 class="text-[14.5px] font-display font-bold text-white">Entreprises ({{ memberships|length }})</h2>
+      <div class="mt-3 space-y-2">
+        {% for m in memberships %}
+        <a href="{% url 'console-company' m.company.pk %}" class="block rounded-xl bg-slate-900/70 border border-slate-800 p-3 hover:bg-slate-800">
+          <p class="text-[13px] font-semibold text-slate-100 truncate">{{ m.company.name }}</p>
+          <p class="text-[11.5px] text-slate-400">{{ m.get_role_display }}</p>
+        </a>
+        {% empty %}<p class="text-[12.5px] text-slate-500">Aucune entreprise rattachée.</p>{% endfor %}
+      </div>
+    </section>
+
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+      <h2 class="text-[14.5px] font-display font-bold text-white">Candidatures ({{ applications|length }})</h2>
+      <div class="mt-3 space-y-2">
+        {% for a in applications %}
+        <div class="rounded-xl bg-slate-900/70 border border-slate-800 p-3">
+          <p class="text-[13px] font-semibold text-slate-100 truncate">{{ a.job.title }}</p>
+          <p class="text-[11.5px] text-slate-400">{{ a.get_status_display }} · {{ a.created_at|date:"d/m/Y" }}</p>
+        </div>
+        {% empty %}<p class="text-[12.5px] text-slate-500">Aucune candidature.</p>{% endfor %}
+      </div>
+    </section>
+
+    <section class="rounded-2xl bg-slate-800/50 border border-slate-800 p-5">
+      <h2 class="text-[14.5px] font-display font-bold text-white">Tickets support ({{ tickets|length }})</h2>
+      <div class="mt-3 space-y-2">
+        {% for tk in tickets %}
+        <a href="{% url 'console-support' %}?q={{ tk.reference|urlencode }}" class="block rounded-xl bg-slate-900/70 border border-slate-800 p-3 hover:bg-slate-800">
+          <p class="text-[13px] font-semibold text-slate-100 truncate">{{ tk.reference }} · {{ tk.subject|default:"(Sans objet)" }}</p>
+          <p class="text-[11.5px] text-slate-400">{{ tk.get_status_display }}</p>
+        </a>
+        {% empty %}<p class="text-[12.5px] text-slate-500">Aucun ticket.</p>{% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "console/_app.html" %}
+{% block title %}Utilisateurs — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='users' %}
+
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Utilisateurs & accès</h1>
+    <p class="mt-1 text-[15px] text-slate-400">{{ total }} comptes au total.</p>
+  </div>
+  <a href="{% url 'console-user-create' %}" class="inline-flex items-center gap-2 h-10 px-4 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 text-[13px] font-bold">
+    + Créer un utilisateur
+  </a>
+</div>
+
+<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-800 flex-wrap">
+    <a href="?" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if not role %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Tous ({{ total }})</a>
+    {% for value, label in roles %}<a href="?role={{ value }}" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if role == value %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">{{ label }}</a>{% endfor %}
+  </div>
+  <form method="get" class="flex items-center gap-2 h-10 px-3 rounded-xl border border-slate-700 bg-slate-800 min-w-[220px]">
+    {% if role %}<input type="hidden" name="role" value="{{ role }}">{% endif %}
+    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+    <input name="q" value="{{ q }}" placeholder="Rechercher…" class="flex-1 min-w-0 text-[13px] text-slate-200 outline-none bg-transparent placeholder-slate-500">
+  </form>
+</div>
+
+<section class="mt-4 bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+  {% if users %}
+  <div class="overflow-x-auto max-w-full overscroll-x-contain" tabindex="0" role="region" aria-label="Utilisateurs">
+    <table class="w-full text-left">
+      <thead>
+        <tr class="text-[12.5px] text-slate-500 bg-slate-800">
+          <th class="font-medium rounded-l-lg px-3 py-2">Utilisateur</th>
+          <th class="font-medium px-2 py-2">Rôle & privilèges</th>
+          <th class="font-medium px-2 py-2">Statut / Sécurité</th>
+          <th class="font-medium rounded-r-lg px-2 py-2 text-right">Actions superuser</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr class="border-b border-slate-800 last:border-0 hover:bg-slate-800/60">
+          <td class="px-3 py-3">
+            <a href="{% url 'console-user-detail' u.pk %}" class="block group">
+              <p class="text-[13.5px] font-semibold text-slate-100 group-hover:text-brand-400 truncate">{{ u.full_name|default:u.email }}</p>
+              <p class="text-[12px] text-slate-500 truncate">{{ u.email }}</p>
+            </a>
+          </td>
+          <td class="px-2 py-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <form method="post" action="{% url 'console-user-moderate' u.pk %}" class="inline-flex items-center gap-1">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="set_role">
+                <select name="role" onchange="this.form.submit()" class="h-7 rounded-lg border border-slate-700 bg-slate-900 px-2 text-[11.5px] font-semibold text-slate-200" {% if u.pk == request.user.pk %}disabled{% endif %}>
+                  {% for value, label in roles %}
+                    <option value="{{ value }}" {% if u.role == value %}selected{% endif %}>{{ label }}</option>
+                  {% endfor %}
+                </select>
+              </form>
+              {% if u.is_superuser %}<span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold bg-brand-500/20 text-brand-400">Superuser</span>{% endif %}
+              {% if u.is_staff and not u.is_superuser %}<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-sky-500/15 text-sky-300">Staff</span>{% endif %}
+            </div>
+          </td>
+          <td class="px-2 py-3">
+            <div class="flex flex-wrap items-center gap-2 text-[12px]">
+              {% if u.status == 'active' %}<span class="text-emerald-400 font-medium">Actif</span>{% elif u.status == 'suspended' %}<span class="text-rose-400 font-medium">Suspendu</span>{% else %}<span class="text-slate-400">{{ u.get_status_display }}</span>{% endif %}
+              {% if u.email_verified %}<span class="text-slate-500">· E-mail OK</span>{% else %}<span class="text-amber-400">· Non vérifié</span>{% endif %}
+              {% if u.mfa_enabled %}<span class="text-sky-400">· MFA</span>{% endif %}
+            </div>
+          </td>
+          <td class="px-2 py-3 text-right">
+            <div class="inline-flex flex-wrap items-center justify-end gap-2">
+              {% if u.pk != request.user.pk %}
+              <form method="post" action="{% url 'console-user-moderate' u.pk %}" class="inline-flex flex-wrap items-center gap-2">
+                {% csrf_token %}
+                {% if not u.email_verified %}
+                  <button name="action" value="verify_email" class="text-[12px] font-medium text-sky-400 hover:text-sky-300">Vérifier e-mail</button>
+                {% endif %}
+                {% if u.mfa_enabled %}
+                  <button name="action" value="reset_mfa" class="text-[12px] font-medium text-amber-400 hover:text-amber-300" onclick="return confirm('Réinitialiser le MFA de ce compte ?')">Reset MFA</button>
+                {% endif %}
+                {% if request.user.is_superuser %}
+                  <button name="action" value="toggle_staff" class="text-[12px] font-medium text-slate-300 hover:text-white">{% if u.is_staff %}-Staff{% else %}+Staff{% endif %}</button>
+                  <button name="action" value="toggle_superuser" class="text-[12px] font-medium text-brand-400 hover:text-brand-300" onclick="return confirm('Modifier le statut superutilisateur ?')">{% if u.is_superuser %}-SU{% else %}+SU{% endif %}</button>
+                {% endif %}
+                {% if u.status == 'suspended' %}
+                  <button name="action" value="activate" class="text-[12px] font-semibold text-emerald-400 hover:text-emerald-300">Réactiver</button>
+                {% else %}
+                  <button name="action" value="suspend" class="text-[12px] font-semibold text-rose-400 hover:text-rose-300" onclick="return confirm('Suspendre ce compte ?')">Suspendre</button>
+                {% endif %}
+              </form>
+              {% endif %}
+              <a href="{% url 'console-user-detail' u.pk %}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[12px] font-semibold text-slate-200">Éditer</a>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if page_obj.has_other_pages %}
+  <div class="mt-4 flex items-center justify-between text-[13px] text-slate-400">
+    <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    <div class="flex gap-2">
+      {% if page_obj.has_previous %}<a href="?role={{ role }}&q={{ q }}&page={{ page_obj.previous_page_number }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Précédent</a>{% endif %}
+      {% if page_obj.has_next %}<a href="?role={{ role }}&q={{ q }}&page={{ page_obj.next_page_number }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200">Suivant</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="py-14 text-center text-[15px] font-semibold text-slate-300">Aucun utilisateur {% if q %}ne correspond{% endif %}.</p>
+  {% endif %}
+</section>
+
+{% endwith %}
+{% endblock %}

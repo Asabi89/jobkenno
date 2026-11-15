@@ -1,0 +1,71 @@
+{% extends "console/_app.html" %}
+{% block title %}Entreprises — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='companies' %}
+
+<div class="flex flex-wrap items-start justify-between gap-3">
+  <div class="min-w-0">
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Entreprises</h1>
+    <p class="mt-1 text-[15px] text-slate-400">Vérifiez les dossiers et surveillez les comptes entreprises.</p>
+  </div>
+</div>
+
+<div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+  <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-800">
+    <a href="?tab=pending" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'pending' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">À vérifier ({{ counts.pending }})</a>
+    <a href="?tab=verified" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'verified' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Vérifiées ({{ counts.verified }})</a>
+    <a href="?tab=suspended" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'suspended' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Suspendues ({{ counts.suspended }})</a>
+    <a href="?tab=all" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold {% if tab == 'all' %}bg-slate-700 text-white{% else %}text-slate-400 hover:text-white{% endif %}">Toutes ({{ counts.all }})</a>
+  </div>
+  <form method="get" class="flex items-center gap-2 h-10 px-3 rounded-xl border border-slate-700 bg-slate-800 min-w-[220px]">
+    <input type="hidden" name="tab" value="{{ tab }}">
+    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+    <input name="q" value="{{ q }}" placeholder="Rechercher une entreprise…" class="flex-1 min-w-0 text-[13px] text-slate-200 outline-none bg-transparent placeholder-slate-500">
+  </form>
+</div>
+
+<section class="mt-4 bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+  <h2 class="text-[16px] font-display font-bold text-white">Entreprises ({{ companies|length }})</h2>
+  {% if companies %}
+  <div class="mt-3 overflow-x-auto max-w-full overscroll-x-contain" tabindex="0" role="region" aria-label="Entreprises">
+    <table class="w-full text-left">
+      <thead>
+        <tr class="text-[12.5px] text-slate-500 bg-slate-800">
+          <th class="font-medium rounded-l-lg px-3 py-2">Entreprise</th>
+          <th class="font-medium px-2 py-2 hidden md:table-cell">SIRET</th>
+          <th class="font-medium px-2 py-2">Offres</th>
+          <th class="font-medium px-2 py-2">Statut</th>
+          <th class="font-medium rounded-r-lg px-2 py-2 text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for co in companies %}
+        <tr class="border-b border-slate-800 last:border-0 hover:bg-slate-800/60">
+          <td class="px-3 py-3">
+            <a href="{% url 'console-company' co.pk %}" class="flex items-center gap-3 group">
+              <span class="h-9 w-9 rounded-lg bg-slate-700 text-slate-300 flex items-center justify-center font-bold text-[12px] shrink-0">{{ co.name|slice:":1"|upper }}</span>
+              <span class="min-w-0">
+                <span class="block text-[13.5px] font-semibold text-slate-100 truncate group-hover:text-brand-400">{{ co.name }}</span>
+                <span class="block text-[12px] text-slate-500 truncate">{{ co.industry|default:"—" }}{% if co.city %} · {{ co.city.name }}{% endif %}</span>
+              </span>
+            </a>
+          </td>
+          <td class="px-2 py-3 text-[12.5px] text-slate-400 font-mono hidden md:table-cell">{{ co.siret|default:"—" }}</td>
+          <td class="px-2 py-3 text-[13px] font-semibold text-slate-200">{{ co.jobs_count }}</td>
+          <td class="px-2 py-3">{% include "console/_company_status.html" with status=co.status %}</td>
+          <td class="px-2 py-3 text-right"><a href="{% url 'console-company' co.pk %}" class="text-[12.5px] font-semibold text-brand-400 hover:text-brand-300">Examiner</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="py-14 text-center">
+    <p class="text-[15px] font-semibold text-slate-300">Aucune entreprise {% if q %}ne correspond{% else %}dans cette vue{% endif %}</p>
+  </div>
+  {% endif %}
+</section>
+
+{% endwith %}
+{% endblock %}

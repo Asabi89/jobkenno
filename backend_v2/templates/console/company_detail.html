@@ -1,0 +1,99 @@
+{% extends "console/_app.html" %}
+{% block title %}{{ co.name }} — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='companies' %}
+<div x-data="{ reason: '' }">
+
+<a href="{% url 'console-companies' %}" class="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 hover:text-white">
+  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>Entreprises
+</a>
+
+<div class="mt-3 bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="flex items-center gap-4 min-w-0">
+      <div class="h-14 w-14 rounded-2xl bg-slate-700 text-slate-200 flex items-center justify-center text-[20px] font-bold shrink-0">{{ co.name|slice:":1"|upper }}</div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h1 class="text-[22px] font-display font-bold text-white">{{ co.name }}</h1>
+          {% include "console/_company_status.html" with status=co.status %}
+        </div>
+        <p class="mt-1 text-[13px] text-slate-400">{{ co.industry|default:"Secteur —" }}{% if co.get_size_display %} · {{ co.get_size_display }}{% endif %}{% if co.city %} · {{ co.city.name }}{% endif %}</p>
+      </div>
+    </div>
+    {% if doc_url %}
+    <a href="{{ doc_url }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg border border-slate-700 text-[13px] font-semibold text-slate-200 hover:bg-slate-800">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 6a2 2 0 012-2h7l5 5v9a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+      Justificatif
+    </a>
+    {% endif %}
+  </div>
+  {% if co.status_reason %}<p class="mt-3 text-[12.5px] text-amber-400 bg-amber-500/10 rounded-lg px-3 py-2">Motif enregistré : {{ co.status_reason }}</p>{% endif %}
+</div>
+
+<div class="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+  <div class="lg:col-span-2 space-y-4 min-w-0">
+    <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+      <h2 class="text-[15px] font-display font-bold text-white">Informations légales</h2>
+      <dl class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-3 text-[13px]">
+        <div><dt class="text-slate-500">SIRET</dt><dd class="font-mono text-slate-200">{{ co.siret|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">SIREN</dt><dd class="font-mono text-slate-200">{{ co.siren|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Site web</dt><dd class="text-slate-200 truncate">{% if co.website %}<a href="{{ co.website }}" target="_blank" rel="noopener" class="text-brand-400 hover:text-brand-300">{{ co.website }}</a>{% else %}—{% endif %}</dd></div>
+        <div><dt class="text-slate-500">Téléphone</dt><dd class="text-slate-200">{{ co.phone|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Domaine e-mail</dt><dd class="text-slate-200">{{ co.email_domain|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Créée le</dt><dd class="text-slate-200">{{ co.created_at|date:"d M Y" }}</dd></div>
+      </dl>
+      {% if co.description %}<p class="mt-4 text-[13px] leading-relaxed text-slate-300 whitespace-pre-line border-t border-slate-800 pt-3">{{ co.description }}</p>{% endif %}
+    </section>
+
+    {% if owner %}
+    <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+      <h2 class="text-[15px] font-display font-bold text-white">Responsable du compte</h2>
+      <div class="mt-3 flex items-center gap-3">
+        <span class="h-10 w-10 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-[13px] font-bold">{{ owner.first_name|slice:":1"|upper }}{{ owner.last_name|slice:":1"|upper }}</span>
+        <div><p class="text-[13.5px] font-semibold text-slate-100">{{ owner.full_name|default:owner.email }}</p><p class="text-[12px] text-slate-500">{{ owner.email }}{% if owner.phone %} · {{ owner.phone }}{% endif %}</p></div>
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  {# Actions de modération #}
+  <div class="space-y-4 min-w-0">
+    <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+      <h2 class="text-[15px] font-display font-bold text-white">Décision</h2>
+      <p class="mt-1 text-[12.5px] text-slate-500">Vérifier rend les offres visibles aux candidats.</p>
+
+      <form method="post" action="{% url 'console-company-moderate' co.pk %}" class="mt-4 space-y-2.5">
+        {% csrf_token %}
+        <input type="hidden" name="reason" :value="reason">
+        {% if co.status != 'verified' %}
+        <button name="action" value="verify" class="w-full h-10 rounded-xl bg-emerald-500 text-slate-950 text-[13px] font-semibold hover:bg-emerald-400">Vérifier l'entreprise</button>
+        {% else %}
+        <button name="action" value="suspend" class="w-full h-10 rounded-xl bg-rose-500/90 text-white text-[13px] font-semibold hover:bg-rose-500">Suspendre</button>
+        {% endif %}
+      </form>
+
+      <div class="mt-4 border-t border-slate-800 pt-4">
+        <label class="block text-[12px] font-semibold text-slate-400 mb-1.5">Motif (corrections / suspension)</label>
+        <textarea x-model="reason" rows="3" placeholder="Expliquez ce qui doit être corrigé…" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-[13px] text-slate-200 outline-none focus:border-brand-500 placeholder-slate-600"></textarea>
+        <form method="post" action="{% url 'console-company-moderate' co.pk %}" class="mt-2 flex gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="reason" :value="reason">
+          <button name="action" value="changes" class="flex-1 h-9 rounded-lg border border-slate-700 text-[12.5px] font-semibold text-amber-400 hover:bg-slate-800">Demander des corrections</button>
+          {% if co.status != 'verified' %}
+          <button name="action" value="suspend" class="flex-1 h-9 rounded-lg border border-slate-700 text-[12.5px] font-semibold text-rose-400 hover:bg-slate-800">Suspendre</button>
+          {% endif %}
+        </form>
+      </div>
+    </section>
+
+    <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+      <h2 class="text-[15px] font-display font-bold text-white">Activité</h2>
+      <p class="mt-2 text-[13px] text-slate-300"><span class="text-[22px] font-display font-bold text-white">{{ co.jobs_count }}</span> offre(s) publiée(s)</p>
+    </section>
+  </div>
+</div>
+
+</div>
+{% endwith %}
+{% endblock %}

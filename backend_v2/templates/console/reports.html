@@ -1,0 +1,83 @@
+{% extends "console/_app.html" %}
+{% block title %}Rapports — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='reports' %}
+
+<h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Rapports</h1>
+<p class="mt-1 text-[15px] text-slate-400">Statistiques de la plateforme, calculées sur les données réelles.</p>
+
+<div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+
+  {# Entreprises par statut #}
+  <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <h2 class="text-[16px] font-display font-bold text-white">Entreprises par statut</h2>
+    {% if co_total %}
+    <div class="mt-4 flex flex-col sm:flex-row items-center gap-6">
+      <div class="relative h-[150px] w-[150px] shrink-0">
+        <div class="absolute inset-0 rounded-full" style="background: {{ co_donut }};"></div>
+        <div class="absolute inset-[22px] rounded-full bg-slate-900 flex flex-col items-center justify-center">
+          <span class="text-[24px] font-display font-bold text-white leading-none">{{ co_total }}</span>
+          <span class="text-[11px] text-slate-500 mt-1">entreprises</span>
+        </div>
+      </div>
+      <div class="w-full flex-1 space-y-2.5">
+        {% for s in companies %}
+        <div class="flex items-center gap-2.5">
+          <span class="h-2.5 w-2.5 rounded-full shrink-0" style="background: {{ s.color }};"></span>
+          <span class="min-w-0 flex-1 text-[13px] text-slate-300 truncate">{{ s.label }}</span>
+          <span class="w-8 text-right text-[13px] font-medium text-slate-100">{{ s.n }}</span>
+          <span class="w-9 text-right text-[13px] text-slate-500">{{ s.pct }}%</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% else %}<p class="mt-4 text-[13px] text-slate-500">Aucune entreprise.</p>{% endif %}
+  </section>
+
+  {# Offres par statut #}
+  <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5">
+    <h2 class="text-[16px] font-display font-bold text-white">Offres par statut</h2>
+    <div class="mt-4 space-y-3">
+      {% for j in jobs_by_status %}
+      <div>
+        <div class="flex items-center justify-between text-[12.5px] mb-1"><span class="text-slate-300">{{ j.label }}</span><span class="font-bold text-slate-100">{{ j.n }}</span></div>
+        <div class="h-2.5 rounded-full bg-slate-700 overflow-hidden"><div class="h-full rounded-full bg-brand-500" style="width: {% widthratio j.n jobs_total 100 %}%;"></div></div>
+      </div>
+      {% empty %}<p class="text-[13px] text-slate-500">Aucune offre.</p>{% endfor %}
+    </div>
+  </section>
+
+  {# Candidatures par semaine #}
+  <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5 lg:col-span-2">
+    <h2 class="text-[16px] font-display font-bold text-white">Candidatures par semaine</h2>
+    <p class="text-[12px] text-slate-500">8 dernières semaines · {{ total_apps }} au total.</p>
+    <div class="mt-5 flex items-end justify-between gap-2 h-44">
+      {% for w in weekly %}
+      <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+        <span class="text-[11px] font-semibold text-slate-300">{{ w.count }}</span>
+        <div class="w-full max-w-[42px] rounded-t-lg bg-brand-500" style="height: {% widthratio w.count week_max 100 %}%; min-height: 3px;"></div>
+        <span class="text-[10.5px] text-slate-500">{{ w.label }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {# Top entreprises #}
+  <section class="bg-slate-800/50 rounded-2xl border border-slate-800 p-5 lg:col-span-2">
+    <h2 class="text-[16px] font-display font-bold text-white">Entreprises les plus actives</h2>
+    {% if top_companies %}
+    <div class="mt-4 space-y-3">
+      {% for c in top_companies %}
+      <div>
+        <div class="flex items-center justify-between text-[12.5px] mb-1"><span class="text-slate-300 truncate pr-3">{{ c.name }}</span><span class="font-bold text-slate-100 shrink-0">{{ c.jobs }} offre(s)</span></div>
+        <div class="h-3 rounded-full bg-slate-700 overflow-hidden"><div class="h-full rounded-full bg-brand-400" style="width: {{ c.pct }}%;"></div></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="mt-3 text-[13px] text-slate-500">Aucune offre publiée.</p>{% endif %}
+  </section>
+</div>
+
+{% endwith %}
+{% endblock %}

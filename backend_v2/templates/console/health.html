@@ -1,0 +1,45 @@
+{% extends "console/_app.html" %}
+{% block title %}Santé système — Console Kenno{% endblock %}
+
+{% block console_content %}
+{% with active='health' %}
+
+<div class="flex flex-wrap items-center justify-between gap-3">
+  <div>
+    <h1 class="text-[26px] sm:text-[28px] font-display font-bold tracking-tight text-white">Santé système</h1>
+    <p class="mt-1 text-[15px] text-slate-400">État des services de la plateforme.</p>
+  </div>
+  <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[12.5px] font-semibold {% if all_ok %}bg-emerald-500/15 text-emerald-400{% else %}bg-rose-500/15 text-rose-400{% endif %}">
+    <span class="w-2 h-2 rounded-full {% if all_ok %}bg-emerald-400{% else %}bg-rose-400{% endif %}"></span>{% if all_ok %}Tous les services opérationnels{% else %}Incident détecté{% endif %}
+  </span>
+</div>
+
+<section class="mt-5 bg-slate-800/50 rounded-2xl border border-slate-800 p-5 space-y-2.5">
+  {% for c in checks %}
+  <div class="flex items-center gap-4 rounded-xl bg-slate-800 border border-slate-700/60 p-3.5">
+    <span class="h-9 w-9 rounded-lg flex items-center justify-center shrink-0 {% if c.ok %}bg-emerald-500/15 text-emerald-400{% else %}bg-rose-500/15 text-rose-400{% endif %}">
+      {% if c.ok %}<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      {% else %}<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>{% endif %}
+    </span>
+    <div class="min-w-0 flex-1">
+      <p class="text-[13.5px] font-semibold text-slate-100">{{ c.name }}</p>
+      <p class="text-[12px] text-slate-500 truncate">{{ c.detail }}</p>
+    </div>
+    <span class="text-[12px] font-semibold {% if c.ok %}text-emerald-400{% else %}text-rose-400{% endif %} shrink-0">{% if c.ok %}OK{% else %}KO{% endif %}</span>
+  </div>
+  {% endfor %}
+</section>
+
+{% if metrics %}
+<section class="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-3">
+  {% for m in metrics %}
+  <div class="bg-slate-800/50 rounded-2xl border border-slate-800 px-4 py-4">
+    <p class="text-[24px] font-display font-bold {% if m.warn %}text-amber-400{% else %}text-white{% endif %}">{{ m.value }}</p>
+    <p class="mt-1 text-[12.5px] text-slate-400">{{ m.label }}</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{# Carte KPI console (sombre). Params : value, label, color, icon, sub?, subword? #}
+<div class="flex min-w-0 flex-col items-start gap-2 rounded-2xl sm:flex-row sm:items-center sm:gap-3 border border-slate-800 bg-slate-800/50 p-3 sm:p-4">
+  <div class="h-11 w-11 rounded-xl flex items-center justify-center shrink-0" style="background: {{ color }}1f; color: {{ color }};">
+    {% if icon == 'companies' %}<svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V5a2 2 0 012-2h7a2 2 0 012 2v16M9 7h.01M9 11h.01M13 7h.01M13 11h.01"/></svg>
+    {% elif icon == 'pending' %}<svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+    {% elif icon == 'jobs' %}<svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+    {% elif icon == 'users' %}<svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4z"/></svg>
+    {% elif icon == 'apps' %}<svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    {% elif icon == 'flag' %}<svg class="w-[20px] h-[20px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V4m0 0h13l-2 4 2 4H4"/></svg>
+    {% endif %}
+  </div>
+  <div class="min-w-0 flex-1">
+    <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
+      <span class="text-xl sm:text-[24px] font-display font-bold text-white leading-none">{{ value }}</span>
+      {% if sub is not None %}<span class="text-[12px] text-slate-500">· {{ sub }} {{ subword }}</span>{% endif %}
+    </div>
+    <p class="mt-1.5 break-words text-[12.5px] text-slate-400 leading-tight">{{ label }}</p>
+  </div>
+</div>
