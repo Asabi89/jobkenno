@@ -1,0 +1,505 @@
+{% extends "web/base_entreprises.html" %}
+{% load static l10n %}
+
+{% block title %}Kenno Entreprises — Recrutez les meilleurs talents, plus rapidement{% endblock %}
+
+{% block extra_css %}
+{{ block.super }}
+<style>
+    .enterprise-home { color: #0d1628; }
+    .enterprise-home > section > div { max-width: 1440px; }
+    .enterprise-home h1, .enterprise-home h2, .enterprise-home h3 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        letter-spacing: -.04em;
+    }
+    .enterprise-home h2 { font-size: clamp(1.7rem, 3.15vw, 2.75rem); line-height: 1.12; }
+    .enterprise-home .home-hero {
+        background: radial-gradient(ellipse at 84% 65%, #fff0aa55, transparent 61%), #fcfaf2;
+        padding-block: clamp(1.75rem, 4vw, 4.25rem) 0;
+    }
+    .home-hero-copy { padding-bottom: clamp(1.5rem, 3vw, 3.25rem); }
+    .home-hero-copy h1 { font-size: clamp(2.25rem, 5vw, 4.6rem); line-height: 1.02; }
+    .home-hero-copy > * + * { margin-top: clamp(.75rem, 1.5vw, 1.5rem) !important; }
+    .home-hero-art { align-self: end; }
+    .home-hero-art img { mix-blend-mode: multiply; }
+    .home-hero-copy a, .home-cta { border-radius: .65rem; }
+    .enterprise-home .home-companies { padding-block: 2.1rem; }
+    .home-companies p { margin-bottom: 1.25rem; text-transform: none; letter-spacing: 0; }
+    .enterprise-home .home-features, .enterprise-home .home-steps,
+    .enterprise-home .home-reviews, .enterprise-home .home-help { padding-block: clamp(2rem, 4vw, 4rem); }
+    .home-features > div > div:first-child, .home-steps > div > div:first-child,
+    .home-reviews > div > div:first-child { margin-bottom: clamp(1.5rem, 3vw, 3rem); }
+    .home-features h2::after, .home-steps h2::after {
+        content: ""; display: block; width: 3rem; height: 2px; margin: .55rem auto 0; background: #fece1d;
+    }
+    .home-features .grid { gap: clamp(.75rem, 1.5vw, 1.35rem); }
+    .home-features .grid > div {
+        padding: clamp(1.25rem, 2.8vw, 2.5rem);
+        box-shadow: 0 2px 10px #10213d0a;
+    }
+    .home-features .grid > div > div:first-child { margin-bottom: 1rem; }
+    .home-features .grid > div > p { margin: 0 2.3rem 0 0; }
+    .home-features .grid a {
+        position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center;
+        width: 2.1rem; height: 2.1rem; border-radius: .6rem; background: #f3f5f8; font-size: 0;
+    }
+    .home-features .grid a svg { margin: 0; }
+    .enterprise-home .home-steps { background: #fff; border-color: transparent; }
+    .home-steps .grid > div { margin-top: 1.3rem; padding-top: 2.1rem; align-self: stretch; }
+    .home-steps .grid > div > div:first-child {
+        position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+        margin: 0; width: 2.8rem; height: 2.8rem; border: 1px solid #fece1d;
+    }
+    .home-steps .grid > div > div:first-child svg { width: 1.45rem; height: 1.45rem; }
+    .enterprise-home .home-preview { padding-block: .5rem clamp(1.5rem, 3vw, 3rem); }
+    .home-preview-frame {
+        background: radial-gradient(circle at 1% 0%, #ffed9970 0 16%, transparent 16.3%), #fff9e6;
+        padding: clamp(.85rem, 3.3vw, 3rem);
+        border-radius: 1.5rem;
+    }
+    .home-preview-frame > div { padding: 0; border-radius: .8rem; box-shadow: 0 8px 28px #392b0910; }
+    .home-preview-frame img { border-radius: .8rem; }
+    .enterprise-home .home-stats { padding-block: 0; background: #fff; border: 0; }
+    .home-stats .grid {
+        padding: clamp(.9rem, 2.4vw, 2rem); border-radius: 1rem;
+        background: linear-gradient(100deg, #fff8df, #fff4cf); gap: 1rem;
+    }
+    .home-help details { background: #f2f4f7; border: 0; padding: .8rem 1.1rem; border-radius: .6rem; }
+    .home-help .space-y-4 > details + details { margin-top: .5rem; }
+    .home-help-card { border: 0; background: #fff8de; }
+    .min-h-full:has(.enterprise-home) > header > div > div { height: clamp(3.25rem, 6vw, 5.25rem); }
+    .min-h-full:has(.enterprise-home) > header nav a[aria-current="page"] { border-bottom: 2px solid #fece1d; padding-block: .65rem; }
+    @media (min-width: 768px) {
+        .home-steps .grid { gap: clamp(2.5rem, 7vw, 6.5rem); }
+        .home-steps .grid > div:not(:last-child)::after {
+            content: "→"; position: absolute; top: 36%; left: calc(100% + clamp(1rem, 2.7vw, 2.6rem));
+            color: #52627d; font-size: 1.65rem;
+        }
+    }
+    @media (min-width: 1024px) {
+        .home-stats .grid > div { display: grid; grid-template-columns: auto 1fr; align-content: center; text-align: left; }
+        .home-stats .grid > div + div { border-left: 1px solid #eddfb6; padding-left: 1rem; }
+        .home-stats .grid > div > div { grid-column: 1 / -1; justify-content: start; }
+        .home-stats .grid > div > p { grid-column: 2; padding-left: .5rem; }
+    }
+    @media (max-width: 1023px) {
+        .home-hero-copy { padding-bottom: 0; }
+        .home-hero-art img { max-width: 34rem; margin-inline: auto; }
+    }
+    @media (max-width: 639px) {
+        .min-h-full:has(.enterprise-home) > header > div > div { gap: .5rem; }
+        .min-h-full:has(.enterprise-home) > header img { width: clamp(4.1rem, 21vw, 6rem); height: auto; }
+        .min-h-full:has(.enterprise-home) > header > div > div > div:last-child { gap: .35rem; }
+        .min-h-full:has(.enterprise-home) > header a { font-size: .68rem; white-space: nowrap; flex-shrink: 0; }
+        .min-h-full:has(.enterprise-home) > header a:not(.group) { padding-inline: .55rem; }
+    }
+</style>
+{% endblock %}
+
+{% block main_content %}
+<div class="enterprise-home">
+<section class="home-hero relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes & Actions -->
+            <div class="home-hero-copy lg:col-span-6 space-y-6">
+                <!-- Badge Pill -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                    </svg>
+                    <span>Pour les entreprises</span>
+                </div>
+
+                <!-- Grand Titre H1 -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] text-slate-900 tracking-tight leading-[1.12]">
+                    Recrutez les<br />
+                    meilleurs talents,<br />
+                    <span class="text-[#FECE1D]">plus rapidement.</span>
+                </h1>
+
+                <!-- Paragraphe -->
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Publiez vos offres, gérez vos candidatures et trouvez les profils idéaux avec Kenno, votre partenaire recrutement tout-en-un.
+                </p>
+
+                <!-- Boutons CTA -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center gap-4">
+                    <a href="{% url 'recruit-register' %}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm hover:shadow transition-all">
+                        <span>Créer un compte entreprise</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <a href="{% url 'entreprises-demo' %}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
+                        <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                        <span>Voir la démo</span>
+                    </a>
+                </div>
+
+                <!-- Réassurance Checkmarks -->
+                <div class="flex flex-wrap items-center gap-5 pt-1 text-xs font-medium text-slate-600">
+                    <span class="flex items-center gap-1.5">
+                        <span class="text-[#FECE1D] font-bold">✓</span>
+                        Mise en place rapide
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="text-[#FECE1D] font-bold">✓</span>
+                        Sans engagement
+                    </span>
+                    <span class="flex items-center gap-1.5">
+                        <span class="text-[#FECE1D] font-bold">✓</span>
+                        Support dédié
+                    </span>
+                </div>
+            </div>
+
+            <!-- Illustration du recrutement -->
+            <div class="home-hero-art lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/home_hero.png' %}" alt="" width="390" height="315" class="w-full h-auto object-contain select-none" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if featured_companies %}
+<section class="home-companies py-10 border-y border-slate-100 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-8">Des entreprises qui publient sur Kenno</p>
+        <div class="flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16 opacity-75 grayscale hover:grayscale-0 transition-all">
+            {% for company in featured_companies %}
+                {% if company.logo_url %}
+                    <img src="{{ company.logo_url }}" alt="{{ company.name }}" loading="lazy" class="max-w-32 h-9 object-contain" />
+                {% else %}
+                    <span class="font-extrabold text-xl tracking-tight text-slate-800">{{ company.name }}</span>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 3. Section 6 Cartes : Tout ce dont vous avez besoin pour recruter -->
+<section class="home-features py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                Tout ce dont vous avez besoin<br />pour recruter efficacement
+            </h2>
+            <p class="mt-4 text-base text-slate-600">
+                Une plateforme complète et intuitive pour simplifier votre processus de recrutement.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Carte 1 -->
+            <div class="relative group p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Publication d'offres</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Publiez vos offres et rendez-les visibles aux candidats qui recherchent un emploi.
+                </p>
+                <a href="{% url 'entreprises-features' %}" aria-label="Voir les fonctionnalités" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span class="sr-only">En savoir plus</span>
+                    <svg class="w-5 h-5 ml-auto text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- Carte 2 -->
+            <div class="relative group p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Gestion des candidatures</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Suivez, filtrez et évaluez vos candidatures sur un tableau de bord simple et intuitif.
+                </p>
+                <a href="{% url 'entreprises-features' %}" aria-label="Voir les fonctionnalités" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span class="sr-only">En savoir plus</span>
+                    <svg class="w-5 h-5 ml-auto text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- Carte 3 -->
+            <div class="relative group p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Recherche de talents</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Accédez à une base de profils qualifiés et trouvez le bon candidat plus rapidement.
+                </p>
+                <a href="{% url 'entreprises-features' %}" aria-label="Voir les fonctionnalités" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span class="sr-only">En savoir plus</span>
+                    <svg class="w-5 h-5 ml-auto text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- Carte 4 -->
+            <div class="relative group p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Statistiques et rapports</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Suivez les performances de vos offres et optimisez votre stratégie de recrutement.
+                </p>
+                <a href="{% url 'entreprises-features' %}" aria-label="Voir les fonctionnalités" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span class="sr-only">En savoir plus</span>
+                    <svg class="w-5 h-5 ml-auto text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- Carte 5 -->
+            <div class="relative group p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Collaboration d'équipe</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Invitez vos collaborateurs et gérez les accès selon les rôles.
+                </p>
+                <a href="{% url 'entreprises-features' %}" aria-label="Voir les fonctionnalités" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span class="sr-only">En savoir plus</span>
+                    <svg class="w-5 h-5 ml-auto text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- Carte 6 -->
+            <div class="relative group p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all">
+                <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Recrutement sécurisé</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    Des processus fiables pour protéger vos données et garantir la qualité des candidatures.
+                </p>
+                <a href="{% url 'entreprises-features' %}" aria-label="Voir les fonctionnalités" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span class="sr-only">En savoir plus</span>
+                    <svg class="w-5 h-5 ml-auto text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Section Comment ça marche ? -->
+<section class="home-steps py-20 bg-slate-50/60 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                Comment ça marche ?
+            </h2>
+            <p class="mt-3 text-base text-slate-600">
+                Recrutez en 3 étapes simples et commencez dès aujourd'hui.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 items-center relative">
+            <!-- Étape 1 -->
+            <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm relative">
+                <div class="w-14 h-14 rounded-full bg-[#FEF9C3] text-amber-700 flex items-center justify-center mx-auto mb-5 shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Créez votre compte</h3>
+                <p class="text-sm text-slate-600">
+                    Inscrivez votre entreprise en quelques minutes.
+                </p>
+            </div>
+
+            <!-- Étape 2 -->
+            <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm relative">
+                <div class="w-14 h-14 rounded-full bg-[#FEF9C3] text-amber-700 flex items-center justify-center mx-auto mb-5 shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Publiez vos offres</h3>
+                <p class="text-sm text-slate-600">
+                    Décrivez vos besoins et diffusez vos offres facilement.
+                </p>
+            </div>
+
+            <!-- Étape 3 -->
+            <div class="text-center p-6 bg-white rounded-2xl border border-slate-100 shadow-sm relative">
+                <div class="w-14 h-14 rounded-full bg-[#FEF9C3] text-amber-700 flex items-center justify-center mx-auto mb-5 shadow-sm">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900 mb-2">Recevez et managez</h3>
+                <p class="text-sm text-slate-600">
+                    Consultez les candidatures, filtrez et contactez les meilleurs profils.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Section Un espace pensé pour votre équipe -->
+<section class="home-preview py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <figure class="home-preview-frame lg:col-span-7">
+                <div class="relative bg-white rounded-3xl p-2 border border-slate-100 shadow-xl overflow-hidden">
+                    <a href="{% static 'web/illustrations/recruit-dashboard-capture.png' %}">
+                        <img src="{% static 'web/illustrations/recruit-dashboard-capture.png' %}" alt="Agrandir la capture du tableau de bord recruteur Kenno" width="1540" height="1050" loading="lazy" class="w-full h-auto rounded-2xl" />
+                    </a>
+                </div>
+                <figcaption class="sr-only">Capture du tableau de bord recruteur avec données anonymisées. Cliquez pour agrandir.</figcaption>
+            </figure>
+
+            <!-- Contenu Texte & Avantages -->
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                    Un espace pensé<br />
+                    pour <span class="text-[#FECE1D]">votre équipe</span>
+                </h2>
+
+                <p class="text-base text-slate-600 leading-relaxed">
+                    Un tableau de bord clair et moderne pour gérer vos offres, suivre vos candidatures, planifier vos entretiens et collaborer avec votre équipe.
+                </p>
+
+                <div class="space-y-3.5 pt-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Interface simple et intuitive</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Accès multi-utilisateurs</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Suivi des candidatures en temps réel</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Outils de collaboration intégrés</span>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <a href="{% url 'entreprises-demo' %}" class="home-cta inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm hover:shadow transition-all">
+                        <span>Voir la démo</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. Bandeau Jaune Chiffres Clés (100% fidèle au mockup) -->
+<section class="home-stats py-12 bg-[#FFFDF0] border-y border-[#FEF08A]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <!-- Stat 1 -->
+            <div class="space-y-1">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-amber-500 text-2xl font-black">📊</span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-slate-950">{{ stats.companies_count|localize }}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-600">entreprises vérifiées</p>
+            </div>
+
+            <!-- Stat 2 -->
+            <div class="space-y-1">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-amber-500 text-2xl font-black">👥</span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-slate-950">{{ stats.candidates_count|localize }}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-600">comptes candidats actifs</p>
+            </div>
+
+            <!-- Stat 3 -->
+            <div class="space-y-1">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-amber-500 text-2xl font-black">📄</span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-slate-950">{{ stats.jobs_count|localize }}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-600">offres publiques disponibles</p>
+            </div>
+
+            <!-- Stat 4 -->
+            <div class="space-y-1">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-amber-500 text-2xl font-black">⭐</span>
+                    <span class="font-display font-black text-3xl sm:text-4xl text-slate-950">{% if stats.rating is not None %}{{ stats.rating|floatformat:1 }}/5{% else %}—{% endif %}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-600">note moyenne des candidats vérifiés</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if reviews %}
+<section class="home-reviews py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">Ce que disent les candidats</h2>
+            <p class="mt-3 text-base text-slate-600">Avis publics de candidats vérifiés sur les entreprises qui recrutent.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            {% for review in reviews %}
+                <article class="p-8 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col justify-between">
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm mb-4">{{ review.title|default:"Candidat vérifié" }}</p>
+                        <p class="text-amber-700 font-semibold text-sm mb-4">{{ review.stars }}/5</p>
+                        <blockquote class="text-sm text-slate-600 leading-relaxed italic break-words">{{ review.body }}</blockquote>
+                    </div>
+                    <footer class="mt-6 pt-4 border-t border-slate-100 text-xs font-bold text-slate-600">{{ review.company.name }}</footer>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- 8. Questions fréquentes + Besoin d'aide -->
+<section class="home-help py-20 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+            <!-- Questions Fréquentes Accordéons -->
+            <div class="lg:col-span-8">
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-2">
+                    Questions fréquentes
+                </h2>
+                <p class="text-sm text-slate-600 mb-8">
+                    Tout ce que vous devez savoir pour commencer.
+                </p>
+
+                <div class="space-y-4">
+                    {% for article in faq %}
+                        <details class="group bg-white rounded-xl border border-slate-200/80 p-5 open:shadow-sm transition-all">
+                            <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                                <span>{{ article.question }}</span>
+                                <span aria-hidden="true" class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                            </summary>
+                            <p class="mt-3 text-sm text-slate-600 leading-relaxed whitespace-pre-line">{{ article.answer }}</p>
+                        </details>
+                    {% empty %}
+                        <a href="{% url 'entreprises-help' %}" class="text-sm font-semibold text-slate-900 underline">Consulter le centre d’aide</a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Carte Besoin d'aide -->
+            <div class="lg:col-span-4">
+                <div class="home-help-card p-8 rounded-2xl bg-white border border-slate-100 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-full bg-[#FEF9C3] flex items-center justify-center mx-auto mb-4 text-2xl">
+                        🎧
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Besoin d'aide ?</h3>
+                    <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                        Notre équipe est là pour vous accompagner. Contactez-nous à tout moment.
+                    </p>
+                    <a href="{% url 'entreprises-contact' %}" class="home-cta w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full transition-all">
+                        <span>Contacter notre équipe</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+{% endblock %}

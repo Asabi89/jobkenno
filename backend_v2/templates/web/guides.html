@@ -1,0 +1,428 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Guides Recrutement — Conseils pratiques pour mieux recruter | Kenno{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Guides (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes & Barre de recherche -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M9 4.804A7.968 7.968 0 005.5 4c-1.255 0-2.443.29-3.5.804v10A7.969 7.969 0 015.5 14c1.669 0 3.218.51 4.5 1.385A7.962 7.962 0 0114.5 14c1.255 0 2.443.29 3.5.804v-10A7.968 7.968 0 0014.5 4c-1.255 0-2.443.29-3.5.804V12a1 1 0 11-2 0V4.804z"/></svg>
+                    <span>Guides de recrutement</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Des guides pratiques<br />
+                    pour <span class="text-[#FECE1D]">mieux recruter</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Des conseils simples, concrets et actionnables pour publier vos offres, attirer les bons candidats et réussir vos recrutements avec Kenno.
+                </p>
+
+                <!-- Barre de recherche -->
+                <div class="pt-2 max-w-lg">
+                    <form method="get" action="." class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                        <input type="text" name="q" placeholder="Rechercher un guide (ex : rédiger une offre, entretien...)" class="w-full pl-11 pr-4 py-3.5 text-sm bg-white border border-slate-200 rounded-full focus:outline-none focus:border-[#FECE1D] focus:ring-2 focus:ring-[#FEF08A] shadow-sm" />
+                    </form>
+
+                    <!-- Sujets populaires -->
+                    <div class="pt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="font-medium">Sujets populaires :</span>
+                        <a href="?cat=offres" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Rédiger une offre</a>
+                        <a href="?cat=entretiens" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Entretien</a>
+                        <a href="?cat=marque" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Marque employeur</a>
+                        <a href="?cat=candidats" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Candidats</a>
+                        <a href="?cat=international" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Recrutement international</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illustration Officielle de la Maquette -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/guides_hero.png' %}" alt="Guides de recrutement Kenno" class="w-full h-auto object-contain select-none filter drop-shadow-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Explorer par thématique (6 cartes) -->
+<section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                Explorer par thématique
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+                Choisissez un sujet pour trouver les guides adaptés à vos besoins.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <!-- 1. Rédaction d'offres -->
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-4">
+                        📄
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Rédaction d'offres</h3>
+                    <p class="text-xs text-slate-500">Attirez les bons candidats</p>
+                </div>
+                <div class="pt-4 text-right">
+                    <span class="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 inline-block transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- 2. Gestion des candidats -->
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-4">
+                        👥
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Gestion des candidats</h3>
+                    <p class="text-xs text-slate-500">Organisez et suivez efficacement</p>
+                </div>
+                <div class="pt-4 text-right">
+                    <span class="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 inline-block transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- 3. Entretien et évaluation -->
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-4">
+                        🔍
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Entretien et évaluation</h3>
+                    <p class="text-xs text-slate-500">Choisissez les bons talents</p>
+                </div>
+                <div class="pt-4 text-right">
+                    <span class="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 inline-block transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- 4. Marque employeur -->
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-4">
+                        📊
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Marque employeur</h3>
+                    <p class="text-xs text-slate-500">Renforcez votre attractivité</p>
+                </div>
+                <div class="pt-4 text-right">
+                    <span class="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 inline-block transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- 5. Outils et bonnes pratiques -->
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-4">
+                        ⚙️
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Outils et bonnes pratiques</h3>
+                    <p class="text-xs text-slate-500">Optimisez votre processus</p>
+                </div>
+                <div class="pt-4 text-right">
+                    <span class="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 inline-block transition-transform">→</span>
+                </div>
+            </div>
+
+            <!-- 6. Recrutement international -->
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-4">
+                        🌐
+                    </div>
+                    <h3 class="font-bold text-sm text-slate-900 mb-1">Recrutement international</h3>
+                    <p class="text-xs text-slate-500">Recrutez sans frontières</p>
+                </div>
+                <div class="pt-4 text-right">
+                    <span class="text-slate-400 group-hover:text-slate-900 group-hover:translate-x-1 inline-block transition-transform">→</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Section Guides recommandés + Sidebar Outils Utiles -->
+<section class="py-16 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Colonne Guides recommandés (Left 8 cols) -->
+            <div class="lg:col-span-8 space-y-6">
+                <div>
+                    <h2 class="font-display font-extrabold text-2xl text-slate-900">
+                        Guides recommandés
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Les guides essentiels pour bien démarrer avec Kenno.
+                    </p>
+                </div>
+
+                <!-- Grand Guide Complet à la Une -->
+                <div class="p-8 rounded-3xl bg-white border border-slate-100 shadow-sm relative group hover:shadow-md transition-all">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF9C3] text-[11px] font-bold text-amber-900 mb-4">
+                        <span>Guide complet</span>
+                    </div>
+                    <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">
+                        Comment rédiger une offre d'emploi efficace ?
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6 max-w-xl">
+                        Apprenez à rédiger une offre claire et attractive pour attirer des candidats qualifiés.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-slate-400 pt-2 border-t border-slate-100">
+                        <div class="flex items-center gap-4">
+                            <span>🕒 8 min</span>
+                            <span>📄 Étapes pratiques</span>
+                            <span>📊 Débutant</span>
+                        </div>
+                        <span class="w-8 h-8 rounded-full bg-slate-50 border border-slate-200 group-hover:bg-[#FECE1D] group-hover:border-[#FECE1D] group-hover:text-slate-950 flex items-center justify-center font-bold text-slate-600 transition-all">→</span>
+                    </div>
+                </div>
+
+                <!-- 2 Cartes Secondaires en grille -->
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="w-8 h-8 rounded-lg bg-[#FFFDF0] text-amber-600 flex items-center justify-center mb-3 text-sm">👥</div>
+                            <h4 class="font-bold text-base text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">
+                                Préparer et mener un entretien réussi
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                Conseils, questions types et bonnes pratiques pour évaluer les candidats.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
+                            <span>🕒 6 min · Intermédiaire</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 font-bold">→</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="w-8 h-8 rounded-lg bg-[#FFFDF0] text-amber-600 flex items-center justify-center mb-3 text-sm">🛡️</div>
+                            <h4 class="font-bold text-base text-slate-900 mb-2 group-hover:text-amber-600 transition-colors">
+                                Évaluer les compétences des candidats
+                            </h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mb-4">
+                                Méthodes et critères pour une évaluation objective et équitable.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
+                            <span>🕒 5 min · Intermédiaire</span>
+                            <span class="text-slate-400 group-hover:text-slate-900 font-bold">→</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colonne Sidebar Outils & CTA (Right 4 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Carte Jaune : Nouveau sur Kenno ? -->
+                <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-6 text-center space-y-3">
+                    <div class="w-10 h-10 rounded-full bg-[#FECE1D] flex items-center justify-center mx-auto text-slate-950 font-bold text-lg">
+                        ▶
+                    </div>
+                    <h3 class="font-bold text-base text-slate-950">Nouveau sur Kenno ?</h3>
+                    <p class="text-xs text-slate-600">
+                        Découvrez comment publier votre première offre en quelques minutes.
+                    </p>
+                    <a href="{% url 'entreprises-demo' %}" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full transition-all">
+                        <span>Voir la démo</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Carte Outils Utiles (Téléchargements) -->
+                <div class="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 font-bold text-sm text-slate-900 pb-2 border-b border-slate-100">
+                        <span>📄</span>
+                        <h4>Outils utiles</h4>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold text-[10px]">PDF</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Modèle d'offre d'emploi</div>
+                                    <div class="text-[10px] text-slate-400">Prêt à l'emploi (PDF)</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">XLSX</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Grille d'évaluation candidat</div>
+                                    <div class="text-[10px] text-slate-400">Évaluation objective (Excel)</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold text-[10px]">PDF</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Checklist recrutement</div>
+                                    <div class="text-[10px] text-slate-400">Ne manquez aucune étape (PDF)</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 font-bold text-[10px]">PDF</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Modèle d'entretien</div>
+                                    <div class="text-[10px] text-slate-400">Questions clés (PDF)</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Carte Besoin d'aide -->
+                <div class="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm text-center space-y-3">
+                    <div class="w-10 h-10 rounded-full bg-[#FEF9C3] flex items-center justify-center mx-auto text-xl">
+                        🎧
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-900">Besoin d'aide ?</h4>
+                    <p class="text-xs text-slate-500">
+                        Notre équipe est là pour vous accompagner dans vos recrutements.
+                    </p>
+                    <a href="{% url 'entreprises-contact' %}" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full transition-all">
+                        <span>Contacter l'équipe</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Section Tous les guides avec filtre par onglets -->
+<section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+            <h2 class="font-display font-extrabold text-2xl text-slate-900">Tous les guides</h2>
+            <p class="text-xs text-slate-500 mt-1">Découvrez tous nos articles classés par thématique.</p>
+        </div>
+
+        <!-- Filtres par onglets -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none text-xs font-semibold">
+            <span class="px-3.5 py-1.5 rounded-full bg-[#FECE1D] text-slate-950 cursor-pointer whitespace-nowrap">Tous</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Rédaction d'offres</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Gestion des candidats</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Entretien</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Marque employeur</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">Outils</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600 hover:text-slate-900 cursor-pointer whitespace-nowrap">International</span>
+        </div>
+
+        <!-- Liste des Guides -->
+        <div class="space-y-3">
+            <a href="#" class="flex items-center justify-between p-4 rounded-2xl border border-slate-100 hover:border-[#FECE1D] hover:shadow-sm transition-all group bg-white">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+                        <img src="{% static 'images/mockups/guide_t1.png' %}" alt="Guide 1" class="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors">
+                            Les 10 erreurs à éviter dans une offre d'emploi
+                        </h4>
+                        <p class="text-xs text-slate-500">Évitez les pièges les plus courants qui font fuir les bons candidats.</p>
+                        <div class="text-[11px] text-slate-400 mt-1">🕒 5 min · 📊 Débutant</div>
+                    </div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-[#FECE1D] flex items-center justify-center font-bold text-slate-600 group-hover:text-slate-950 transition-all">→</span>
+            </a>
+
+            <a href="#" class="flex items-center justify-between p-4 rounded-2xl border border-slate-100 hover:border-[#FECE1D] hover:shadow-sm transition-all group bg-white">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+                        <img src="{% static 'images/mockups/guide_t2.png' %}" alt="Guide 2" class="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors">
+                            Comment attirer des candidats internationaux ?
+                        </h4>
+                        <p class="text-xs text-slate-500">Nos conseils pour recruter au-delà des frontières.</p>
+                        <div class="text-[11px] text-slate-400 mt-1">🕒 7 min · 📊 Intermédiaire</div>
+                    </div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-[#FECE1D] flex items-center justify-center font-bold text-slate-600 group-hover:text-slate-950 transition-all">→</span>
+            </a>
+
+            <a href="#" class="flex items-center justify-between p-4 rounded-2xl border border-slate-100 hover:border-[#FECE1D] hover:shadow-sm transition-all group bg-white">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+                        <img src="{% static 'images/mockups/guide_t3.png' %}" alt="Guide 3" class="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors">
+                            Mettre en place un processus de recrutement efficace
+                        </h4>
+                        <p class="text-xs text-slate-500">De la publication à l'intégration, les étapes clés.</p>
+                        <div class="text-[11px] text-slate-400 mt-1">🕒 10 min · 📊 Intermédiaire</div>
+                    </div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-[#FECE1D] flex items-center justify-center font-bold text-slate-600 group-hover:text-slate-950 transition-all">→</span>
+            </a>
+
+            <a href="#" class="flex items-center justify-between p-4 rounded-2xl border border-slate-100 hover:border-[#FECE1D] hover:shadow-sm transition-all group bg-white">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+                        <img src="{% static 'images/mockups/guide_t4.png' %}" alt="Guide 4" class="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors">
+                            Valoriser votre marque employeur
+                        </h4>
+                        <p class="text-xs text-slate-500">Attirez et fidélisez les meilleurs talents grâce à une image forte.</p>
+                        <div class="text-[11px] text-slate-400 mt-1">🕒 6 min · 📊 Débutant</div>
+                    </div>
+                </div>
+                <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-[#FECE1D] flex items-center justify-center font-bold text-slate-600 group-hover:text-slate-950 transition-all">→</span>
+            </a>
+        </div>
+
+        <!-- 5. Bannière Newsletter en bas (100% fidèle au mockup) -->
+        <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-[#FECE1D] flex items-center justify-center text-slate-950 text-2xl shrink-0">
+                    ✉️
+                </div>
+                <div>
+                    <h3 class="font-bold text-base text-slate-950">Recevez nos derniers guides et conseils</h3>
+                    <p class="text-xs text-slate-600">Des ressources exclusives pour améliorer vos recrutements.</p>
+                </div>
+            </div>
+
+            <form class="flex w-full sm:w-auto items-center gap-2">
+                <input type="email" placeholder="Votre email professionnel" class="px-4 py-2.5 text-xs rounded-full border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D] w-full sm:w-64" />
+                <button type="button" class="px-5 py-2.5 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full whitespace-nowrap shadow-sm">
+                    S'abonner
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

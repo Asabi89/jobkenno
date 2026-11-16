@@ -1,0 +1,422 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Démo Kenno — Découvrez la plateforme en action{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Démo (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                    <span>Démo de Kenno</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Découvrez Kenno<br />
+                    <span class="text-[#FECE1D]">en action</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Une démonstration simple et rapide pour voir comment Kenno vous aide à publier vos offres, gérer vos candidatures et recruter les meilleurs talents.
+                </p>
+
+                <!-- Checkmarks -->
+                <div class="space-y-2 pt-1 text-xs sm:text-sm font-semibold text-slate-700">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#FECE1D] font-black text-base">✓</span>
+                        <span>Visite guidée pas à pas</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#FECE1D] font-black text-base">✓</span>
+                        <span>Scénarios réels de recrutement</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#FECE1D] font-black text-base">✓</span>
+                        <span>Sans inscription obligatoire</span>
+                    </div>
+                </div>
+
+                <!-- Boutons CTA -->
+                <div class="pt-3 flex flex-col sm:flex-row items-center gap-4">
+                    <a href="#video-demo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm hover:shadow transition-all">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                        <span>Voir la vidéo (2 min)</span>
+                    </a>
+                    <a href="{% url 'recruit-register' %}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
+                        <span>Essayer la démo interactive</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Illustration Dashboard de Démo -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none rounded-3xl bg-white p-2 border border-slate-100 shadow-xl overflow-hidden">
+                    <img src="{% static 'images/mockups/demo_hero_dashboard.png' %}" alt="Tableau de bord Démo Kenno" class="w-full h-auto object-contain select-none" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Barre d'onglets de navigation de la Démo -->
+<section class="border-y border-slate-200 bg-white sticky top-20 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-start sm:justify-center overflow-x-auto gap-8 text-sm font-semibold text-slate-600 py-3 scrollbar-none">
+            <a href="#vue-ensemble" class="flex items-center gap-2 text-slate-950 border-b-2 border-slate-950 pb-2 -mb-3 whitespace-nowrap">
+                <span>⊞</span>
+                <span>Vue d'ensemble</span>
+            </a>
+            <a href="#publication-offres" class="flex items-center gap-2 hover:text-slate-950 transition-colors whitespace-nowrap">
+                <span>📄</span>
+                <span>Publication d'offres</span>
+            </a>
+            <a href="#gestion-candidatures" class="flex items-center gap-2 hover:text-slate-950 transition-colors whitespace-nowrap">
+                <span>👥</span>
+                <span>Gestion des candidatures</span>
+            </a>
+            <a href="#collaboration" class="flex items-center gap-2 hover:text-slate-950 transition-colors whitespace-nowrap">
+                <span>🤝</span>
+                <span>Collaboration d'équipe</span>
+            </a>
+            <a href="#statistiques" class="flex items-center gap-2 hover:text-slate-950 transition-colors whitespace-nowrap">
+                <span>📊</span>
+                <span>Statistiques</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Section Focus 1 : Vue d'ensemble avec lecteur vidéo -->
+<section id="vue-ensemble" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Textes -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <span>1. Vue d'ensemble</span>
+                </div>
+
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                    Un tableau de bord clair<br />et complet
+                </h2>
+
+                <p class="text-base text-slate-600 leading-relaxed">
+                    Suivez toutes vos activités de recrutement en un seul endroit : offres, candidatures, entretiens et statistiques. Prenez les bonnes décisions plus rapidement.
+                </p>
+
+                <div class="space-y-3.5 pt-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Vue globale de vos recrutements</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Accès rapide aux actions importantes</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Interface simple et intuitive</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visuel Vidéo Player (100% fidèle au mockup) -->
+            <div class="lg:col-span-7" id="video-demo">
+                <div class="rounded-3xl bg-slate-900 overflow-hidden shadow-2xl border border-slate-800 relative group cursor-pointer">
+                    <img src="{% static 'images/mockups/demo_video.png' %}" alt="Lecteur vidéo démo Kenno" class="w-full h-auto object-contain select-none group-hover:scale-102 transition-transform duration-300" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Section 4 Fonctionnalités avec Mini-UIs (100% fidèle au mockup) -->
+<section class="py-20 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                <span>02. Parcourez les fonctionnalités</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                Explorez les principales fonctionnalités
+            </h2>
+            <p class="text-base text-slate-600">
+                Cliquez sur une fonctionnalité pour voir comment elle fonctionne.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- 1. Publier une offre -->
+            <div id="publication-offres" class="p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between shadow-sm hover:border-[#FECE1D] transition-all">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-base text-slate-900 mb-2">
+                        <span class="text-amber-500">📄</span>
+                        <h3>1. Publier une offre</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-6">
+                        Créez et publiez vos offres d'emploi en quelques minutes, avec des modèles personnalisables.
+                    </p>
+
+                    <!-- Mini UI Formulaire -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3 text-xs">
+                        <div class="font-bold text-slate-800">Créer une offre</div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Titre du poste</div>
+                            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-slate-400">Ex. Développeur Full Stack</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Type de contrat</div>
+                            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-slate-700 flex justify-between">
+                                <span>CDI</span>
+                                <span>▾</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Lieu</div>
+                            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-slate-400">Paris (Télétravail possible)</div>
+                        </div>
+                        <div class="pt-2">
+                            <button type="button" class="w-full py-2 bg-[#FECE1D] font-bold text-slate-950 rounded text-center">Publier l'offre →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Gérer les candidatures -->
+            <div id="gestion-candidatures" class="p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between shadow-sm hover:border-[#FECE1D] transition-all">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-base text-slate-900 mb-2">
+                        <span class="text-amber-500">👥</span>
+                        <h3>2. Gérer les candidatures</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-6">
+                        Visualisez, filtrez et suivez vos candidatures dans un pipeline clair et personnalisable.
+                    </p>
+
+                    <!-- Mini UI Liste Candidatures -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-2.5 text-xs">
+                        <div class="font-bold text-slate-800">Candidatures</div>
+                        <div class="flex items-center gap-1.5 text-[10px]">
+                            <span class="bg-[#FEF9C3] text-amber-800 font-bold px-1.5 py-0.5 rounded">Nouveau 12</span>
+                            <span class="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-600">En revue 8</span>
+                            <span class="bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-600">Entretien 5</span>
+                        </div>
+                        <div class="space-y-1.5 pt-1">
+                            <div class="p-2 rounded bg-white border border-slate-100 flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-200 shrink-0"></div>
+                                <div class="truncate">
+                                    <div class="font-bold text-slate-900 text-[11px] truncate">Sophie Martin</div>
+                                    <div class="text-[10px] text-slate-400 truncate">Développeuse Full Stack</div>
+                                </div>
+                            </div>
+                            <div class="p-2 rounded bg-white border border-slate-100 flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-200 shrink-0"></div>
+                                <div class="truncate">
+                                    <div class="font-bold text-slate-900 text-[11px] truncate">Lucas Bernard</div>
+                                    <div class="text-[10px] text-slate-400 truncate">Data Analyst</div>
+                                </div>
+                            </div>
+                            <div class="p-2 rounded bg-white border border-slate-100 flex items-center gap-2">
+                                <div class="w-6 h-6 rounded-full bg-slate-200 shrink-0"></div>
+                                <div class="truncate">
+                                    <div class="font-bold text-slate-900 text-[11px] truncate">Nadia Benali</div>
+                                    <div class="text-[10px] text-slate-400 truncate">Product Manager</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Planifier des entretiens -->
+            <div id="collaboration" class="p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between shadow-sm hover:border-[#FECE1D] transition-all">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-base text-slate-900 mb-2">
+                        <span class="text-amber-500">📅</span>
+                        <h3>3. Planifier des entretiens</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-6">
+                        Organisez vos entretiens et collaborez avec votre équipe en toute simplicité.
+                    </p>
+
+                    <!-- Mini UI Planification -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3 text-xs">
+                        <div class="font-bold text-slate-800">Planifier un entretien</div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Date</div>
+                            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-slate-700 flex justify-between">
+                                <span>25 octobre 2026</span>
+                                <span>📅</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Heure</div>
+                            <div class="bg-white border border-slate-200 rounded px-2.5 py-1.5 text-slate-700 flex justify-between">
+                                <span>10:00</span>
+                                <span>🕒</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-slate-500 mb-1">Participants</div>
+                            <div class="flex items-center gap-1">
+                                <div class="w-6 h-6 rounded-full bg-slate-300"></div>
+                                <div class="w-6 h-6 rounded-full bg-slate-400"></div>
+                                <div class="w-6 h-6 rounded-full bg-slate-500"></div>
+                                <span class="w-6 h-6 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-slate-600">+</span>
+                            </div>
+                        </div>
+                        <div class="pt-1">
+                            <button type="button" class="w-full py-2 bg-[#FECE1D] font-bold text-slate-950 rounded text-center">Envoyer l'invitation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Analyser vos résultats -->
+            <div id="statistiques" class="p-6 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between shadow-sm hover:border-[#FECE1D] transition-all">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-base text-slate-900 mb-2">
+                        <span class="text-amber-500">📊</span>
+                        <h3>4. Analyser vos résultats</h3>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-6">
+                        Suivez vos performances avec des statistiques détaillées et identifiez les meilleurs canaux.
+                    </p>
+
+                    <!-- Mini UI Statistiques -->
+                    <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3 text-xs">
+                        <div class="flex justify-between items-center font-bold text-slate-800">
+                            <span>Statistiques</span>
+                            <span class="text-[10px] text-slate-400">Cette semaine ▾</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-white p-2.5 rounded border border-slate-100">
+                                <div class="font-black text-slate-900 text-lg">248</div>
+                                <div class="text-[10px] text-slate-400">Candidatures</div>
+                                <div class="text-[10px] text-emerald-600 font-bold">↑ 12%</div>
+                            </div>
+                            <div class="bg-white p-2.5 rounded border border-slate-100">
+                                <div class="font-black text-slate-900 text-lg">36</div>
+                                <div class="text-[10px] text-slate-400">Entretiens</div>
+                                <div class="text-[10px] text-emerald-600 font-bold">↑ 8%</div>
+                            </div>
+                        </div>
+                        <!-- Mini Bar Chart -->
+                        <div class="h-14 flex items-end gap-1.5 pt-2 px-1">
+                            <div class="w-full bg-[#FEF08A] h-4 rounded-t"></div>
+                            <div class="w-full bg-[#FECE1D] h-7 rounded-t"></div>
+                            <div class="w-full bg-[#FECE1D] h-10 rounded-t"></div>
+                            <div class="w-full bg-[#FECE1D] h-6 rounded-t"></div>
+                            <div class="w-full bg-[#FECE1D] h-12 rounded-t"></div>
+                            <div class="w-full bg-[#FECE1D] h-14 rounded-t"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Bannière Essayez Kenno dès maintenant + FAQ Démo -->
+<section class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- Bannière -->
+        <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-8 sm:p-12">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Visuel Homme au laptop -->
+                <div class="lg:col-span-4 flex justify-center">
+                    <img src="{% static 'images/mockups/demo_cta.png' %}" alt="Démo Kenno" class="max-h-48 w-auto object-contain select-none" />
+                </div>
+
+                <!-- Textes & Boutons -->
+                <div class="lg:col-span-8 space-y-4">
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950">
+                        Essayez Kenno dès maintenant
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Découvrez la plateforme par vous-même avec notre démo interactive. Aucune carte bancaire requise.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="{% url 'recruit-register' %}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm transition-all">
+                            <span>Lancer la démo interactive</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="{% url 'recruit-register' %}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
+                            <span>Créer un compte</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Démo -->
+        <div class="max-w-3xl">
+            <div class="flex items-center gap-2 font-display font-extrabold text-2xl text-slate-900 mb-2">
+                <span>❓</span>
+                <h2>Questions fréquentes</h2>
+            </div>
+            <p class="text-sm text-slate-600 mb-8">
+                Tout ce que vous devez savoir sur la démo et le fonctionnement.
+            </p>
+
+            <div class="space-y-4">
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>La démo est-elle gratuite ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Oui, la démo est 100% gratuite, accessible immédiatement sans engagement ni paiement.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Faut-il créer un compte pour la démo ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Non, vous pouvez visualiser la vidéo et la présentation interactive sans aucune inscription préalable.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Puis-je tester toutes les fonctionnalités ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        La démo couvre les étapes clés : publication d'une offre d'emploi, pipeline de tri des candidats, planification d'un entretien et reporting des performances.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Combien de temps dure la démo ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        La vidéo dure seulement 2 minutes et 14 secondes pour un aperçu rapide et complet.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Puis-je inviter mon équipe ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Dès la création de votre compte gratuit, vous pouvez inviter vos collaborateurs à tester Kenno ensemble.
+                    </p>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

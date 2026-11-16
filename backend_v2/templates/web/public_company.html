@@ -1,0 +1,48 @@
+{% extends "web/base.html" %}
+{% block title %}{{ company.name }} — Offres d’emploi et recrutement | Kenno{% if page.number > 1 %} — Page {{ page.number }}{% endif %}{% endblock %}
+{% block seo %}
+<link rel="canonical" href="{{ canonical }}">
+<meta name="description" content="Consultez les offres d’emploi de {{ company.name }} sur Kenno et découvrez les postes ouverts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ company.name }} | Kenno">
+{% endblock %}
+{% block content %}
+<main class="mx-auto max-w-3xl p-6">
+  <nav aria-label="Navigation" class="flex flex-wrap gap-4">
+    <a class="underline" href="{% url 'public-companies' %}">Entreprises qui recrutent</a>
+    <a class="underline" href="{% url 'public-jobs' %}">Toutes les offres</a>
+  </nav>
+  <header class="mt-5 rounded-xl border bg-white p-6">
+    <h1 class="break-words text-3xl font-bold">{{ company.name }}{% if page.paginator.count %} recrute{% endif %}</h1>
+    {% if company.industry %}<p class="mt-2">{{ company.industry }}</p>{% endif %}
+    {% if company.size %}<p>{{ company.get_size_display }} salariés</p>{% endif %}
+    {% if company.city_id %}<p>{{ company.city.name }}</p>{% endif %}
+    {% if review_stats.total %}
+      <p class="mt-2"><a class="underline" href="{% if page.number > 1 %}{% url 'public-company' company.slug %}{% endif %}#avis">{{ review_stats.average|floatformat:1 }}/5 · {{ review_stats.total }} avis</a></p>
+    {% endif %}
+    {% if company.description %}<p class="mt-3 whitespace-pre-wrap break-words">{{ company.description }}</p>{% endif %}
+    {% if website %}<a class="mt-3 inline-block underline" href="{{ website }}">Site de l’entreprise</a>{% endif %}
+  </header>
+  <section class="mt-6">
+    <h2 class="text-xl font-semibold">Offres d’emploi de {{ company.name }}</h2>
+    {% include "web/_discovery_jobs.html" %}
+    {% include "web/_discovery_pagination.html" %}
+  </section>
+  {% if page.number == 1 %}
+  <section id="avis" class="mt-6">
+    <h2 class="text-xl font-semibold">Avis sur {{ company.name }}</h2>
+    <div class="mt-3 space-y-3">
+      {% for review in reviews %}
+      <article class="rounded-xl border bg-white p-4">
+        <h3 class="font-semibold">{{ review.title|default:"Avis d’un candidat" }}</h3>
+        <p>{{ review.stars }}/5{% if review.verified_applicant %} · Candidature vérifiée{% endif %}{% if review.role %} · {{ review.role }}{% endif %}</p>
+        <time class="text-sm" datetime="{{ review.created_at|date:'c' }}">{{ review.created_at|date:'j F Y' }}</time>
+        {% if review.body %}<p class="mt-2 whitespace-pre-wrap break-words">{{ review.body }}</p>{% endif %}
+      </article>
+      {% empty %}<p>Aucun avis public pour le moment.</p>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

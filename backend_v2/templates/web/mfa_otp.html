@@ -1,0 +1,158 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block title %}{% block otp_page_title %}Vérification en deux étapes — Kenno{% endblock %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .kenno-otp-page {
+        display: grid;
+        place-items: center;
+        min-height: 100svh;
+        padding: clamp(1rem, 4vw, 2rem);
+        background: #fff;
+    }
+    .kenno-otp-card {
+        width: min(100%, 29rem);
+        padding: clamp(1.1rem, 5vw, 2.25rem);
+        border: 1px solid #e9edf4;
+        border-radius: 1.5rem;
+        box-shadow: 0 16px 60px #1627430d;
+        background: #fff;
+    }
+    .kenno-otp-entry { position: relative; }
+    .kenno-otp-slots {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: clamp(.3rem, 2vw, .65rem);
+        pointer-events: none;
+    }
+    .kenno-otp-slot {
+        display: grid;
+        place-items: center;
+        min-height: 3rem;
+        aspect-ratio: 1;
+        border: 1px solid #dce2eb;
+        border-radius: .75rem;
+        background: #f8fafc;
+        color: #0f172a;
+        font-size: clamp(1.15rem, 4vw, 1.55rem);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+    .kenno-otp-entry:focus-within .kenno-otp-slot.is-current {
+        border-color: #d99c00;
+        background: #fffaf0;
+        box-shadow: 0 0 0 3px #fecd1d45;
+    }
+    .kenno-otp-entry.is-enhanced input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: text;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<main class="kenno-otp-page">
+    <section class="kenno-otp-card" aria-labelledby="otp-title">
+        <header class="text-center">
+            <img class="mx-auto mb-5 h-9 w-auto" src="{% static 'brand/kenno-logo.svg' %}" alt="Kenno">
+            <span class="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-brand-100 text-brand-600">
+                <svg aria-hidden="true" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </span>
+            <h1 id="otp-title" class="text-2xl font-extrabold tracking-tight text-slate-950">Vérification en deux étapes</h1>
+            <p id="otp-help" class="mx-auto mt-2 text-sm leading-relaxed text-slate-600">
+                {% block otp_help %}
+                    Saisissez le code à 6 chiffres envoyé {% if email %}à <strong>{{ email }}</strong>{% else %}à votre adresse e-mail{% endif %}.
+                {% endblock %}
+            </p>
+        </header>
+
+        {% if messages %}
+        <div class="mt-4 space-y-2">
+            {% for message in messages %}
+            <div role="alert" class="rounded-xl border px-3 py-2.5 text-xs font-semibold {% if message.tags == 'error' %}border-rose-200 bg-rose-50 text-rose-700{% else %}border-emerald-200 bg-emerald-50 text-emerald-700{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form method="post" action="{% block otp_form_action %}{% endblock %}" class="mt-6 space-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="code" class="mb-2 block text-sm font-semibold text-slate-900">Code de sécurité à 6 chiffres</label>
+                <div class="kenno-otp-entry">
+                    <input type="text" id="code" name="code" required autofocus maxlength="6"
+                           inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}"
+                           aria-describedby="otp-help{% if form.code.errors %} otp-error{% endif %}"
+                           {% if form.code.errors %}aria-invalid="true"{% endif %}
+                           class="w-full rounded-xl border border-slate-300 px-3 py-2 text-center text-xl tracking-widest">
+                    <div id="otp-slots" hidden aria-hidden="true">
+                        <div class="kenno-otp-slots">
+                            <span class="kenno-otp-slot"></span><span class="kenno-otp-slot"></span>
+                            <span class="kenno-otp-slot"></span><span class="kenno-otp-slot"></span>
+                            <span class="kenno-otp-slot"></span><span class="kenno-otp-slot"></span>
+                        </div>
+                    </div>
+                </div>
+                {% if form.code.errors %}
+                    <div id="otp-error" role="alert" class="mt-2 text-sm text-red-700">{{ form.code.errors.0 }}</div>
+                {% endif %}
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-brand-500 px-4 py-3 text-sm font-bold text-slate-950 hover:bg-brand-400">
+                {% block otp_submit_label %}Vérifier le code{% endblock %}
+            </button>
+        </form>
+
+        <div class="mt-5 space-y-3 text-center text-sm text-slate-600">
+            {% block otp_footer %}{% endblock %}
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (() => {
+        const input = document.getElementById('code');
+        const visual = document.getElementById('otp-slots');
+        const slots = [...visual.querySelectorAll('.kenno-otp-slot')];
+
+        function renderCode() {
+            const current = Math.min(input.selectionStart ?? input.value.length, slots.length - 1);
+            slots.forEach((slot, index) => {
+                slot.textContent = input.value[index] || '';
+                slot.classList.toggle('is-current', index === current);
+            });
+        }
+
+        input.addEventListener('input', () => {
+            const clean = input.value.replace(/[^0-9]/g, '').slice(0, slots.length);
+            if (input.value !== clean) input.value = clean;
+            renderCode();
+        });
+        input.addEventListener('paste', (event) => {
+            const digits = event.clipboardData?.getData('text').replace(/[^0-9]/g, '');
+            if (!digits) return;
+            event.preventDefault();
+            const start = digits.length >= slots.length ? 0 : input.selectionStart;
+            const end = digits.length >= slots.length ? input.value.length : input.selectionEnd;
+            input.setRangeText(digits.slice(0, slots.length - input.value.length + end - start), start, end, 'end');
+            renderCode();
+        });
+        input.addEventListener('select', renderCode);
+        input.addEventListener('focus', renderCode);
+        input.addEventListener('keyup', renderCode);
+        input.parentElement.classList.add('is-enhanced');
+        visual.hidden = false;
+        renderCode();
+    })();
+</script>
+{% endblock %}

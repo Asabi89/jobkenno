@@ -1,0 +1,12 @@
+<ul class="mt-5 space-y-4">
+  {% for job in page %}
+  <li class="rounded-xl border bg-white p-4">
+    <a class="text-lg font-semibold underline" href="{% url 'public-job' job.pk %}">{{ job.title }}</a>
+    <p>
+      {% if job.company_id %}<a class="underline" href="{% url 'public-company' job.company.slug %}">{{ job.company_name }}</a>
+      {% else %}{{ job.company_name }}{% endif %}
+      {% if job.location_label %} · {{ job.location_label }}{% elif job.city_id %} · {{ job.city.name }}{% endif %}
+    </p>
+  </li>
+  {% empty %}<li>Aucune offre publique disponible.</li>{% endfor %}
+</ul>

@@ -1,0 +1,293 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Fonctionnalités Kenno Entreprises — Tout pour votre recrutement{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Fonctionnalités (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                    <span>Fonctionnalités pour les entreprises</span>
+                </div>
+
+                <!-- H1 -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Tout ce dont vous avez<br />
+                    besoin pour recruter,<br />
+                    <span class="text-[#FECE1D]">au même endroit.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Kenno centralise tout le processus de recrutement : publication d'offres, gestion des candidatures, suivi des entretiens et collaboration d'équipe.
+                </p>
+
+                <!-- Boutons -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center gap-4">
+                    <a href="{% url 'recruit-register' %}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm hover:shadow transition-all">
+                        <span>Créer un compte entreprise</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    <a href="{% url 'entreprises-demo' %}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
+                        <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                        <span>Voir la démo</span>
+                    </a>
+                </div>
+
+                <!-- 3 Checkmarks -->
+                <div class="flex flex-wrap items-center gap-5 pt-1 text-xs font-medium text-slate-600">
+                    <span class="flex items-center gap-1.5"><span class="text-[#FECE1D] font-bold">✓</span> Mise en place rapide</span>
+                    <span class="flex items-center gap-1.5"><span class="text-[#FECE1D] font-bold">✓</span> Sans engagement</span>
+                    <span class="flex items-center gap-1.5"><span class="text-[#FECE1D] font-bold">✓</span> Support dédié</span>
+                </div>
+            </div>
+
+            <!-- Illustration Officielle de la Maquette -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/features_hero.png' %}" alt="Fonctionnalités Kenno" class="w-full h-auto object-contain select-none filter drop-shadow-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Section 6 Blocs Fonctionnalités -->
+<section class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                <svg class="w-3.5 h-3.5 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                <span>Les fonctionnalités</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                Une solution complète pour chaque étape<br />de votre recrutement
+            </h2>
+            <p class="text-base text-slate-600">
+                Des outils puissants et intuitifs pour vous aider à trouver, évaluer et recruter les meilleurs talents.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- 1. Publication d'offres -->
+            <div class="p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Publication d'offres</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Publiez vos offres en quelques clics, avec une interface simple et un large rayonnement international.
+                    </p>
+                </div>
+                <a href="#creation-offres" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span>En savoir plus</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- 2. Gestion des candidatures -->
+            <div class="p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Gestion des candidatures</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Suivez, filtrez et évaluez vos candidatures sur un tableau de bord clair et intuitif.
+                    </p>
+                </div>
+                <a href="#suivi-candidatures" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span>En savoir plus</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- 3. Recherche de talents -->
+            <div class="p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Recherche de talents</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Accédez à une base de profils qualifiés et utilisez des filtres avancés pour trouver le bon candidat.
+                    </p>
+                </div>
+                <a href="{% url 'entreprises-pricing' %}" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span>En savoir plus</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- 4. Statistiques et rapports -->
+            <div class="p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Statistiques et rapports</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Suivez vos performances de recrutement avec des statistiques détaillées et des rapports en temps réel.
+                    </p>
+                </div>
+                <a href="{% url 'entreprises-demo' %}" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span>En savoir plus</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- 5. Collaboration d'équipe -->
+            <div class="p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Collaboration d'équipe</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Invitez vos collaborateurs, définissez des rôles et travaillez ensemble sur vos recrutements.
+                    </p>
+                </div>
+                <a href="{% url 'entreprises-demo' %}" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span>En savoir plus</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+
+            <!-- 6. Recrutement sécurisé -->
+            <div class="p-8 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-lg transition-all flex flex-col justify-between">
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">Recrutement sécurisé</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        Des processus fiables pour protéger vos données et garantir la qualité des candidatures.
+                    </p>
+                </div>
+                <a href="/securite/" class="inline-flex items-center text-sm font-bold text-slate-900 hover:text-amber-600">
+                    <span>En savoir plus</span>
+                    <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Focus 1 : Créez et diffusez vos offres en quelques minutes -->
+<section id="creation-offres" class="py-20 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Visuel Mockup Formulaire Offre -->
+            <div class="lg:col-span-7">
+                <div class="rounded-3xl bg-white p-2 border border-slate-100 shadow-xl overflow-hidden">
+                    <img src="{% static 'images/mockups/features_job_card.png' %}" alt="Formulaire de création d'offre Kenno" class="w-full h-auto object-contain select-none" />
+                </div>
+            </div>
+
+            <!-- Textes & Checklist -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-3.5 h-3.5 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                    <span>Publication d'offres</span>
+                </div>
+
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                    Créez et diffusez vos offres en quelques minutes
+                </h2>
+
+                <p class="text-base text-slate-600 leading-relaxed">
+                    Rédigez vos offres avec notre éditeur intuitif, ajoutez des informations clés et diffusez-les sur Kenno auprès de milliers de talents.
+                </p>
+
+                <div class="space-y-3.5 pt-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Modèles d'offres personnalisables</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Diffusion multi-canaux</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Gestion des candidatures intégrée</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Visibilité internationale</span>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <a href="{% url 'recruit-register' %}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-amber-600 transition-colors">
+                        <span>En savoir plus</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Focus 2 : Un processus clair et organisé (Kanban Pipeline) -->
+<section id="suivi-candidatures" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Textes & Checklist (Left) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-3.5 h-3.5 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                    <span>Suivi des candidatures</span>
+                </div>
+
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                    Un processus clair<br />et organisé
+                </h2>
+
+                <p class="text-base text-slate-600 leading-relaxed">
+                    Visualisez toutes vos candidatures, filtrez par statut, laissez des commentaires et déplacez facilement les candidats dans votre pipeline.
+                </p>
+
+                <div class="space-y-3.5 pt-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Pipeline de recrutement personnalisable</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Notes et commentaires</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Planification d'entretiens</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#FECE1D] flex items-center justify-center text-slate-950 font-bold text-xs shrink-0">✓</div>
+                        <span class="text-sm font-semibold text-slate-800">Notifications en temps réel</span>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <a href="{% url 'entreprises-demo' %}" class="inline-flex items-center gap-2 text-sm font-bold text-slate-900 hover:text-amber-600 transition-colors">
+                        <span>En savoir plus</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Visuel Mockup Kanban (Right) -->
+            <div class="lg:col-span-7">
+                <div class="rounded-3xl bg-white p-2 border border-slate-100 shadow-xl overflow-hidden">
+                    <img src="{% static 'images/mockups/features_kanban_card.png' %}" alt="Pipeline Kanban Kenno" class="w-full h-auto object-contain select-none" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

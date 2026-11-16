@@ -1,0 +1,18 @@
+{% extends "web/base.html" %}
+{% block title %}Entreprises sur Kenno{% if page.number > 1 %} — Page {{ page.number }}{% endif %}{% endblock %}
+{% block seo %}
+<link rel="canonical" href="{{ canonical }}">
+<meta name="description" content="Retrouvez les entreprises qui recrutent sur Kenno et consultez leurs offres publiques.">
+{% endblock %}
+{% block content %}
+<main class="mx-auto max-w-3xl p-6">
+  <nav aria-label="Navigation"><a class="underline" href="{% url 'public-jobs' %}">Toutes les offres</a></nav>
+  <h1 class="mt-5 text-3xl font-bold">Entreprises sur Kenno</h1>
+  <ul class="mt-5 space-y-3">
+    {% for company in page %}
+    <li><a class="block rounded-xl border bg-white p-4 font-semibold underline" href="{% url 'public-company' company.slug %}">{{ company.name }}</a></li>
+    {% empty %}<li>Aucune entreprise vérifiée pour le moment.</li>{% endfor %}
+  </ul>
+  {% include "web/_discovery_pagination.html" %}
+</main>
+{% endblock %}

@@ -1,0 +1,369 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Contactez l'Équipe Kenno — Support & Accompagnement{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Contact (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+                    <span>Contact et assistance</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Nous sommes là<br />
+                    pour <span class="text-[#FECE1D]">vous aider</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Une question, un besoin d'accompagnement ou une demande spécifique ? Notre équipe est à votre écoute et vous répond rapidement.
+                </p>
+
+                <!-- 3 Checkmarks -->
+                <div class="space-y-2 pt-1 text-xs sm:text-sm font-semibold text-slate-700">
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#FECE1D] font-black text-base">✓</span>
+                        <span>Réponse rapide</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#FECE1D] font-black text-base">✓</span>
+                        <span>Une équipe dédiée</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[#FECE1D] font-black text-base">✓</span>
+                        <span>Un accompagnement personnalisé</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illustration Officielle de la Maquette -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/contact_hero.png' %}" alt="Support client Kenno" class="w-full h-auto object-contain select-none filter drop-shadow-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Section 4 Canaux de Contact -->
+<section class="py-12 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- 1. Chat en direct -->
+            <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 text-lg">💬</div>
+                    <h3 class="font-bold text-sm text-slate-900">Chat en direct</h3>
+                    <p class="text-xs text-slate-500">Discutez avec notre équipe en temps réel.</p>
+                </div>
+                <div class="pt-4 flex items-center justify-between border-t border-slate-100 mt-3 text-[11px]">
+                    <span class="text-emerald-600 font-bold flex items-center gap-1">● Disponible · Lun - Ven, 9h - 18h</span>
+                    <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                </div>
+            </div>
+
+            <!-- 2. Envoyer un email -->
+            <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 text-lg">✉️</div>
+                    <h3 class="font-bold text-sm text-slate-900">Envoyer un email</h3>
+                    <p class="text-xs text-slate-500">Pour toute question ou demande détaillée.</p>
+                </div>
+                <div class="pt-4 flex items-center justify-between border-t border-slate-100 mt-3 text-[11px]">
+                    <span class="text-emerald-600 font-bold flex items-center gap-1">● Réponse sous 24h</span>
+                    <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                </div>
+            </div>
+
+            <!-- 3. Demander un rappel -->
+            <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 text-lg">📞</div>
+                    <h3 class="font-bold text-sm text-slate-900">Demander un rappel</h3>
+                    <p class="text-xs text-slate-500">Laissez vos coordonnées, nous vous rappelons.</p>
+                </div>
+                <div class="pt-4 flex items-center justify-between border-t border-slate-100 mt-3 text-[11px]">
+                    <span class="text-emerald-600 font-bold flex items-center gap-1">● Sous 24h ouvrées</span>
+                    <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                </div>
+            </div>
+
+            <!-- 4. Centre d'aide -->
+            <div class="p-6 rounded-2xl border border-slate-200 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div class="space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 text-lg">❓</div>
+                    <h3 class="font-bold text-sm text-slate-900">Centre d'aide</h3>
+                    <p class="text-xs text-slate-500">Consultez nos guides et trouvez une réponse rapidement.</p>
+                </div>
+                <div class="pt-4 flex items-center justify-between border-t border-slate-100 mt-3 text-[11px]">
+                    <span class="text-slate-500 font-medium">🕒 Accéder au centre d'aide</span>
+                    <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Section Formulaire + Coordonnées (100% fidèle au mockup) -->
+<section class="py-16 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+            <!-- Formulaire Envoyez-nous un message (7 cols) -->
+            <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                <div>
+                    <h2 class="font-display font-extrabold text-2xl text-slate-900">Envoyez-nous un message</h2>
+                    <p class="text-xs text-slate-500 mt-1">Remplissez le formulaire ci-dessous et notre équipe vous répondra dans les plus brefs délais.</p>
+                </div>
+
+                {% if submitted %}
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                    ✓ Votre message a bien été envoyé. Notre équipe vous recontactera sous 24h ouvrées.
+                </div>
+                {% endif %}
+
+                <form method="post" action="." class="space-y-4">
+                    {% csrf_token %}
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-800 mb-1.5">Nom complet *</label>
+                            <input type="text" name="name" required placeholder="Votre nom" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-800 mb-1.5">Email professionnel *</label>
+                            <input type="email" name="email" required placeholder="votre@entreprise.com" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D]" />
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-800 mb-1.5">Entreprise *</label>
+                            <input type="text" name="company" required placeholder="Nom de votre entreprise" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D]" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-800 mb-1.5">Sujet *</label>
+                            <select name="subject" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D] text-slate-700">
+                                <option value="">Sélectionnez un sujet</option>
+                                <option value="demo">Demande de démonstration</option>
+                                <option value="sales">Question tarif ou abonnement</option>
+                                <option value="support">Support technique</option>
+                                <option value="partnership">Partenariat</option>
+                                <option value="other">Autre demande</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-800 mb-1.5">Votre message *</label>
+                        <textarea name="message" rows="5" required placeholder="Décrivez votre demande en détail..." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D]"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-xl shadow-sm transition-all">
+                            <span>Envoyer le message</span>
+                            <span>→</span>
+                        </button>
+                        <span class="text-[11px] text-slate-400 flex items-center gap-1">
+                            <span>🔒</span> Vos informations sont confidentielles et utilisées uniquement pour répondre à votre demande.
+                        </span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Coordonnées & Photo des bureaux (5 cols) -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <div>
+                        <h3 class="font-display font-extrabold text-xl text-slate-900">Nos coordonnées</h3>
+                        <p class="text-xs text-slate-500 mt-1">Vous pouvez également nous contacter directement.</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4 items-center">
+                        <div class="space-y-4 text-xs">
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-amber-500 font-bold text-sm">📍</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Adresse</div>
+                                    <div class="text-slate-500">Kenno<br />Paris, France<br /><span class="text-[10px] text-slate-400">(Adresse complète sur demande)</span></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-amber-500 font-bold text-sm">✉️</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Email</div>
+                                    <a href="mailto:contact@kenno.com" class="text-slate-600 hover:text-slate-950">contact@kenno.com</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-amber-500 font-bold text-sm">📞</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Téléphone</div>
+                                    <div class="text-slate-600">+33 1 23 45 67 89</div>
+                                    <div class="text-[10px] text-slate-400">Lun - Ven, 9h - 18h (CET)</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-amber-500 font-bold text-sm">🌐</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Site web</div>
+                                    <a href="https://www.kenno.com" class="text-slate-600 hover:text-slate-950">www.kenno.com</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Photo des bureaux Kenno (100% fidèle au mockup) -->
+                        <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+                            <img src="{% static 'images/mockups/contact_office.png' %}" alt="Bureaux Kenno" class="w-full h-auto object-cover select-none" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Planifiez un rendez-vous -->
+                <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-6 space-y-3">
+                    <div class="flex items-center gap-2 font-bold text-sm text-slate-950">
+                        <span>📅</span>
+                        <h4>Planifiez un rendez-vous</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Vous souhaitez une démonstration personnalisée ou discuter de vos besoins ? Réservez un créneau avec notre équipe.
+                    </p>
+                    <a href="{% url 'entreprises-demo' %}" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-xl shadow-sm transition-all">
+                        <span>Réserver un rendez-vous</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Section Questions Fréquentes & Besoins Spécifiques (100% fidèle au mockup) -->
+<section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-start">
+            <!-- Questions Fréquentes (6 cols) -->
+            <div class="lg:col-span-6 space-y-4">
+                <div>
+                    <h3 class="font-display font-extrabold text-2xl text-slate-900">Questions fréquentes</h3>
+                    <p class="text-xs text-slate-500 mt-1">Trouvez rapidement une réponse à vos questions.</p>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                        <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                            <span>Quels sont les délais de réponse ?</span>
+                            <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                        </summary>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Notre équipe vous répond sous 24h ouvrées par email ou téléphone.
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                        <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                            <span>Comment demander une démonstration ?</span>
+                            <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                        </summary>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Sélectionnez "Demande de démonstration" dans le formulaire ci-dessus ou cliquez sur "Réserver un rendez-vous".
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                        <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                            <span>Puis-je être accompagné dans la mise en place ?</span>
+                            <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                        </summary>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Oui, nos équipes customer success vous accompagnent pas à pas lors du paramétrage initial de votre compte.
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                        <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                            <span>Comment contacter le support technique ?</span>
+                            <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                        </summary>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Via le formulaire de contact en choisissant "Support technique" ou par le chat interactif.
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                        <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                            <span>Proposez-vous un accompagnement dédié pour les grandes entreprises ?</span>
+                            <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                        </summary>
+                        <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                            Oui, nos offres Entreprise bénéficient d'un Account Manager dédié et d'un SLA prioritaire.
+                        </p>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Vous avez un besoin spécifique ? (6 cols - Grille 2x2) -->
+            <div class="lg:col-span-6 space-y-4">
+                <div>
+                    <h3 class="font-display font-extrabold text-2xl text-slate-900">Vous avez un besoin spécifique ?</h3>
+                    <p class="text-xs text-slate-500 mt-1">Notre équipe peut vous accompagner sur différents sujets.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
+                        <div class="text-amber-500 font-bold text-lg">⚙️</div>
+                        <h4 class="font-bold text-xs text-slate-900">Assistance technique</h4>
+                        <p class="text-[11px] text-slate-500 leading-tight">Aide sur l'utilisation de la plateforme.</p>
+                        <a href="#form" class="inline-block text-xs font-bold text-slate-900 hover:text-amber-600 pt-2">Nous contacter →</a>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
+                        <div class="text-amber-500 font-bold text-lg">💼</div>
+                        <h4 class="font-bold text-xs text-slate-900">Demande commerciale</h4>
+                        <p class="text-[11px] text-slate-500 leading-tight">Informations sur les offres, partenariats ou tarifs.</p>
+                        <a href="#form" class="inline-block text-xs font-bold text-slate-900 hover:text-amber-600 pt-2">Nous contacter →</a>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
+                        <div class="text-amber-500 font-bold text-lg">👥</div>
+                        <h4 class="font-bold text-xs text-slate-900">Onboarding et formation</h4>
+                        <p class="text-[11px] text-slate-500 leading-tight">Accompagnement pour bien démarrer avec Kenno.</p>
+                        <a href="#form" class="inline-block text-xs font-bold text-slate-900 hover:text-amber-600 pt-2">Nous contacter →</a>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-white space-y-2">
+                        <div class="text-amber-500 font-bold text-lg">💡</div>
+                        <h4 class="font-bold text-xs text-slate-900">Suggestions et retours</h4>
+                        <p class="text-[11px] text-slate-500 leading-tight">Partagez vos idées pour améliorer Kenno.</p>
+                        <a href="#form" class="inline-block text-xs font-bold text-slate-900 hover:text-amber-600 pt-2">Nous contacter →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Bannière Bas de page "Une question rapide ?" (100% fidèle au mockup) -->
+        <div class="mt-16 rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <img src="{% static 'images/mockups/contact_cta.png' %}" alt="Question rapide" class="h-16 w-auto object-contain select-none shrink-0" />
+                <div>
+                    <h3 class="font-bold text-base text-slate-950">Une question rapide ?</h3>
+                    <p class="text-xs text-slate-600">Discutez avec notre équipe dès maintenant et obtenez une réponse en quelques minutes.</p>
+                </div>
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-2 px-6 py-3 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm transition-all whitespace-nowrap">
+                <span>💬 Ouvrir le chat en direct</span>
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}

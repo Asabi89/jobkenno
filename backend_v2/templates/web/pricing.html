@@ -1,0 +1,484 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Tarifs Kenno Entreprises — Des offres claires et sans engagement{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Tarifs (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                    <span>Tarifs pour les entreprises</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Des offres adaptées<br />
+                    à tous <span class="text-[#FECE1D]">vos besoins</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Des plans simples et transparents pour recruter en toute flexibilité. Sans engagement, vous pouvez changer de plan à tout moment.
+                </p>
+
+                <!-- 3 Checkmarks -->
+                <div class="flex flex-wrap items-center gap-5 pt-2 text-xs font-medium text-slate-600">
+                    <span class="flex items-center gap-1.5"><span class="text-[#FECE1D] font-bold">✓</span> Accès immédiat</span>
+                    <span class="flex items-center gap-1.5"><span class="text-[#FECE1D] font-bold">✓</span> Sans engagement</span>
+                    <span class="flex items-center gap-1.5"><span class="text-[#FECE1D] font-bold">✓</span> Support dédié</span>
+                </div>
+            </div>
+
+            <!-- Illustration Officielle de la Maquette -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/pricing_hero.png' %}" alt="Tarifs Kenno" class="w-full h-auto object-contain select-none filter drop-shadow-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Grille des Formules Tarifaires -->
+<section class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                <svg class="w-3.5 h-3.5 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                <span>Nos offres</span>
+            </div>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                Choisissez le plan qui vous convient
+            </h2>
+            <p class="text-base text-slate-600">
+                Des fonctionnalités adaptées à la taille de votre entreprise.
+            </p>
+
+            <!-- Toggle Mensuel / Annuel -->
+            <div class="pt-6 flex justify-center">
+                <div class="inline-flex items-center bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                    <button type="button" class="px-5 py-2 text-sm font-bold rounded-lg bg-white text-slate-900 shadow-sm">
+                        Mensuel
+                    </button>
+                    <button type="button" class="px-5 py-2 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+                        <span>Annuel</span>
+                        <span class="text-[11px] font-bold bg-[#FECE1D] text-slate-950 px-1.5 py-0.5 rounded-full">-20%</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 Colonnes -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- 1. Gratuit -->
+            <div class="p-8 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between hover:shadow-md transition-all">
+                <div class="space-y-6">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-xl">
+                        ✈️
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900">Gratuit</h3>
+                        <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+                            Pour découvrir Kenno et publier vos premières offres.
+                        </p>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="font-display font-black text-4xl text-slate-950">0 €</span>
+                        <span class="text-xs text-slate-500 font-medium">/ mois</span>
+                    </div>
+
+                    <ul class="space-y-3 pt-2 text-xs text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>1 offre active</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Gestion des candidatures</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Accès à la base de talents limitée</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Support par email</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-8">
+                    <a href="{% url 'recruit-register' %}" class="w-full inline-flex items-center justify-center px-4 py-3 text-xs font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all">
+                        Créer un compte
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Starter -->
+            <div class="p-8 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between hover:shadow-md transition-all">
+                <div class="space-y-6">
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-xl">
+                        👥
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900">Starter</h3>
+                        <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+                            Pour les petites équipes qui recrutent occasionnellement.
+                        </p>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="font-display font-black text-4xl text-slate-950">49 €</span>
+                        <span class="text-xs text-slate-500 font-medium">/ mois</span>
+                    </div>
+
+                    <ul class="space-y-3 pt-2 text-xs text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>5 offres actives</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Gestion complète des candidatures</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Accès à la base de talents</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Statistiques simples</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Support prioritaire</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-8">
+                    <a href="{% url 'recruit-register' %}" class="w-full inline-flex items-center justify-center px-4 py-3 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-xl shadow-sm transition-all">
+                        Commencer
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Professionnel (Le plus populaire) -->
+            <div class="relative p-8 rounded-2xl border-2 border-[#FECE1D] bg-white flex flex-col justify-between shadow-lg">
+                <!-- Badge flottant -->
+                <div class="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-[#FECE1D] text-[11px] font-black text-slate-950 flex items-center gap-1 shadow-sm">
+                    <span>👑</span>
+                    <span>Le plus populaire</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-xl">
+                        📊
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900">Professionnel</h3>
+                        <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+                            Pour les entreprises qui recrutent régulièrement.
+                        </p>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="font-display font-black text-4xl text-slate-950">99 €</span>
+                        <span class="text-xs text-slate-500 font-medium">/ mois</span>
+                    </div>
+
+                    <ul class="space-y-3 pt-2 text-xs text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span class="font-bold text-slate-900">Offres illimitées</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Accès complet à la base de talents</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Filtres avancés et recherche IA</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Statistiques détaillées</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Collaboration d'équipe</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Support dédié</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-8">
+                    <a href="{% url 'recruit-register' %}" class="w-full inline-flex items-center justify-center px-4 py-3 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-xl shadow-md transition-all">
+                        Commencer
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Entreprise -->
+            <div class="p-8 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between hover:shadow-md transition-all">
+                <div class="space-y-6">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-xl">
+                        💼
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-900">Entreprise</h3>
+                        <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+                            Pour les grandes organisations avec des besoins spécifiques.
+                        </p>
+                    </div>
+                    <div class="flex items-baseline gap-1">
+                        <span class="font-display font-extrabold text-3xl text-slate-950">Sur devis</span>
+                    </div>
+
+                    <ul class="space-y-3 pt-2 text-xs text-slate-700">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span class="font-bold text-slate-900">Offres illimitées</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Solutions sur mesure</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Intégration avec vos outils (ATS, SIRH)</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Compte multi-équipes</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Statistiques avancées</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-[#FECE1D] font-bold">✓</span>
+                            <span>Accompagnement personnalisé</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-8">
+                    <a href="{% url 'entreprises-contact' %}" class="w-full inline-flex items-center justify-center px-4 py-3 text-xs font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-all">
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Tableau Comparatif des Fonctionnalités (100% fidèle au mockup) -->
+<section class="py-20 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                Comparatif des fonctionnalités
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+                Une vue claire pour choisir le bon plan.
+            </p>
+        </div>
+
+        <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-slate-200 text-sm font-bold text-slate-900">
+                        <th class="p-5 text-left font-normal text-slate-400 w-2/5">Fonctionnalité</th>
+                        <th class="p-5 text-center">Gratuit<br /><span class="text-xs font-normal text-slate-500">0 €</span></th>
+                        <th class="p-5 text-center">Starter<br /><span class="text-xs font-normal text-slate-500">49 €</span></th>
+                        <th class="p-5 text-center bg-[#FFFDF0] border-x border-[#FEF08A]">Professionnel<br /><span class="text-xs font-normal text-slate-500">99 €</span></th>
+                        <th class="p-5 text-center">Entreprise<br /><span class="text-xs font-normal text-slate-500">Sur devis</span></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm text-slate-700">
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>📄</span> Nombre d'offres actives
+                        </td>
+                        <td class="p-4 text-center">1</td>
+                        <td class="p-4 text-center">5</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] font-bold">Illimitées</td>
+                        <td class="p-4 text-center font-bold">Illimitées</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>👥</span> Gestion des candidatures
+                        </td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>🔍</span> Accès à la base de talents
+                        </td>
+                        <td class="p-4 text-center text-slate-500">Limitée</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>⚙️</span> Filtres de recherche avancés
+                        </td>
+                        <td class="p-4 text-center text-slate-300">—</td>
+                        <td class="p-4 text-center text-slate-300">—</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>📊</span> Statistiques et rapports
+                        </td>
+                        <td class="p-4 text-center text-slate-500">Basiques</td>
+                        <td class="p-4 text-center text-slate-500">Basiques</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] font-bold">Avancés</td>
+                        <td class="p-4 text-center font-bold">Avancés</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>🤝</span> Collaboration d'équipe
+                        </td>
+                        <td class="p-4 text-center text-slate-300">—</td>
+                        <td class="p-4 text-center text-slate-300">—</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] text-[#FECE1D] font-black text-base">✓</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>🔌</span> Intégration ATS / SIRH
+                        </td>
+                        <td class="p-4 text-center text-slate-300">—</td>
+                        <td class="p-4 text-center text-slate-300">—</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] text-slate-300">—</td>
+                        <td class="p-4 text-center text-[#FECE1D] font-black text-base">✓</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-semibold text-slate-900 flex items-center gap-2">
+                            <span>🎧</span> Support
+                        </td>
+                        <td class="p-4 text-center text-slate-500">Email</td>
+                        <td class="p-4 text-center text-slate-500">Prioritaire</td>
+                        <td class="p-4 text-center bg-[#FFFDF0] border-x border-[#FEF08A] font-bold">Dédié</td>
+                        <td class="p-4 text-center font-bold">Dédié + Accompagnement</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- 4. FAQ & Bannière Prêt à recruter -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- FAQ Accordéons -->
+        <div class="max-w-3xl">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-2">
+                Questions fréquentes
+            </h2>
+            <p class="text-sm text-slate-600 mb-8">
+                Tout ce que vous devez savoir sur nos tarifs.
+            </p>
+
+            <div class="space-y-4">
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Puis-je changer de plan plus tard ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Oui, absolument. Vous pouvez upgrader ou downgrader votre forfait à tout moment depuis votre tableau de bord en 1 clic.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Y a-t-il un engagement ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Non, toutes nos offres mensuelles sont sans engagement et résiliables d'un simple clic sans frais supplémentaires.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Quels moyens de paiement acceptez-vous ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Cartes bancaires (Visa, Mastercard, American Express), prélèvements SEPA et virements bancaires pour les forfaits Entreprise.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Les offres publiées restent-elles actives ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Tant que votre abonnement est actif, vos offres restent visibles et continuent de recevoir des candidatures qualifiées.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-5 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base cursor-pointer list-none">
+                        <span>Proposez-vous des réductions pour les grandes entreprises ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-lg">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                        Oui, notre plan Entreprise propose des tarifs dégressifs selon vos volumes de recrutement annuels et le nombre de recruteurs.
+                    </p>
+                </details>
+            </div>
+        </div>
+
+        <!-- Bannière "Prêt à recruter avec Kenno ?" (100% fidèle au mockup) -->
+        <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-8 sm:p-12">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <!-- Visuel Homme au laptop -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <img src="{% static 'images/mockups/pricing_cta.png' %}" alt="Recruter avec Kenno" class="max-h-52 w-auto object-contain select-none" />
+                </div>
+
+                <!-- Textes & CTA -->
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950">
+                        Prêt à recruter avec Kenno ?
+                    </h3>
+                    <p class="text-sm text-slate-600">
+                        Rejoignez des centaines d'entreprises qui trouvent les meilleurs talents chaque jour.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="{% url 'recruit-register' %}" class="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm transition-all">
+                            <span>Créer un compte</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        <a href="{% url 'entreprises-demo' %}" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
+                            <svg class="w-4 h-4 text-slate-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                            <span>Voir la démo</span>
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-5 pt-2 text-xs font-medium text-slate-600">
+                        <span class="flex items-center gap-1"><span class="text-[#FECE1D] font-bold">✓</span> Mise en place rapide</span>
+                        <span class="flex items-center gap-1"><span class="text-[#FECE1D] font-bold">✓</span> Sans engagement</span>
+                        <span class="flex items-center gap-1"><span class="text-[#FECE1D] font-bold">✓</span> Support dédié</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

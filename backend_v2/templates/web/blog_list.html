@@ -1,0 +1,366 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Articles & Analyses RH — Kenno Blog{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Blog List (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes & Barre de recherche -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2 5a2 2 0 012-2h8a2 2 0 012 2v10a2 2 0 002 2H4a2 2 0 01-2-2V5zm3 1h6v4H5V6zm6 6H5v2h6v-2z" clip-rule="evenodd"/><path d="M15 7h1a2 2 0 012 2v5.5a1.5 1.5 0 01-3 0V7z"/></svg>
+                    <span>Blog Kenno</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Actualités, conseils et<br />
+                    tendances du <span class="text-[#FECE1D]">recrutement</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Découvrez nos articles pour mieux recruter, améliorer vos processus RH et rester informé des dernières tendances du marché de l'emploi.
+                </p>
+
+                <!-- Barre de recherche -->
+                <div class="pt-2 max-w-lg">
+                    <form method="get" action="." class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                        <input type="text" name="q" placeholder="Rechercher un article (ex : recrutement, IA, marque employeur...)" class="w-full pl-11 pr-4 py-3.5 text-sm bg-white border border-slate-200 rounded-full focus:outline-none focus:border-[#FECE1D] focus:ring-2 focus:ring-[#FEF08A] shadow-sm" />
+                    </form>
+
+                    <!-- Sujets populaires -->
+                    <div class="pt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="font-medium">Sujets populaires :</span>
+                        <a href="?cat=tendances" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Tendances RH</a>
+                        <a href="?cat=recrutement" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Recrutement</a>
+                        <a href="?cat=marque" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Marque employeur</a>
+                        <a href="?cat=ia" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">IA</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illustration Officielle de la Maquette -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/blog_list_hero.png' %}" alt="Articles et tendances Kenno" class="w-full h-auto object-contain select-none filter drop-shadow-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Explorer par catégorie (6 catégories) -->
+<section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                Explorer par catégorie
+            </h2>
+            <p class="text-sm text-slate-500 mt-1">
+                Trouvez facilement les articles qui vous intéressent.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <a href="?cat=tendances" class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all text-center group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mx-auto text-amber-600 mb-3 text-lg">📈</div>
+                <h3 class="font-bold text-xs text-slate-900">Tendances RH</h3>
+            </a>
+
+            <a href="?cat=recrutement" class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all text-center group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mx-auto text-amber-600 mb-3 text-lg">👥</div>
+                <h3 class="font-bold text-xs text-slate-900">Recrutement</h3>
+            </a>
+
+            <a href="?cat=marque" class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all text-center group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mx-auto text-amber-600 mb-3 text-lg">📢</div>
+                <h3 class="font-bold text-xs text-slate-900">Marque employeur</h3>
+            </a>
+
+            <a href="?cat=ia" class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all text-center group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mx-auto text-amber-600 mb-3 text-lg">🤖</div>
+                <h3 class="font-bold text-xs text-slate-900">IA & Technologie</h3>
+            </a>
+
+            <a href="?cat=conseils" class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all text-center group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mx-auto text-amber-600 mb-3 text-lg">💡</div>
+                <h3 class="font-bold text-xs text-slate-900">Conseils pratiques</h3>
+            </a>
+
+            <a href="?cat=actualites" class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all text-center group">
+                <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center mx-auto text-amber-600 mb-3 text-lg">📰</div>
+                <h3 class="font-bold text-xs text-slate-900">Actualités</h3>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Grille des Articles & Sidebar (100% fidèle au mockup) -->
+<section class="py-16 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Colonne Gauche : 6 Articles en grille 3x2 (8 cols) -->
+            <div class="lg:col-span-8 space-y-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900">Articles à la une</h2>
+                        <p class="text-xs text-slate-500 mt-1">Nos derniers articles pour vous aider à aller plus loin.</p>
+                    </div>
+                    <a href="." class="text-xs font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+                        <span>Voir tous les articles</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Article 1 -->
+                    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="h-40 bg-slate-100 overflow-hidden">
+                                <img src="{% static 'images/mockups/blist_c1.png' %}" alt="IA dans le recrutement" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF9C3] text-[10px] font-bold text-amber-900">
+                                    Tendances RH
+                                </span>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    L'IA dans le recrutement : opportunités et bonnes pratiques
+                                </h4>
+                                <p class="text-xs text-slate-500 line-clamp-2">
+                                    Découvrez comment l'intelligence artificielle transforme le recrutement et comment l'utiliser efficacement.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50">
+                            <span>📅 26 oct. 2025</span>
+                            <span>🕒 6 min</span>
+                        </div>
+                    </div>
+
+                    <!-- Article 2 -->
+                    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="h-40 bg-slate-100 overflow-hidden">
+                                <img src="{% static 'images/mockups/blist_c2.png' %}" alt="Offre d'emploi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-[10px] font-bold text-blue-800">
+                                    Recrutement
+                                </span>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    Comment rédiger une offre d'emploi attractive et efficace ?
+                                </h4>
+                                <p class="text-xs text-slate-500 line-clamp-2">
+                                    Attirez les bons profils avec une offre d'emploi claire, inclusive et bien structurée.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50">
+                            <span>📅 22 oct. 2025</span>
+                            <span>🕒 5 min</span>
+                        </div>
+                    </div>
+
+                    <!-- Article 3 -->
+                    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="h-40 bg-slate-100 overflow-hidden">
+                                <img src="{% static 'images/mockups/blist_c3.png' %}" alt="Marque employeur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 text-[10px] font-bold text-purple-800">
+                                    Marque employeur
+                                </span>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    5 stratégies pour renforcer votre marque employeur en 2025
+                                </h4>
+                                <p class="text-xs text-slate-500 line-clamp-2">
+                                    Attirez, engagez et fidélisez les talents grâce à une marque employeur forte.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50">
+                            <span>📅 18 oct. 2025</span>
+                            <span>🕒 7 min</span>
+                        </div>
+                    </div>
+
+                    <!-- Article 4 -->
+                    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="h-40 bg-slate-100 overflow-hidden">
+                                <img src="{% static 'images/mockups/blist_c4.png' %}" alt="Entretien d'embauche" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-800">
+                                    Conseils pratiques
+                                </span>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    Les 10 erreurs à éviter lors d'un entretien d'embauche
+                                </h4>
+                                <p class="text-xs text-slate-500 line-clamp-2">
+                                    Évitez les pièges classiques et mettez toutes les chances de votre côté.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50">
+                            <span>📅 15 oct. 2025</span>
+                            <span>🕒 5 min</span>
+                        </div>
+                    </div>
+
+                    <!-- Article 5 -->
+                    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="h-40 bg-slate-100 overflow-hidden">
+                                <img src="{% static 'images/mockups/blist_c5.png' %}" alt="Marché emploi 2025" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FEF9C3] text-[10px] font-bold text-amber-900">
+                                    Tendances RH
+                                </span>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    Le marché de l'emploi en 2025 : quelles sont les tendances ?
+                                </h4>
+                                <p class="text-xs text-slate-500 line-clamp-2">
+                                    Salaires, métiers en tension, nouvelles compétences : ce qu'il faut retenir.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50">
+                            <span>📅 11 oct. 2025</span>
+                            <span>🕒 6 min</span>
+                        </div>
+                    </div>
+
+                    <!-- Article 6 -->
+                    <div class="rounded-2xl bg-white border border-slate-100 overflow-hidden shadow-sm hover:shadow-md transition-all group flex flex-col justify-between">
+                        <div>
+                            <div class="h-40 bg-slate-100 overflow-hidden">
+                                <img src="{% static 'images/mockups/blist_c6.png' %}" alt="Recrutement international" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-[10px] font-bold text-rose-800">
+                                    Actualités
+                                </span>
+                                <h4 class="font-bold text-sm text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                    Recrutement international : quels sont les bons réflexes ?
+                                </h4>
+                                <p class="text-xs text-slate-500 line-clamp-2">
+                                    Recrutez des talents à l'international en toute sérénité avec nos conseils.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50">
+                            <span>📅 7 oct. 2025</span>
+                            <span>🕒 5 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination (Fidèle au mockup) -->
+                <div class="pt-8 flex items-center justify-center gap-2">
+                    <button type="button" class="w-9 h-9 rounded-full border border-slate-200 text-slate-400 hover:text-slate-900 flex items-center justify-center text-sm font-bold">←</button>
+                    <button type="button" class="w-9 h-9 rounded-full bg-[#FECE1D] text-slate-950 font-bold text-sm flex items-center justify-center">1</button>
+                    <button type="button" class="w-9 h-9 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm flex items-center justify-center">2</button>
+                    <button type="button" class="w-9 h-9 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm flex items-center justify-center">3</button>
+                    <button type="button" class="w-9 h-9 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm flex items-center justify-center">4</button>
+                    <button type="button" class="w-9 h-9 rounded-full border border-slate-200 text-slate-700 hover:bg-slate-100 font-bold text-sm flex items-center justify-center">5</button>
+                    <span class="text-slate-400 px-1">...</span>
+                    <button type="button" class="w-9 h-9 rounded-full border border-slate-200 text-slate-700 hover:text-slate-900 flex items-center justify-center text-sm font-bold">→</button>
+                </div>
+            </div>
+
+            <!-- Colonne Droite : Sidebar (4 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Newsletter Jaune -->
+                <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-6 space-y-4">
+                    <div class="w-10 h-10 rounded-xl bg-[#FECE1D] flex items-center justify-center text-xl">
+                        ✉️
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-base text-slate-950">Restez informé</h4>
+                        <p class="text-xs text-slate-600 mt-1">Recevez nos derniers articles, conseils et actualités directement dans votre boîte mail.</p>
+                    </div>
+                    <form class="space-y-2.5">
+                        <input type="email" placeholder="Votre email professionnel" class="w-full px-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-[#FECE1D]" />
+                        <button type="button" class="w-full py-2.5 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-xl transition-all">
+                            S'abonner →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Articles les plus lus (Numérotés avec vues) -->
+                <div class="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900 pb-2 border-b border-slate-100">
+                        <h4>Articles les plus lus</h4>
+                    </div>
+
+                    <div class="space-y-3.5 text-xs">
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-[#FEF9C3] text-amber-900 font-bold text-[11px] flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <a href="#" class="font-bold text-slate-900 hover:text-amber-600 transition-colors">L'IA dans le recrutement : opportunités et bonnes pratiques</a>
+                                <div class="text-[10px] text-slate-400 mt-0.5">12,4k vues</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-[#FEF9C3] text-amber-900 font-bold text-[11px] flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <a href="#" class="font-bold text-slate-900 hover:text-amber-600 transition-colors">Comment rédiger une offre d'emploi attractive et efficace ?</a>
+                                <div class="text-[10px] text-slate-400 mt-0.5">9,8k vues</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-[#FEF9C3] text-amber-900 font-bold text-[11px] flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <a href="#" class="font-bold text-slate-900 hover:text-amber-600 transition-colors">Les 10 erreurs à éviter lors d'un entretien d'embauche</a>
+                                <div class="text-[10px] text-slate-400 mt-0.5">7,2k vues</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-[#FEF9C3] text-amber-900 font-bold text-[11px] flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <a href="#" class="font-bold text-slate-900 hover:text-amber-600 transition-colors">Marque employeur : 5 stratégies gagnantes en 2025</a>
+                                <div class="text-[10px] text-slate-400 mt-0.5">5,6k vues</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <span class="w-5 h-5 rounded-full bg-[#FEF9C3] text-amber-900 font-bold text-[11px] flex items-center justify-center shrink-0">5</span>
+                            <div>
+                                <a href="#" class="font-bold text-slate-900 hover:text-amber-600 transition-colors">Le marché de l'emploi en 2025 : quelles sont les tendances ?</a>
+                                <div class="text-[10px] text-slate-400 mt-0.5">4,9k vues</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte Conseil Personnalisé -->
+                <div class="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm text-center space-y-3">
+                    <div class="w-10 h-10 rounded-full bg-[#FEF9C3] flex items-center justify-center mx-auto text-xl">
+                        🎧
+                    </div>
+                    <h4 class="font-bold text-sm text-slate-900">Besoin d'un conseil personnalisé ?</h4>
+                    <p class="text-xs text-slate-500">
+                        Notre équipe est là pour vous aider à trouver les bonnes ressources.
+                    </p>
+                    <a href="{% url 'entreprises-contact' %}" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 text-xs font-bold text-slate-800 hover:text-slate-950 border border-slate-200 rounded-full hover:bg-slate-50 transition-all">
+                        <span>Nous contacter</span>
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

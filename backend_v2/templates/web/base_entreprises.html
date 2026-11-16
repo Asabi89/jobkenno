@@ -1,0 +1,184 @@
+{% extends "web/base.html" %}
+{% load static %}
+
+{% block seo %}
+<meta name="description" content="Kenno Entreprises, la plateforme de publication d’offres et de suivi des candidatures.">
+{% endblock %}
+
+{% block content %}
+<div class="min-h-full flex flex-col bg-white text-slate-800 font-sans antialiased">
+    <!-- Barre de Navigation Publique Entreprises -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Kenno -->
+                <div class="flex items-center gap-10">
+                    <a href="{% url 'entreprises-home' %}" class="flex items-center group">
+                        <img src="{% static 'brand/kenno-logo.svg' %}" alt="KENNO" class="h-8 w-auto hover:opacity-95 transition-opacity" />
+                    </a>
+
+                    <!-- Navigation Desktop -->
+                    <nav class="hidden md:flex items-center gap-6 text-[15px] font-medium text-slate-700">
+                        <a href="{% url 'entreprises-home' %}" {% if request.resolver_match.url_name == 'entreprises-home' %}aria-current="page"{% endif %} class="hover:text-slate-950 transition-colors {% if request.resolver_match.url_name == 'entreprises-home' %}text-slate-950 font-semibold{% endif %}">
+                            Entreprises
+                        </a>
+                        <a href="{% url 'entreprises-features' %}" class="hover:text-slate-950 transition-colors {% if request.resolver_match.url_name == 'entreprises-features' %}text-slate-950 font-semibold{% endif %}">
+                            Fonctionnalités
+                        </a>
+                        <a href="{% url 'entreprises-pricing' %}" class="hover:text-slate-950 transition-colors {% if request.resolver_match.url_name == 'entreprises-pricing' %}text-slate-950 font-semibold{% endif %}">
+                            Tarifs
+                        </a>
+
+                        <!-- Dropdown Ressources -->
+                        <div class="relative group">
+                            <button type="button" class="flex items-center gap-1 hover:text-slate-950 transition-colors py-2 focus:outline-none">
+                                Ressources
+                                <svg class="w-4 h-4 text-slate-400 group-hover:text-slate-700 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="absolute left-0 top-full pt-1.5 w-60 hidden group-hover:block z-50">
+                                <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-2 space-y-1">
+                                    <a href="{% url 'entreprises-demo' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                                        <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">Démo interactive</div>
+                                            <div class="text-xs text-slate-500">Découvrez Kenno en direct</div>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'entreprises-guides' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                                        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">Guides recrutement</div>
+                                            <div class="text-xs text-slate-500">Conseils & fiches pratiques</div>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'entreprises-blog' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                                        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">Blog RH & Tech</div>
+                                            <div class="text-xs text-slate-500">Tendances & analyses</div>
+                                        </div>
+                                    </a>
+                                    <a href="{% url 'entreprises-help' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-colors">
+                                        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        </div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900">Centre d'aide</div>
+                                            <div class="text-xs text-slate-500">Support & FAQ</div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="{% url 'entreprises-contact' %}" class="hover:text-slate-950 transition-colors {% if request.resolver_match.url_name == 'entreprises-contact' %}text-slate-950 font-semibold{% endif %}">
+                            Contact
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Actions Droite -->
+                <div class="flex items-center gap-4">
+                    <!-- Sélecteur de langue -->
+                    <div class="hidden sm:flex items-center gap-1.5 text-sm font-medium text-slate-700 cursor-pointer hover:text-slate-950">
+                        <span>🌐</span>
+                        <span>FR</span>
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </div>
+
+                    <a href="{% url 'recruit-login' %}" class="text-sm font-semibold text-slate-700 hover:text-slate-950 px-3 py-2 transition-colors">
+                        Se connecter
+                    </a>
+
+                    <a href="{% url 'recruit-register' %}" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full shadow-sm hover:shadow transition-all">
+                        Créer un compte
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu Principal -->
+    <main class="flex-1">
+        {% block main_content %}{% endblock %}
+    </main>
+
+    <!-- Pied de page officiel clair fidèle aux maquettes -->
+    <footer class="bg-white text-slate-600 pt-16 pb-10 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 lg:gap-12 pb-12 border-b border-slate-100">
+                <!-- Identité Kenno -->
+                <div class="col-span-2">
+                    <div class="flex items-center">
+                        <img src="{% static 'brand/kenno-logo.svg' %}" alt="KENNO" class="h-8 w-auto" />
+                    </div>
+                    <p class="mt-4 text-sm text-slate-500 max-w-sm leading-relaxed">
+                        Le bridge entre les talents et les opportunités.
+                    </p>
+                    <!-- Social icons -->
+                    <div class="mt-5 flex items-center gap-4 text-slate-500">
+                        <a href="#" class="hover:text-slate-900 transition-colors font-bold text-sm">in</a>
+                        <a href="#" class="hover:text-slate-900 transition-colors font-bold text-sm">𝕏</a>
+                        <a href="#" class="hover:text-slate-900 transition-colors font-bold text-sm">f</a>
+                        <a href="#" class="hover:text-slate-900 transition-colors font-bold text-sm">◎</a>
+                        <a href="#" class="hover:text-slate-900 transition-colors font-bold text-sm">▶</a>
+                    </div>
+                </div>
+
+                <!-- Colonne Produit -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900">Produit</h4>
+                    <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                        <li><a href="{% url 'public-jobs' %}" class="hover:text-slate-950 transition-colors">Offres d’emploi</a></li>
+                        <li><a href="{% url 'public-companies' %}" class="hover:text-slate-950 transition-colors">Entreprises qui recrutent</a></li>
+                        <li><a href="{% url 'entreprises-features' %}" class="hover:text-slate-950 transition-colors">Fonctionnalités</a></li>
+                        <li><a href="{% url 'entreprises-pricing' %}" class="hover:text-slate-950 transition-colors">Tarifs</a></li>
+                        <li><a href="/securite/" class="hover:text-slate-950 transition-colors">Sécurité</a></li>
+                        <li><a href="/roadmap/" class="hover:text-slate-950 transition-colors">Roadmap</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne Ressources -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900">Ressources</h4>
+                    <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                        <li><a href="{% url 'entreprises-help' %}" class="hover:text-slate-950 transition-colors">Centre d'aide</a></li>
+                        <li><a href="{% url 'entreprises-blog' %}" class="hover:text-slate-950 transition-colors">Blog</a></li>
+                        <li><a href="{% url 'entreprises-guides' %}" class="hover:text-slate-950 transition-colors">Guides recrutement</a></li>
+                        <li><a href="{% url 'entreprises-contact' %}" class="hover:text-slate-950 transition-colors">Webinaires</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne Entreprise -->
+                <div>
+                    <h4 class="text-sm font-bold text-slate-900">Entreprise</h4>
+                    <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                        <li><a href="/a-propos/" class="hover:text-slate-950 transition-colors">À propos</a></li>
+                        <li><a href="/carrieres/" class="hover:text-slate-950 transition-colors">Carrières</a></li>
+                        <li><a href="/presse/" class="hover:text-slate-950 transition-colors">Presse</a></li>
+                        <li><a href="/conditions/" class="hover:text-slate-950 transition-colors">Conditions d'utilisation</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bas de pied de page -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Kenno. Tous droits réservés.</p>
+                <div class="flex items-center gap-1.5 cursor-pointer hover:text-slate-900">
+                    <span>🌐</span>
+                    <span>FR</span>
+                    <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,509 @@
+{% extends "web/base_entreprises.html" %}
+{% load static %}
+
+{% block title %}Centre d'Aide & Support — Kenno Entreprises{% endblock %}
+
+{% block main_content %}
+<!-- 1. Section Héros Centre d'aide (100% fidèle au mockup) -->
+<section class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-20 bg-gradient-to-b from-[#FFFDF5] to-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Textes & Barre de recherche -->
+            <div class="lg:col-span-6 space-y-6">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-xs font-bold text-slate-800">
+                    <svg class="w-4 h-4 text-amber-700" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+                    <span>Centre d'aide</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] text-slate-900 tracking-tight leading-[1.12]">
+                    Comment pouvons-nous<br />
+                    <span class="text-[#FECE1D]">vous aider ?</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+                    Trouvez rapidement des réponses à vos questions et des solutions pour utiliser Kenno efficacement.
+                </p>
+
+                <!-- Barre de recherche -->
+                <div class="pt-2 max-w-lg">
+                    <form method="get" action="." class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                        <input type="text" name="q" placeholder="Rechercher une réponse (ex : publier une offre, gérer les candidats...)" class="w-full pl-11 pr-4 py-3.5 text-sm bg-white border border-slate-200 rounded-full focus:outline-none focus:border-[#FECE1D] focus:ring-2 focus:ring-[#FEF08A] shadow-sm" />
+                    </form>
+
+                    <!-- Recherches populaires -->
+                    <div class="pt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="font-medium">Recherches populaires :</span>
+                        <a href="?q=publier" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Publier une offre</a>
+                        <a href="?q=candidatures" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Gérer les candidatures</a>
+                        <a href="?q=equipe" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Inviter une équipe</a>
+                        <a href="?q=facturation" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Facturation</a>
+                        <a href="?q=connexion" class="bg-white border border-slate-200 hover:border-slate-300 px-2.5 py-1 rounded-full text-slate-700">Problème de connexion</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illustration Officielle de la Maquette -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg lg:max-w-none">
+                    <img src="{% static 'images/mockups/help_hero.png' %}" alt="Centre d'aide Kenno" class="w-full h-auto object-contain select-none filter drop-shadow-sm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Explorer par catégorie (10 catégories sur 2 lignes) -->
+<section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="font-display font-extrabold text-2xl text-slate-900">Explorer par catégorie</h2>
+                <p class="text-xs text-slate-500 mt-1">Choisissez une catégorie pour trouver des guides et des solutions.</p>
+            </div>
+            <a href="#" class="text-xs font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+                <span>Voir toutes les catégories</span>
+                <span>→</span>
+            </a>
+        </div>
+
+        <!-- Ligne 1 (5 colonnes) -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">📄</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Premiers pas</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Créer un compte et découvrir Kenno</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">💼</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Publication d'offres</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Créer, modifier et gérer vos offres</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">👥</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Gestion des candidatures</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Suivre, filtrer et évaluer les candidats</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">📅</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Entretiens</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Planifier, organiser et collaborer</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">📊</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Statistiques</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Comprendre vos données de recrutement</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">🤝</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Équipe et collaboration</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Inviter, gérer les accès et permissions</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+        </div>
+
+        <!-- Ligne 2 (4 colonnes) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">💳</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Facturation et abonnements</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Gérer votre plan et vos paiements</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">⚙️</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Paramètres du compte</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Sécurité, notifications et préférences</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">🛡️</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Confidentialité et conformité</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">RGPD et sécurité des données</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-100 bg-white hover:border-[#FECE1D] hover:shadow-md transition-all flex flex-col justify-between group">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-[#FFFDF0] border border-[#FEF08A] flex items-center justify-center text-amber-600 mb-3 text-lg">🌐</div>
+                    <h3 class="font-bold text-xs text-slate-900 mb-1">Résolution de problèmes</h3>
+                    <p class="text-[11px] text-slate-500 leading-tight">Solutions aux problèmes courants</p>
+                </div>
+                <div class="pt-3 text-right"><span class="text-slate-400 group-hover:text-slate-900 text-xs">→</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Section Guides populaires & Sidebar (100% fidèle au mockup) -->
+<section class="py-16 bg-slate-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- 6 Guides populaires en grille (8 cols) -->
+            <div class="lg:col-span-8 space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-extrabold text-2xl text-slate-900">Guides populaires</h2>
+                        <p class="text-xs text-slate-500 mt-1">Les articles les plus consultés par nos utilisateurs.</p>
+                    </div>
+                    <a href="#" class="text-xs font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+                        <span>Voir tous les articles</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Guide 1 -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-[#FEF9C3] text-[10px] font-bold text-amber-900">Premiers pas</span>
+                            <h4 class="font-bold text-xs text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                Comment créer un compte entreprise sur Kenno ?
+                            </h4>
+                            <p class="text-[11px] text-slate-500">Suivez les étapes pour créer votre compte et configurer votre entreprise.</p>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50 mt-3">
+                            <span>🕒 5 min · 12,4 k vues</span>
+                            <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Guide 2 -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-[#FEF9C3] text-[10px] font-bold text-amber-900">Publication d'offres</span>
+                            <h4 class="font-bold text-xs text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                Comment publier une offre d'emploi ?
+                            </h4>
+                            <p class="text-[11px] text-slate-500">Apprenez à créer une offre attractive avec un modèle et des conseils.</p>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50 mt-3">
+                            <span>🕒 6 min · 9,8 k vues</span>
+                            <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Guide 3 -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-purple-100 text-[10px] font-bold text-purple-800">Gestion des candidatures</span>
+                            <h4 class="font-bold text-xs text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                Comment filtrer et évaluer les candidats ?
+                            </h4>
+                            <p class="text-[11px] text-slate-500">Découvrez les outils de tri, les filtres et la grille d'évaluation.</p>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50 mt-3">
+                            <span>🕒 7 min · 8,1 k vues</span>
+                            <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Guide 4 -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-rose-100 text-[10px] font-bold text-rose-800">Entretiens</span>
+                            <h4 class="font-bold text-xs text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                Comment planifier un entretien ?
+                            </h4>
+                            <p class="text-[11px] text-slate-500">Organisez vos entretiens et invitez votre équipe en quelques clics.</p>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50 mt-3">
+                            <span>🕒 5 min · 6,5 k vues</span>
+                            <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Guide 5 -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-blue-100 text-[10px] font-bold text-blue-800">Facturation</span>
+                            <h4 class="font-bold text-xs text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                Comment changer de plan d'abonnement ?
+                            </h4>
+                            <p class="text-[11px] text-slate-500">Passez à un plan supérieur ou modifiez votre mode de paiement.</p>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50 mt-3">
+                            <span>🕒 4 min · 4,2 k vues</span>
+                            <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                        </div>
+                    </div>
+
+                    <!-- Guide 6 -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div class="space-y-2">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-[10px] font-bold text-amber-800">Résolution de problèmes</span>
+                            <h4 class="font-bold text-xs text-slate-900 group-hover:text-amber-600 transition-colors leading-snug">
+                                Je n'arrive pas à me connecter, que faire ?
+                            </h4>
+                            <p class="text-[11px] text-slate-500">Solutions aux problèmes de connexion les plus courants.</p>
+                        </div>
+                        <div class="pt-4 flex items-center justify-between text-[11px] text-slate-400 border-t border-slate-50 mt-3">
+                            <span>🕒 3 min · 3,9 k vues</span>
+                            <span class="text-slate-400 group-hover:text-slate-950 font-bold">→</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Droite (4 cols) -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Carte Discuter avec l'assistant -->
+                <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-6 space-y-3">
+                    <div class="w-10 h-10 rounded-full bg-[#FECE1D] flex items-center justify-center text-xl">
+                        💬
+                    </div>
+                    <h4 class="font-bold text-base text-slate-950">Besoin d'une réponse rapide ?</h4>
+                    <p class="text-xs text-slate-600">Posez votre question à notre assistant de support.</p>
+                    <a href="{% url 'entreprises-contact' %}" class="inline-flex items-center justify-center gap-1.5 w-full py-2.5 text-xs font-bold text-slate-950 bg-[#FECE1D] hover:bg-[#FACC15] rounded-full transition-all">
+                        <span>Discuter avec l'assistant</span>
+                        <span>→</span>
+                    </a>
+                </div>
+
+                <!-- Ressources Utiles -->
+                <div class="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm space-y-4">
+                    <div class="flex items-center gap-2 font-bold text-sm text-slate-900 pb-2 border-b border-slate-100">
+                        <span>📄</span>
+                        <h4>Ressources utiles</h4>
+                    </div>
+
+                    <div class="space-y-3 text-xs">
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold text-[10px]">PDF</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Guide de démarrage (PDF)</div>
+                                    <div class="text-[10px] text-slate-400">Tout ce qu'il faut savoir</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 font-bold text-[10px]">DOCX</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Modèle d'offre d'emploi (DOCX)</div>
+                                    <div class="text-[10px] text-slate-400">Un modèle prêt à l'emploi</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold text-[10px]">XLSX</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Grille d'évaluation candidat (XLSX)</div>
+                                    <div class="text-[10px] text-slate-400">Évaluez vos candidats facilement</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+
+                        <a href="#" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-colors">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-1.5 py-0.5 rounded bg-red-100 text-red-700 font-bold text-[10px]">PDF</span>
+                                <div>
+                                    <div class="font-bold text-slate-900">Checklist de recrutement (PDF)</div>
+                                    <div class="text-[10px] text-slate-400">Ne manquez aucune étape</div>
+                                </div>
+                            </div>
+                            <span class="text-slate-400 font-bold">↓</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Section Questions fréquentes (Grille 2 colonnes x 5 questions) -->
+<section class="py-16 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="font-display font-extrabold text-2xl text-slate-900">Questions fréquentes</h2>
+                <p class="text-xs text-slate-500 mt-1">Trouvez rapidement les réponses aux questions les plus courantes.</p>
+            </div>
+            <a href="#" class="text-xs font-bold text-slate-700 hover:text-slate-950 flex items-center gap-1">
+                <span>Voir toutes les questions</span>
+                <span>→</span>
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+            <!-- Colonne 1 -->
+            <div class="space-y-3">
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Comment créer un compte entreprise ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Cliquez sur "Créer un compte", renseignez le nom de votre entreprise, votre email professionnel et commencez à publier immédiatement.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Est-ce que Kenno est gratuit ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Oui, Kenno propose une formule 100% gratuite avec 1 offre active et gestion complète des candidatures sans carte requise.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Comment publier plusieurs offres ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Passez au plan Starter (5 offres) ou Professionnel (offres illimitées) depuis vos paramètres de facturation.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Puis-je inviter plusieurs membres dans mon équipe ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Oui, via l'onglet "Équipe" de votre tableau de bord en renseignant les adresses emails de vos collaborateurs.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Comment supprimer une offre d'emploi ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Dans l'onglet "Offres", cliquez sur les 3 points d'action à droite de l'offre et choisissez "Archiver" ou "Supprimer".
+                    </p>
+                </details>
+            </div>
+
+            <!-- Colonne 2 -->
+            <div class="space-y-3">
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Comment contacter un candidat ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Depuis la fiche candidature, vous pouvez envoyer un message direct ou planifier un créneau d'entretien.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Comment modifier mon abonnement ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Rendez-vous dans "Paramètres" puis "Abonnement & Facturation" pour changer de formule à tout moment.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Mes données sont-elles sécurisées ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Oui, toutes les données sont hébergées en France dans des datacenters certifiés ISO 27001 et conformes au RGPD.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Comment récupérer mon mot de passe ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Cliquez sur "Mot de passe oublié ?" sur la page de connexion pour recevoir un lien de réinitialisation sécurisé.
+                    </p>
+                </details>
+
+                <details class="group bg-slate-50/50 rounded-xl border border-slate-200/80 p-4 open:bg-white open:shadow-sm transition-all">
+                    <summary class="flex items-center justify-between font-bold text-slate-900 text-xs sm:text-sm cursor-pointer list-none">
+                        <span>Que faire si je rencontre un problème technique ?</span>
+                        <span class="text-slate-400 group-open:rotate-45 transition-transform text-base">+</span>
+                    </summary>
+                    <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                        Contactez notre support via le formulaire de contact ou par chat en direct, nous intervenons sous 24h ouvrées.
+                    </p>
+                </details>
+            </div>
+        </div>
+
+        <!-- 5. Bannière Bas de page "Vous ne trouvez pas la réponse ?" (100% fidèle au mockup) -->
+        <div class="rounded-3xl bg-[#FFFDF0] border border-[#FEF08A] p-8 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="flex items-center gap-4">
+                <img src="{% static 'images/mockups/help_cta.png' %}" alt="Support Kenno" class="h-16 w-auto object-contain select-none shrink-0" />
+                <div>
+                    <h3 class="font-bold text-base text-slate-950">Vous ne trouvez pas la réponse ?</h3>
+                    <p class="text-xs text-slate-600">Notre équipe est là pour vous aider. Contactez-nous et obtenez une réponse rapidement.</p>
+                </div>
+            </div>
+
+            <!-- 3 Canaux de contact en boutons -->
+            <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center flex-1 sm:flex-none">
+                    <div class="text-xs font-bold text-slate-900 flex items-center justify-center gap-1"><span>💬</span> Chat en direct</div>
+                    <div class="text-[10px] text-slate-400">Lun - Ven, 9h - 18h</div>
+                    <a href="{% url 'entreprises-contact' %}" class="mt-1.5 block text-xs font-bold text-amber-600 hover:text-amber-700">Démarrer le chat →</a>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center flex-1 sm:flex-none">
+                    <div class="text-xs font-bold text-slate-900 flex items-center justify-center gap-1"><span>✉️</span> Envoyer un email</div>
+                    <div class="text-[10px] text-slate-400">Réponse sous 24h</div>
+                    <a href="{% url 'entreprises-contact' %}" class="mt-1.5 block text-xs font-bold text-amber-600 hover:text-amber-700">Nous écrire →</a>
+                </div>
+
+                <div class="bg-white p-3 rounded-2xl border border-slate-200 text-center flex-1 sm:flex-none">
+                    <div class="text-xs font-bold text-slate-900 flex items-center justify-center gap-1"><span>📞</span> Demander un rappel</div>
+                    <div class="text-[10px] text-slate-400">Nous vous rappelons</div>
+                    <a href="{% url 'entreprises-contact' %}" class="mt-1.5 block text-xs font-bold text-amber-600 hover:text-amber-700">Demander un rappel →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

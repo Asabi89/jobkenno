@@ -1,0 +1,39 @@
+{% extends "web/base.html" %}
+{% block title %}{{ job.title }}{% if job.company_name %} — {{ job.company_name }}{% endif %} | Kenno{% endblock %}
+{% block seo %}
+<link rel="canonical" href="{{ canonical }}">
+<meta name="description" content="{{ job.summary|default:description|truncatechars:155 }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ job.title }} | Kenno">
+<meta property="og:description" content="{{ job.summary|default:description|truncatechars:155 }}">
+{% if posting %}<script type="application/ld+json">{{ posting|safe }}</script>{% endif %}
+{% endblock %}
+{% block content %}
+<main class="mx-auto max-w-3xl p-6">
+    <nav aria-label="Navigation"><a class="underline" href="{% url 'public-jobs' %}">Toutes les offres</a></nav>
+    <article class="mt-5 rounded-xl border bg-white p-6">
+        <h1 class="text-3xl font-bold">{{ job.title }}</h1>
+        {% if job.company_name %}
+        <p class="mt-2 font-semibold">
+            {% if job.company_id %}<a class="underline" href="{% url 'public-company' job.company.slug %}">{{ job.company_name }}</a>
+            {% else %}{{ job.company_name }}{% endif %}
+        </p>
+        {% endif %}
+        {% if job.city_id %}<p>{{ job.city.name }}{% if job.country %} ({{ job.country }}){% endif %}</p>
+        {% elif job.location_label %}<p>{{ job.location_label }}{% if job.country %} ({{ job.country }}){% endif %}</p>{% endif %}
+        {% if job.work_mode %}<p>{{ job.get_work_mode_display }}</p>{% endif %}
+        {% if job.contract_type %}<p>{{ job.get_contract_type_display }}</p>{% endif %}
+        {% if job.published_at %}<p>Publiée le <time datetime="{{ job.published_at|date:'c' }}">{{ job.published_at|date:'j F Y' }}</time></p>{% endif %}
+        <h2 class="mt-6 text-xl font-semibold">Description du poste</h2>
+        <div class="mt-2 whitespace-pre-wrap break-words">{{ description }}</div>
+        {% if job.provider_id %}
+        <p class="mt-4 text-sm">Source :
+            {% if source_url %}<a class="underline" href="{{ source_url }}" rel="nofollow">{{ job.provider.attribution|default:job.provider.name }}</a>
+            {% else %}{{ job.provider.attribution|default:job.provider.name }}{% endif %}
+        </p>
+        {% endif %}
+        {% if apply_url %}<a class="mt-6 inline-flex rounded-lg bg-yellow-300 px-4 py-2 font-semibold" href="{{ apply_url }}" rel="nofollow">Postuler</a>{% endif %}
+    </article>
+</main>
+{% endblock %}
