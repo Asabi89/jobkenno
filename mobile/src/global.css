@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Design tokens as CSS variables (RGB channels), added 25/10/2026 for the dark theme. The light values keep the
+ * prototype's exact hex, so light mode is unchanged. The dark palette lives under the `.dark` class, which NativeWind
+ * toggles (colorScheme.set from Paramètres; « système » follows the OS). `--c-surface` is the card/sheet background
+ * (white in light, dark grey in dark); tailwind.config maps `white` → surface.
+ */
+:root {
+  --c-brand: 254 206 29;
+  --c-brand-strong: 245 184 0;
+  --c-brand-soft: 255 244 204;
+  --c-brand-softer: 255 250 232;
+  --c-ink: 17 17 17;
+  --c-muted: 95 103 120;
+  --c-faint: 154 161 174;
+  --c-line: 233 235 239;
+  --c-field: 242 243 244;
+  --c-canvas: 253 253 253;
+  --c-frame: 244 245 247;
+  --c-surface: 255 255 255;
+  --c-success: 22 163 74;
+  --c-success-soft: 228 247 234;
+  --c-danger: 229 72 77;
+  --c-danger-soft: 253 236 236;
+  --c-info: 47 123 234;
+  --c-info-soft: 232 241 254;
+}
+
+.dark {
+  --c-brand: 254 206 29;
+  --c-brand-strong: 250 204 33;
+  --c-brand-soft: 61 52 20;
+  --c-brand-softer: 42 38 20;
+  --c-ink: 237 239 243;
+  --c-muted: 156 163 175;
+  --c-faint: 110 116 128;
+  --c-line: 42 46 54;
+  --c-field: 36 40 48;
+  --c-canvas: 17 19 23;
+  --c-frame: 24 27 33;
+  --c-surface: 30 33 40;
+  --c-success: 52 199 112;
+  --c-success-soft: 20 44 30;
+  --c-danger: 248 113 118;
+  --c-danger-soft: 52 28 30;
+  --c-info: 96 160 250;
+  --c-info-soft: 23 37 58;
+}
+
+/* Soften line icons on yellow surfaces without fading the label or background. */
+:where(.bg-brand, .bg-brand-strong, .bg-brand-soft, .bg-brand-softer) svg[fill="none"] {
+  opacity: 0.75;
+}
+
+/* Web form controls use an underline for focus instead of the browser's rectangular outline. */
+:where(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]), textarea, select):focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+:where(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="reset"]), textarea, select):focus-visible {
+  box-shadow: inset 0 -2px 0 rgb(var(--c-info));
+}
+
+/*
+ * Fluid page and screen transition animations on Web.
+ * Replaces harsh, abrupt cuts and book-like snaps with an elegant, GPU-accelerated ease-in crossfade.
+ */
+@keyframes kennoFadeIn {
+  0% {
+    opacity: 0.15;
+    transform: translateY(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kenno-screen-enter {
+  animation: kennoFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kenno-screen-enter {
+    animation: none !important;
+  }
+}
