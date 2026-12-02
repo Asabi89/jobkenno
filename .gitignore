@@ -83,3 +83,6 @@ Thumbs.db
 *.sublime-project
 *.sublime-workspace
 
+
+# Local deployment / proxy configs
+/deploy/

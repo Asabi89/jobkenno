@@ -1,0 +1,20 @@
+# Code owners — review is auto-requested from the owner(s) of changed paths.
+# Owners: David (@Asabi89) = backend & platform; Daniel (@aaimeraud) = mobile & frontend.
+# See docs/TEAM_ROLES.md for the rationale behind this split.
+
+# Default: both review anything not matched below
+*                       @Asabi89 @aaimeraud
+
+# Backend & platform
+/backend_v2/            @Asabi89
+
+# Mobile & frontend
+/mobile/                @aaimeraud
+/frontend/              @aaimeraud
+
+# Shared contracts & conventions — both must review
+/docs/API.md            @Asabi89 @aaimeraud
+/mobile/openapi.json                @Asabi89 @aaimeraud
+/mobile/src/shared/api/schema.ts    @Asabi89 @aaimeraud
+/.github/               @Asabi89 @aaimeraud
+/docs/DECISIONS/        @Asabi89 @aaimeraud

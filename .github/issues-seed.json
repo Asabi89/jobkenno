@@ -1,0 +1,104 @@
+{
+  "_comment": "Seed for GitHub issue import. Create with: gh issue create --title <t> --body <b> --label <l> (and --milestone). Owners in BACKLOG.md are proposals using placeholder identities; assign real handles at import. Do NOT import automatically without review.",
+  "milestones": [
+    "M0 — Collaborative foundation",
+    "M1 — Quality & safety baseline",
+    "M2 — Mobile ↔ backend integration",
+    "M3 — Admin console completion",
+    "M4 — Intelligent features",
+    "M5 — Release readiness"
+  ],
+  "issues": [
+    {
+      "key": "SEC-002",
+      "title": "fix(mobile): gate console.* logging behind __DEV__/logger",
+      "labels": ["type:chore", "area:mobile", "area:security", "prio:P1"],
+      "milestone": "M1 — Quality & safety baseline",
+      "body": "35 console.log/warn/error calls in mobile/src may leak data to device/release logs (audit SEC-002). Route through a logger or gate on __DEV__.\n\nAcceptance:\n- No raw console.* in the release bundle\n- npm run check green"
+    },
+    {
+      "key": "SEC-003",
+      "title": "chore(backend): verify production boots config.settings.prod",
+      "labels": ["type:chore", "area:backend", "area:security", "prio:P1"],
+      "milestone": "M1 — Quality & safety baseline",
+      "body": "Confirm the deploy environment sets DJANGO_SETTINGS_MODULE=config.settings.prod (audit SEC-003).\n\nAcceptance:\n- Documented evidence that prod settings (DEBUG=False, HSTS, SSL redirect) are active in production"
+    },
+    {
+      "key": "SEC-004",
+      "title": "chore(backend): audit remaining AllowAny endpoints",
+      "labels": ["type:chore", "area:backend", "area:security", "prio:P1"],
+      "milestone": "M1 — Quality & safety baseline",
+      "body": "Verify each AllowAny endpoint (jobs/catalog/companies/support/core) exposes no per-user or tenant data (audit SEC-004).\n\nAcceptance:\n- Each public endpoint reviewed and confirmed safe, or restricted"
+    },
+    {
+      "key": "REL-001",
+      "title": "refactor(backend): remove silent exception swallowing",
+      "labels": ["type:refactor", "area:backend", "prio:P1"],
+      "milestone": "M1 — Quality & safety baseline",
+      "body": "~15 broad `except Exception` blocks that pass/return None hide failures (audit REL-001). Narrow exceptions and add logging.\n\nAcceptance:\n- No silent swallow; failures logged; pytest green"
+    },
+    {
+      "key": "DEP-001",
+      "title": "chore: run pip-audit and npm audit, triage advisories",
+      "labels": ["type:chore", "area:backend", "area:mobile", "prio:P1"],
+      "milestone": "M1 — Quality & safety baseline",
+      "body": "Dependency advisories not yet checked (audit DEP-001).\n\nAcceptance:\n- pip-audit + npm audit reports produced\n- Critical advisories fixed or deferred with written reason"
+    },
+    {
+      "key": "CI-001",
+      "title": "ci: get CI green for backend and mobile",
+      "labels": ["type:ci", "area:devops", "prio:P0"],
+      "milestone": "M0 — Collaborative foundation",
+      "body": "Tune .github/workflows/ci.yml so backend pytest (with Postgres/Redis services) and mobile typecheck/lint/test pass on PRs to develop/main.\n\nAcceptance:\n- CI passes on a PR into develop"
+    },
+    {
+      "key": "ARCH-001",
+      "title": "refactor(mobile): split @/mocks into types / assets / demo",
+      "labels": ["type:refactor", "area:mobile", "prio:P1"],
+      "milestone": "M2 — Mobile ↔ backend integration",
+      "body": "@/mocks conflates shared types, an asset registry, and demo data; 37 prod files import it (audit ARCH-001).\n\nAcceptance:\n- Production code imports types/assets from dedicated modules, not demo data\n- tsc green"
+    },
+    {
+      "key": "DUP-001",
+      "title": "feat(mobile): decide and act on recruiter/messaging/interview mock data",
+      "labels": ["type:feature", "area:mobile", "needs-decision", "prio:P1"],
+      "milestone": "M2 — Mobile ↔ backend integration",
+      "body": "Recruiter/messaging/interview screens read device-local demo data, not the backend (audit DUP-001). Needs a joint keep-vs-remove decision (may be deferred mobile features).\n\nAcceptance:\n- Documented decision\n- Either wired to real endpoints or clearly marked deferred"
+    },
+    {
+      "key": "TEST-001",
+      "title": "test(mobile): add first tests (api client, offres, session)",
+      "labels": ["type:test", "area:mobile", "prio:P1"],
+      "milestone": "M1 — Quality & safety baseline",
+      "body": "Jest harness exists but no tests are written (audit TEST-001). Cover the api client (incl. apiClient.get guest-auth contract), offres job mapping, and session.\n\nAcceptance:\n- npm test runs real tests covering critical paths"
+    },
+    {
+      "key": "TEST-002",
+      "title": "refactor(mobile): reduce any/as any usage",
+      "labels": ["type:refactor", "area:mobile", "prio:P2"],
+      "milestone": "M2 — Mobile ↔ backend integration",
+      "body": "137 any/as any weaken type safety (audit TEST-002).\n\nAcceptance:\n- any count materially reduced; tsc green"
+    },
+    {
+      "key": "ADM-001",
+      "title": "feat(backend): complete admin console sections",
+      "labels": ["type:feature", "area:backend", "prio:P2"],
+      "milestone": "M3 — Admin console completion",
+      "body": "Finish admin sections beyond overview + Entreprises (candidates, jobs, moderation, reports, billing, health).\n\nAcceptance:\n- Each section functional and verified against mockups"
+    },
+    {
+      "key": "OPS-001",
+      "title": "chore(devops): bring deploy scripts into the repo or document location",
+      "labels": ["type:chore", "area:devops", "prio:P2"],
+      "milestone": "M5 — Release readiness",
+      "body": "Deploy scripts (deploy.py, nginx, certbot) currently live in the parent workspace, outside this repo.\n\nAcceptance:\n- Deployment reproducible from the repo (scripts in deploy/ or documented location)"
+    },
+    {
+      "key": "LIC-001",
+      "title": "chore: decide project license (ADR 0004)",
+      "labels": ["type:chore", "needs-decision", "prio:P1"],
+      "milestone": "M0 — Collaborative foundation",
+      "body": "No LICENSE exists; default is all-rights-reserved (docs/DECISIONS/0004-license-tbd.md). Owners must choose.\n\nAcceptance:\n- LICENSE added; README + ADR 0004 updated to Accepted"
+    }
+  ]
+}

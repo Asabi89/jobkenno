@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Project documentation
+    url: https://github.com/Asabi89/jobkenno/blob/develop/docs/PROJECT_OVERVIEW.md
+    about: Read the architecture, API, and process docs before opening an issue.

@@ -1,60 +1,126 @@
-# Kenno — Backend Django
+# jobkenno (eKenno)
 
-Ce dépôt fournit l’API candidat, les espaces Django recruteur et administration, et les services PostgreSQL, Redis et Celery.
+**eKenno (Kenno)** — plateforme intelligente de recrutement. Les candidats utilisent une application universelle mobile & web (Expo / React Native) ; les recruteurs et administrateurs utilisent des consoles web servies par le backend Django.
 
-## Lancement local avec Docker
+Ce dépôt est un **monorepo** regroupant le backend, l’application candidat et la documentation du projet.
 
-Prérequis : Docker Desktop démarré avec les conteneurs Linux et Docker Compose. Depuis la racine du dépôt, dans PowerShell :
+## Architecture du dépôt
 
-```powershell
-Set-Location backend_v2
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
+| Dossier | Composant | Stack |
+|---|---|---|
+| [`backend_v2/`](backend_v2/) | API REST (`/api/v1`), WebSockets, workers Celery, consoles Recruteur (`/recruteur/`), Admin (`/console/`) et Django Admin (`/amios/`) | Django 6, DRF 3.17, SimpleJWT, Celery, Channels, PostgreSQL 18, Redis 8 |
+| [`mobile/`](mobile/) | Application Candidat (Android, iOS, Web SPA) | Expo SDK 58, React Native 0.88, React 19, TypeScript, Expo Router, NativeWind, TanStack Query |
+| [`docs/`](docs/) | Documentation technique (architecture backend, API, base de données, déploiement, tests) | Markdown |
+| [`documentation/dossier-conception/`](documentation/dossier-conception/) | Dossier de conception complet du projet | Markdown / JSON |
+| [`documentation/presentation-pdf/`](documentation/presentation-pdf/) | Cahiers techniques et présentation globale (PDF) | PDF |
+
+> Les secrets ne sont jamais commités. Copiez [`backend_v2/.env.example`](backend_v2/.env.example) vers `backend_v2/.env` en local.
+
+---
+
+## Démarrage rapide
+
+### 1. Backend avec Docker *(recommandé)*
+
+Prérequis : Docker Desktop démarré (conteneurs Linux) et Docker Compose.
+
+```bash
+cd backend_v2
+cp .env.example .env          # renseignez des valeurs locales (garder .env privé)
 docker compose up -d --build
-docker compose ps
-Invoke-RestMethod http://localhost:8001/api/v1/health/
 ```
 
-Django applique les migrations au démarrage. Utiliser uniquement des valeurs locales dans `.env` et garder ce fichier privé.
+Par défaut, Docker démarre une **pile légère de 5 conteneurs** : `postgres`, `redis`, `api` (port `8001`), `worker-default` (files `default,mail,sync,ai`) et `beat`.  
+Pour lancer les 4 workers isolés + Flower (`:5555`) :
 
-| Accès | URL |
-|---|---|
-| Santé de l’API | http://localhost:8001/api/v1/health/ |
-| Documentation API | http://localhost:8001/api/v1/docs/ |
-| Espace recruteur | http://localhost:8001/recruteur/connexion/ |
-| Console Django | http://localhost:8001/console/connexion/ |
+```bash
+docker compose --profile full up -d --build
+```
 
-## Données pour tester l’onboarding
-
-```powershell
+**Alimenter les référentiels (onboarding ROME 4.0, compétences, villes) :**
+```bash
 docker compose exec api python manage.py import_rome
 docker compose exec api python manage.py import_skills_extra
 docker compose exec api python manage.py import_cities
 ```
 
-Ces commandes alimentent les domaines, métiers, compétences et villes. Les imports de référentiels externes ont besoin d’un accès réseau.
-
-Pour créer un administrateur local, lancer `docker compose exec api python manage.py createsuperuser`. En développement, la configuration d’exemple écrit les e-mails et les codes dans les logs. Consulter `docker compose logs api worker-default` lors d’un test de connexion.
-
-## Connexion du frontend Expo
-
-Dans la configuration locale du projet mobile, définir `EXPO_PUBLIC_API_URL` avec une origine sans suffixe `/api/v1`.
-
-- Navigateur sur le PC : `http://localhost:8001`.
-- Téléphone physique : `http://IP_DU_PC:8001`, sur le même réseau.
-- Depuis un navigateur sur une autre machine, autoriser aussi son origine Expo dans `CORS_ALLOWED_ORIGINS`. Ajouter l’hôte utilisé à `DJANGO_ALLOWED_HOSTS` si nécessaire.
-
-Redémarrer Expo après modification. Tester d’abord la santé de l’API, puis la connexion et les étapes de l’onboarding.
-
-## Tests backend
-
-Utiliser la pile et la base locales de test. Depuis `backend_v2/` :
-
-```powershell
-docker compose run --rm api python manage.py check
-docker compose run --rm api python manage.py makemigrations --check --dry-run
-docker compose run --rm api pytest
+**Créer un compte superutilisateur :**
+```bash
+docker compose exec api python manage.py createsuperuser
 ```
 
-`pytest.ini` sélectionne `config.settings.test`. Les tests utilisent PostgreSQL, les tâches synchrones et une boîte e-mail en mémoire. Les parcours réels avec DeepSeek, SMTP ou Google Places exigent leurs propres identifiants côté serveur. Les paramètres et leur rôle sont listés dans `backend_v2/.env.example`.
+**URLs locales (Docker) :**
 
-`docker compose down` arrête la pile locale et conserve les données.
+| Espace | URL |
+|---|---|
+| Santé API | http://localhost:8001/api/v1/health/ |
+| Documentation Swagger / Redoc | http://localhost:8001/api/v1/docs/ · http://localhost:8001/api/v1/redoc/ |
+| Vitrine Entreprises | http://localhost:8001/entreprises/ |
+| Espace Entreprise / Recruteur (ATS) | http://localhost:8001/recruteur/connexion/ |
+| Console Admin Kenno + Analytique | http://localhost:8001/console/connexion/ · `/console/analytique/` |
+| Django Admin (superuser) | http://localhost:8001/amios/ |
+| Flower *(profil `full` uniquement)* | http://localhost:5555 |
+
+Ports exposés localement : **API `8001`**, **PostgreSQL `5433`**, **Redis `6380`**, **Flower `5555`**.
+
+---
+
+### 2. Backend en local (sans Docker)
+
+Prérequis : Python 3.13, PostgreSQL, Redis (facultatif en dev : bascule automatique en cache mémoire si Redis est arrêté).
+
+```bash
+cd backend_v2
+python -m venv .venv
+# Windows : .venv\Scripts\activate   |   macOS/Linux : source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver            # http://localhost:8000 (config.settings.dev)
+```
+
+Pour les tâches asynchrones en local :
+```bash
+celery -A config worker -Q default,mail,sync,ai -l info
+```
+
+---
+
+### 3. Application Candidat (`mobile/`)
+
+Prérequis : Node.js 20+.
+
+Définissez `EXPO_PUBLIC_API_URL` sans suffixe `/api/v1` (`http://localhost:8001` sur navigateur PC, ou `http://IP_DU_PC:8001` sur téléphone physique).
+
+```bash
+cd mobile
+npm install
+npx expo start -c     # a = Android, i = iOS, w = Web
+```
+
+Scripts utiles :
+- `npm run typecheck` (`tsc --noEmit`)
+- `npm run lint` (`expo lint`)
+- `npm test` (Jest)
+- `npm run check` (`typecheck` + `lint` + `test`)
+- `npm run api:schema && npm run api:types` (regénère `mobile/openapi.json` et `mobile/src/shared/api/schema.ts` depuis `backend_v2`)
+
+---
+
+## Tests & qualité
+
+| Composant | Commande | Notes |
+|---|---|---|
+| Backend (Docker) | `cd backend_v2 && docker compose run --rm api pytest` | `config.settings.test` (PostgreSQL requis) |
+| Backend (checks) | `cd backend_v2 && docker compose run --rm api python manage.py check && docker compose run --rm api python manage.py makemigrations --check --dry-run` | Vérification Django & migrations |
+| Mobile | `cd mobile && npm run check` | TypeScript + ESLint + Jest |
+
+---
+
+## Documentation & contribution
+
+- **Documentation technique :** [`docs/ARCHITECTURE_BACKEND_V2.md`](docs/ARCHITECTURE_BACKEND_V2.md) · [`docs/API.md`](docs/API.md) · [`docs/DATABASE.md`](docs/DATABASE.md) · [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) · [`docs/TESTING_STRATEGY.md`](docs/TESTING_STRATEGY.md)
+- **Application mobile :** [`mobile/README.md`](mobile/README.md) · [`mobile/AGENTS.md`](mobile/AGENTS.md) · [`mobile/MIGRATION.md`](mobile/MIGRATION.md)
+- **Dossier de conception & PDF :** [`documentation/dossier-conception/`](documentation/dossier-conception/) · [`documentation/presentation-pdf/`](documentation/presentation-pdf/)
+- **Contribution & règles :** [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`AGENTS.md`](AGENTS.md) · [`CHANGELOG.md`](CHANGELOG.md)

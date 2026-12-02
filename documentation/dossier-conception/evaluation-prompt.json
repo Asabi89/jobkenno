@@ -1,0 +1,17 @@
+{
+  "objectif": "Classer des extraits fictifs de CV pour distinguer formation, expérience et autre.",
+  "v1": "Classe en français chaque extrait de CV en formation, expérience ou autre. Rends un objet JSON dont les clés sont les identifiants des cas.",
+  "v2": "Classe chaque extrait de CV. Réponds uniquement par un objet JSON dont chaque clé est un identifiant donné et dont chaque valeur est exactement formation, experience ou autre. Une formation désigne un diplôme, un cursus ou des études. Une expérience désigne un travail exercé, y compris un stage, une alternance explicitement exercée, une mission indépendante ou un poste dans une école. Une compétence seule ou un projet scolaire sans poste relève de autre. Garde chaque extrait indépendant et ne déduis aucun employeur absent.",
+  "cas": [
+    {"id": "P01", "texte": "Master informatique, université, 2021 à 2023.", "attendu": "formation"},
+    {"id": "P02", "texte": "Stage de développement web chez Atelier Exemple, mai à août.", "attendu": "experience"},
+    {"id": "P03", "texte": "Enseignant employé par une université, cours hebdomadaires sur deux années.", "attendu": "experience"},
+    {"id": "P04", "texte": "Inscrit en licence d’informatique, première année en cours.", "attendu": "formation"},
+    {"id": "P05", "texte": "Compétences : Python, React, Docker.", "attendu": "autre"},
+    {"id": "P06", "texte": "Scrum Master au sein d’une équipe produit pendant trois ans.", "attendu": "experience"},
+    {"id": "P07", "texte": "Projet de groupe réalisé pour valider un module, sans poste ni stage.", "attendu": "autre"},
+    {"id": "P08", "texte": "Développeuse en alternance chez Société Exemple, participation aux revues de code.", "attendu": "experience"},
+    {"id": "P09", "texte": "Diplôme d’ingénieur en systèmes d’information obtenu en juin.", "attendu": "formation"},
+    {"id": "P10", "texte": "Mission freelance de migration d’un site pour une association.", "attendu": "experience"}
+  ]
+}
