@@ -1,0 +1,23 @@
+{
+  "cli": {
+    "appVersionSource": "local"
+  },
+  "build": {
+    "apk": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://back.ekenno.com",
+        "EXPO_PUBLIC_SITE_URL": "https://ekenno.com"
+      }
+    },
+    "apk-arm": {
+      "extends": "apk",
+      "android": {
+        "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a"
+      }
+    }
+  }
+}
