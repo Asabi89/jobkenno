@@ -1,39 +1,30 @@
-# Deployment
+# Déploiement d’eKenno
 
-> This describes the intended deployment shape from the code and config present
-> in the repo. Operational scripts (`deploy.py`, `setup_nginx.py`, `run_certbot.py`,
-> etc.) currently live in the **parent `kenn` workspace**, outside this repository;
-> treat the steps below as the contract, and keep infra scripts/secrets out of git.
+## Accès en production
 
-## Runtime shape
-- **App:** Django (ASGI via `uvicorn`), served behind a reverse proxy (nginx) with TLS (certbot).
-- **Static:** served by WhiteNoise (`collectstatic` → `STATIC_ROOT`).
-- **Data:** PostgreSQL.
-- **Redis:** cache, Celery broker, and Channels layer.
-- **Workers:** Celery worker(s) + Celery Beat (scheduled tasks).
-- **Containers:** `backend_v2/docker-compose.yml` is the starting point.
+| Espace | Accès |
+|---|---|
+| Application candidat | [ekenno.com](https://ekenno.com/) |
+| Espace recruteur | [Accueil](https://hire.ekenno.com/recruteur/home/) · [Connexion](https://hire.ekenno.com/recruteur/connexion/) |
+| Console administrateur | [Connexion](https://da.ekenno.com/console/connexion/) |
+| Django Admin | [Connexion superutilisateur](https://da.ekenno.com/amios/login/) |
+| Backend | [Santé de l’API](https://back.ekenno.com/api/v1/health/) |
 
-## Production settings (`config.settings.prod`)
-Confirmed hardening: `DEBUG=False`, `ALLOWED_HOSTS` from env, `SECURE_SSL_REDIRECT`,
-`SECURE_PROXY_SSL_HEADER`, HSTS (1 year, subdomains, preload), `SECURE_CONTENT_TYPE_NOSNIFF`,
-`X_FRAME_OPTIONS=DENY`. Boot with `DJANGO_SETTINGS_MODULE=config.settings.prod`
-(audit SEC-003: verify this is actually set in the deploy environment).
+La documentation interactive Swagger et Redoc est disponible en développement. Le proxy de production restreint les routes de documentation et de schéma sur le domaine de l’API.
 
-## Required environment
-Set via the host's secret manager / `.env` (never committed): `DJANGO_SECRET_KEY`,
-`DJANGO_ALLOWED_HOSTS`, `POSTGRES_*`, `REDIS_URL`, `FIELD_ENCRYPTION_KEY`,
-`EMAIL_*`, `FRONTEND_URL`, `API_PUBLIC_URL`, OAuth client IDs/secrets,
-`DEEPSEEK_API_KEY`, job-provider keys, `FLOWER_BASIC_AUTH`, `EXPO_ACCESS_TOKEN`.
+## Architecture d’hébergement
 
-## Release steps (outline)
-1. Merge `develop → main` via PR; tag `vX.Y.Z`.
-2. Build/pull images; run `python manage.py migrate` (reviewed, reversible migrations — **never destructive against prod data**).
-3. `collectstatic`; restart app + workers + beat.
-4. Smoke-test health endpoints and a core user journey.
-5. Monitor logs/Flower.
+- **Cloudflare** gère le DNS des domaines publics. Le trafic HTTPS arrive sur le proxy Nginx du VPS.
+- **Nginx** sert l’export web Expo sur `ekenno.com` et dirige les requêtes vers Django selon le domaine. `hire.ekenno.com` dessert l’espace recruteur et `da.ekenno.com` la console et Django Admin. `back.ekenno.com` reçoit les appels REST sous `/api/v1/` et les événements WebSocket sous `/ws/v1/events/`.
+- **Docker Compose** exécute Django via Uvicorn, PostgreSQL, Redis, les workers Celery et Celery Beat. Redis sert au cache, à la file Celery et à la diffusion des événements via Channels. WhiteNoise sert les ressources statiques Django préparées par `collectstatic`.
+- **Le client candidat** utilise l’origine HTTPS de l’API pour les requêtes et les événements. L’export web est publié sur le VPS. Les builds distribués via EAS suivent la procédure de [l’application mobile](../mobile/README.md).
 
-## Mobile
-Built and shipped with EAS (`eas build` / `eas submit` / `eas update`) per `mobile/AGENTS.md`; not part of the server deploy.
+## Préparation et mise en production
 
-## Safety
-Any destructive operation (data migration, deletion, infra change) requires explicit approval and a backup/rollback plan. See [DECISIONS/](DECISIONS/) for recorded infra choices.
+1. Identifier la révision Git à livrer et sauvegarder la base et les fichiers persistants avant la mise à jour. Construire l’image backend à partir de [son Dockerfile](../backend_v2/Dockerfile) et préparer les fichiers Compose [de base](../backend_v2/docker-compose.yml) et [de production](../backend_v2/docker-compose.prod.yml).
+2. Sur le VPS, injecter les paramètres de l’environnement de production via le mécanisme de secrets de l’hôte. Lancer Django avec `DJANGO_SETTINGS_MODULE=config.settings.prod`. Définir les hôtes autorisés, les origines CORS et CSRF, les URLs publiques, les accès PostgreSQL et Redis et les paramètres des intégrations. Le [fichier d’exemple](../backend_v2/.env.example) décrit le format.
+3. Exécuter `python manage.py check --deploy`, appliquer les migrations examinées et lancer `python manage.py collectstatic --noinput` avant la mise en service. Démarrer l’API, les workers et le planificateur Celery avec la configuration de production.
+4. Dans `mobile/`, installer les dépendances avec `npm ci`. Définir `EXPO_PUBLIC_API_URL=https://back.ekenno.com` et `EXPO_PUBLIC_SITE_URL=https://ekenno.com` dans l’environnement de compilation. Exécuter `npx expo export --platform web` et publier le répertoire généré derrière Nginx. Appliquer le routage SPA aux routes gérées par Expo.
+5. Contrôler la configuration Nginx avec `nginx -t`, puis vérifier les URLs ci-dessus, le HTTPS et les parcours candidat, recruteur et administrateur. Contrôler l’état des conteneurs et la consommation des files Celery. En cas d’échec, redéployer l’image et l’export précédents après vérification de leur compatibilité avec les migrations appliquées.
+
+La configuration Django de production désactive `DEBUG` et active les options de sécurité HTTPS. Les paramètres opérationnels et les secrets sont conservés sur l’hôte.

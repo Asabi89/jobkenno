@@ -1,6 +1,8 @@
 # Lancement local
 
-Préparer Git, Docker Desktop avec le moteur Linux, Node.js et npm. Utiliser une copie de travail qui contient **à la fois** `backend_v2/` et `mobile/`. Le backend publié séparément doit être réuni avec la branche Expo avant l’essai sur une machine vierge.
+Les adresses publiques et l’architecture d’hébergement figurent dans [Déploiement en production](DEPLOIEMENT.md).
+
+Préparer Git, Docker Desktop avec le moteur Linux, Node.js et npm. Utiliser la branche `main` du dépôt qui contient `backend_v2/` et `mobile/`.
 
 Depuis la racine sous PowerShell, démarrer le backend :
 

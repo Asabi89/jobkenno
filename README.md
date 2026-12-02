@@ -4,6 +4,18 @@
 
 Ce dépôt est un **monorepo** regroupant le backend, l’application candidat et la documentation du projet.
 
+## En production
+
+| Espace | Accès |
+|---|---|
+| Application candidat | [ekenno.com](https://ekenno.com/) |
+| Espace recruteur | [Accueil](https://hire.ekenno.com/recruteur/home/) · [Connexion](https://hire.ekenno.com/recruteur/connexion/) |
+| Console administrateur | [Connexion](https://da.ekenno.com/console/connexion/) |
+| Django Admin | [Connexion superutilisateur](https://da.ekenno.com/amios/login/) |
+| Backend | [Santé de l’API](https://back.ekenno.com/api/v1/health/) |
+
+Le [Guide de déploiement](docs/DEPLOYMENT.md) décrit l’hébergement, le routage des domaines et les contrôles de mise en service.
+
 ## Architecture du dépôt
 
 | Dossier | Composant | Stack |
